@@ -55,21 +55,7 @@ Build websites in 29 visual styles with Codex.
 
 ## 1. Install the skill
 
-Paste this into Codex.
-
-```text
-$skill-installer install https://github.com/himari-creates/site-styles/tree/main/site-styles
-```
-
-Or clone the repo and link the skill on macOS or Linux.
-
-```sh
-git clone https://github.com/himari-creates/site-styles.git &&
-mkdir -p "$HOME/.agents/skills" &&
-ln -s "$PWD/site-styles/site-styles" "$HOME/.agents/skills/site-styles"
-```
-
-Keep the cloned folder in place. Run `git -C site-styles pull` from the same directory to update.
+Ask Codex to download this skill from [himari-creates/site-styles](https://github.com/himari-creates/site-styles).
 
 ## 2. Create a site
 
