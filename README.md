@@ -1,6 +1,6 @@
 # Site Styles
 
-Build websites in [29 visual styles](#styles) with Codex.
+Build websites in 29 visual styles with Codex.
 
 ## 1. Install the skill
 
