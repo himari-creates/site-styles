@@ -4,14 +4,71 @@ const { join, basename, dirname } = require('node:path');
 const { pathToFileURL, fileURLToPath } = require('node:url');
 const { chromium } = require('playwright-core');
 
+const root = join(__dirname, '..');
+const file = path => pathToFileURL(join(root, path)).href;
+const slugs = dir => readdirSync(join(root, dir), { withFileTypes: true })
+  .filter(entry => entry.isDirectory()).map(entry => entry.name);
+
+async function verifyLinks(page) {
+  for (const href of await page.locator('a, img').evaluateAll(els => els.map(a => a.href || a.src))) {
+    assert(existsSync(fileURLToPath(href)), href);
+  }
+}
+
+async function testNewSites(page) {
+  await page.goto(file('preview/sites/apogee/index.html'));
+  const globe = page.locator('canvas');
+  const before = await globe.getAttribute('aria-valuenow');
+  await globe.press('ArrowRight');
+  assert.notEqual(await globe.getAttribute('aria-valuenow'), before);
+  const bounds = await globe.boundingBox();
+  const x = bounds.x + bounds.width / 2, y = bounds.y + bounds.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 85, y, { steps: 5 });
+  await page.mouse.up();
+  assert(Number(await globe.getAttribute('aria-valuenow')) < Number(before));
+  await page.getByText('Kestrel').click();
+  assert.equal(await page.locator('#tilt').innerText(), '90°');
+  await page.locator('.track').click();
+  await page.locator('#time').press('Home');
+  const initialTime = await page.locator('#time').inputValue();
+  await page.locator('#play').click();
+  await page.waitForFunction(t => document.querySelector('#time').value !== t, initialTime);
+  await page.locator('#play').click();
+  assert.equal(await page.locator('#play').innerText(), 'Play orbit');
+  await page.locator('#reset').click();
+  assert.equal(await globe.getAttribute('aria-valuenow'), before);
+
+  await page.goto(file('preview/sites/overprint/index.html'));
+  await page.locator('#headline').fill('Night market');
+  await page.getByText('Blue', {exact:true}).click();
+  await page.getByText('Rings', {exact:true}).click();
+  await page.locator('.plate').click();
+  await page.locator('[name=shift]').press('End');
+  await page.reload();
+  await page.waitForSelector('canvas[aria-label*="NIGHT MARKET"]');
+  assert.match(await page.locator('canvas').getAttribute('aria-label'), /rings in black and blue/);
+  assert.equal(await page.locator('[name=shift]').inputValue(), '100');
+  const downloading = page.waitForEvent('download', {timeout:20000});
+  await page.getByText('Save PNG').click();
+  const download = await downloading;
+  assert.equal(download.suggestedFilename(), 'overprint.png');
+  const data = require('node:fs').readFileSync(await download.path());
+  assert.equal(data.subarray(1,4).toString(), 'PNG');
+  assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)], [1800,2400]);
+  await page.getByText('Reset').click();
+  await page.waitForSelector('canvas[aria-label*="RIPPLE"]');
+  assert.equal(await page.locator('[name=shift]').inputValue(), '38');
+}
+
 (async () => {
   const { pins } = await import('../site-styles/scripts/pins.mjs');
-  const sites = join(__dirname, '../sites');
-  const examples = readdirSync(join(sites, 'made'), { withFileTypes: true })
-    .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const expected = [...slugs('preview/sites'),...slugs('sites/made')].sort();
+  const browser = await chromium.launch({ channel:'chrome' });
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({offline:true});
+    page.setDefaultTimeout(6000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('requestfailed', request => errors.push(request.url()));
@@ -20,20 +77,24 @@ const { chromium } = require('playwright-core');
         configurable: true, value: { writeText: async text => { window.copied = text; } },
       });
     });
-    await page.goto(pathToFileURL(join(sites, 'index.html')).href);
-    await page.evaluate(() => document.fonts.ready);
-    for (const href of await page.locator('a').evaluateAll(links => links.map(a => a.href))) {
-      assert(existsSync(fileURLToPath(href)), href);
+    for (const entry of ['index.html','sites/index.html','preview/sites/index.html']) {
+      await page.goto(file(entry));
+      await page.waitForURL(file('preview/index.html'));
     }
+    await page.waitForSelector('article');
+    await page.evaluate(() => document.fonts.ready);
+    await verifyLinks(page);
     const prints = page.locator('article');
-    const slugs = await prints.locator('.visit').evaluateAll(links => links.map(link => link.href));
-    assert.deepEqual(slugs.map(url => basename(dirname(fileURLToPath(url)))).sort(), examples);
-    for (const print of await prints.all()) {
+    const links = await prints.locator('.visit').evaluateAll(els => els.map(link => link.href));
+    assert.deepEqual(links.map(url => basename(dirname(fileURLToPath(url)))).sort(), expected);
+    for (const [i,print] of (await prints.all()).entries()) {
       const hash = await print.locator('.style').evaluate(link => link.hash.slice(1));
       const style = pins.find(p => p.id === hash);
       assert(style, hash);
-      assert.equal(await print.locator('.style').innerText(), style.number + ' ' + style.name);
-      assert(await print.locator('img').evaluate(image => image.naturalWidth > 0));
+      if (i < pins.length) assert.equal(style.id, pins[i].id);
+      assert.equal(await print.locator('.style').innerText(), hash.slice(0,2) + ' ' + style.name);
+      await print.scrollIntoViewIfNeeded();
+      await print.locator('img').evaluate(image => image.decode());
       const trigger = print.locator('button');
       await trigger.click();
       const prompt = await page.locator('dialog p').innerText();
@@ -43,17 +104,41 @@ const { chromium } = require('playwright-core');
       await page.keyboard.press('Escape');
       assert(await trigger.evaluate(el => el === document.activeElement));
     }
-    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: null }));
-    for (const width of [320, 390, 768, 1440]) {
-      await page.setViewportSize({ width, height: 800 });
+    const crt = page.locator('#crt');
+    assert.equal(await crt.getAttribute('aria-checked'),'true');
+    await crt.click();
+    await page.reload();
+    assert.equal(await crt.getAttribute('aria-checked'),'false');
+    assert.equal(await page.locator('html.crt').count(),0);
+    await crt.click();
+    await page.locator('input[type=search]').fill('#02');
+    assert(await page.locator('article:visible').count() >= 2);
+    assert(await page.locator('article:visible .style').evaluateAll(nodes => nodes.every(n => n.textContent === '02 Phosphor')));
+    await page.reload();
+    assert.equal(await page.locator('input[type=search]').inputValue(),'#02');
+    await page.locator('input[type=search]').fill('zzz999zzz');
+    await page.locator('#empty button').click();
+    assert.equal(await page.locator('article:visible').count(), expected.length);
+    const newCount = await page.evaluate(() => examples.filter(site => site.fresh).length);
+    assert(newCount > 0);
+    for (const [view,count] of [['new',newCount],['kits',pins.length],['layouts',4],['sites',expected.length]]) {
+      await page.locator('nav a[href="#' + view + '"]').click();
+      await page.waitForSelector('nav a[aria-current][href="#' + view + '"]');
+      assert.equal(await prints.count(), count);
+      await verifyLinks(page);
+    }
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value:null }));
+    for (const width of [320,390,768,920,1440]) {
+      await page.setViewportSize({width,height:800});
       assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), width);
       await prints.first().locator('button').click();
       await page.locator('#copy').click();
       assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator('dialog p').innerText());
-      await page.getByRole('button', { name: 'Close' }).click();
+      await page.getByRole('button', {name:'Close'}).click();
     }
+    await testNewSites(page);
     assert.deepEqual(errors, []);
-    console.log('PASS gallery links, previews, style matches, prompt copying, manual copy and focus for', examples.length, 'sites');
+    console.log('PASS offline gallery,',expected.length,'sites, styles, prompts, keyboard, search, CRT, simulator and PNG export');
   } finally {
     await browser.close();
   }

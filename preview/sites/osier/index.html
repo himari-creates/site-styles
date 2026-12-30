@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-mix="239-82-146-84-92-86-26-96">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Osier Lane · Orchard and willow workshop</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="routes.js"></script>
+<script defer src="controls.js"></script>
+<script defer src="parts.js"></script>
+<script defer src="orchard-paint.js"></script>
+<script defer src="site.js"></script>
+<nav aria-label="Main">
+<a class="brand" href="#home">Osier Lane</a>
+<div class="k-menu"><a href="#picking">What’s ripe</a><a href="#workshop">Workshops</a><a href="#walk">River path</a></div>
+<a class="k-button" href="#tree">Reserve a tree</a>
+</nav>
+<main>
+<header id="home">
+<div class="k-painting k-ground" data-bare="top:.01" data-bleed="left right" data-scene="lane" data-seed="15" data-brush=".72"></div>
+<div class="k-words"><h1 class="k-title">Osier Lane</h1>
+<p class="k-lead">Pick-your-own orchard and willow workshop<br> by the slow bend of the river.</p>
+<a href="#picking" class="k-button">See what’s ripe</a></div>
+</header>
+<section id="picking">
+<div class="across"><h2 class="k-title">What’s ripe</h2><div id="weeks"></div></div>
+<div id="fruit" aria-live="polite"></div>
+<p id="hours">Pick Wednesday to Sunday, 9 am to 5 pm. Borrow a basket at the gate and weigh your fruit on the way out.</p>
+</section>
+<section id="workshop">
+<div class="k-painting" data-scene="willow" data-seed="23" data-cut="arch"></div>
+<div class="k-stack"><h2 class="k-title">Willow workshops</h2>
+<p>Spend a Saturday weaving a basket in the open shed. We’ll soak the rods overnight and have tools ready for you.</p>
+<form id="day" class="k-stack"></form></div>
+</section>
+<section id="walk"><div class="across"><h2 class="k-title">The river path</h2><p>From the gate and back, 2 miles on grass.</p></div>
+<div class="k-painting" data-scene="garden" data-bleed="left right" id="view"></div>
+<div id="fields"></div><p id="directions" aria-live="polite"></p></section>
+<section id="tree"><div class="k-stack"><h2 class="k-title">Reserve a tree</h2>
+<p>£45 for the harvest season. We tend your tree and you take home all the fruit it bears. Bring family to pick with you between August and October.</p><div id="treeArt" data-scene="lane" data-seed="3" class="k-painting"></div></div>
+<form class="k-card k-stack" id="season"></form></section>
+</main>
+<footer><a class="brand" href="#home">Osier Lane</a><details class="k-fold"><summary>Mix colours</summary><div class="k-mixer"></div></details></footer>
+</html>

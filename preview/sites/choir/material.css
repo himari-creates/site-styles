@@ -1,0 +1,187 @@
+@font-face { font-family: "Grenze Gotisch"; src: url(fonts/grenze-gotisch.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+/* stained-glass.css
+   1  the variables, and what they start as
+   2  what every window needs
+   3  palettes         .sg-chartres  .sg-tudor  .sg-tiffany ...
+   4  ready-made parts .sg-button  .sg-card  .sg-tabs ...
+   5  the same parts when there's no WebGL
+   Sections 3 to 5 are optional. Delete what you don't use. */
+
+/* ---------------------------------------------------------------- 1. variables */
+
+/* These don't inherit, so a button inside a card isn't cut like the card. Palettes (--sg-1 to --sg-6) do. */
+/* Sizes take a plain number (pixels), a length such as 2vw or .5em, or clamp(). */
+@property --sg-cut { syntax: "*"; inherits: false; }
+@property --sg-size { syntax: "<length> | <number> | auto"; inherits: false; initial-value: auto; }
+@property --sg-lead { syntax: "<length> | <number> | auto"; inherits: false; initial-value: auto; }
+@property --sg-rim { syntax: "<length> | <number> | auto"; inherits: false; initial-value: auto; }
+@property --sg-shape { syntax: "*"; inherits: false; }
+@property --sg-glass { syntax: "*"; inherits: false; }
+@property --sg-use { syntax: "*"; inherits: false; }
+@property --sg-colours { syntax: "*"; inherits: false; }
+@property --sg-colour { syntax: "*"; inherits: false; }
+/* Colours are real colours, so color-mix(), oklch(from ...) and transitions all work on them. */
+@property --sg-1 { syntax: "<color>"; inherits: true; initial-value: #3568cc; }
+@property --sg-2 { syntax: "<color>"; inherits: true; initial-value: #c01f30; }
+@property --sg-3 { syntax: "<color>"; inherits: true; initial-value: #eeb23a; }
+@property --sg-4 { syntax: "<color>"; inherits: true; initial-value: #2f8f5c; }
+@property --sg-5 { syntax: "<color>"; inherits: true; initial-value: #7440a4; }
+@property --sg-6 { syntax: "<color>"; inherits: true; initial-value: #dde7e4; }
+@property --sg-accent { syntax: "<number> | auto"; inherits: false; initial-value: auto; }
+@property --sg-lit { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --sg-dim { syntax: "<number>"; inherits: false; initial-value: .3; }
+@property --sg-value { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sg-paint { syntax: "*"; inherits: false; }
+@property --sg-frame { syntax: "<length> | <number> | auto"; inherits: false; initial-value: auto; }
+@property --sg-frame-kind { syntax: "*"; inherits: false; }
+@property --sg-frame-colour { syntax: "*"; inherits: false; }
+@property --sg-cast { syntax: "<number> | auto"; inherits: false; initial-value: auto; }
+@property --sg-seed { syntax: "<number> | auto"; inherits: false; initial-value: auto; }
+@property --sg-ground { syntax: "*"; inherits: false; }
+@property --sg-scale { syntax: "<number> | auto"; inherits: false; initial-value: auto; }
+@property --sg-vary { syntax: "<number> | auto"; inherits: false; initial-value: auto; }
+@property --sg-bend { syntax: "<number> | auto"; inherits: false; initial-value: auto; }
+@property --sg-calm { syntax: "<number> | auto"; inherits: false; initial-value: auto; }
+
+:root {
+  --sg-came: lead;
+  --sg-pale: #fffaf0;
+  --sg-dark: #17130f;
+  --sg-focus: #ffd24a;
+}
+
+/* ---------------------------------------------------------------- 2. every window */
+
+:where([data-sg]) { isolation: isolate; border: 0; background: none; box-sizing: border-box; }
+:where([data-sg]:not(dialog)) { position: relative; }
+canvas:is(.sg-glass, .sg-cast) { margin: 0 !important; padding: 0 !important; border: 0 !important; min-width: 0 !important; min-height: 0 !important; } /* so a rule like ".menu > *" can't move the glass */
+.sg-glass { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+.sg-cast { position: absolute; top: 100%; z-index: -2; pointer-events: none; display: block; max-width: none; }
+
+/* The kit works out whether the glass came out pale or dark, and sets data-sg-ink to match. */
+[data-sg-ink="light"] { color: var(--sg-pale); text-shadow: 0 1px 2px rgb(0 0 0 / .75), 0 0 10px rgb(0 0 0 / .45); }
+[data-sg-ink="dark"] { color: var(--sg-dark); text-shadow: 0 0 6px rgb(255 255 255 / .55); }
+
+/* Letters: the real words stay put, see-through, on top of the glass ones. */
+.sg-lit [data-sg="letters"], .sg-lit [data-sg="letters"] * { -webkit-text-fill-color: transparent; text-shadow: none; }
+.sg-lit [data-sg="letters"] ::selection, .sg-lit [data-sg="letters"]::selection { background: rgb(255 210 74 / .4); }
+.sg-lit [data-sg="art"] > svg, .sg-lit [data-sg="picture"]:not([data-sg-bare]) > :is(img, canvas:not([class^="sg-"]), video) { opacity: 0; }
+[data-sg="art"] > svg, [data-sg="picture"] > :is(img, canvas:not([class^="sg-"]), video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+:where([data-sg]):focus-visible, [data-sg] :where(a, button, [tabindex]):focus-visible { outline: 3px solid var(--sg-focus); outline-offset: 3px; }
+
+/* No WebGL, no script, or not loaded yet: a still photo of the glass, tinted, in a lead edge. The parts look after themselves in section 5. */
+:root:not(.sg-lit) :where([data-sg]:not([data-sg="letters"], [data-sg="art"], [data-sg="picture"])) { --flat: var(--sg-colours, var(--sg-1)); background: url(textures/antique.webp) 0 0 / 300px, linear-gradient(90deg, var(--flat), var(--flat)); background-blend-mode: hard-light; box-shadow: inset 0 0 0 1px #14161a, inset 0 0 0 3px #4a4e55, inset 0 0 0 5px #1d2024, inset 0 0 14px 4px rgb(0 0 0 / .45); color: var(--sg-pale); text-shadow: 0 1px 2px rgb(0 0 0 / .8); }
+
+/* When the browser won't let the script read a picture, the lead goes over the real one instead. */
+[data-sg-bare] > .sg-glass { z-index: 1; }
+
+/* On paper: no glass, but every word, drawing and picture is still there. */
+@media print {
+  canvas:is(.sg-glass, .sg-cast) { display: none !important; }
+  [data-sg], [data-sg] * { color: #000 !important; text-shadow: none !important; -webkit-text-fill-color: currentColor !important; }
+  [data-sg]:not([data-sg="letters"], [data-sg="art"], [data-sg="picture"]) { outline: 1px solid #777; outline-offset: -1px; }
+  [data-sg="art"] > svg, [data-sg="picture"] > :is(img, canvas, video), .sg-slider input, .sg-toggle input, .sg-check input { opacity: 1 !important; }
+}
+
+/* ---------------------------------------------------------------- 3. palettes */
+
+/* Put one on <html>, a section, or a single window. Everything inside follows. */
+.sg-chartres { --sg-1: #2f5fc6; --sg-2: #b81a2c; --sg-3: #e9a834; --sg-4: #2b8558; --sg-5: #6d3ba0; --sg-6: #d5e2ea; --sg-came: lead; }
+.sg-tudor { --sg-1: #e3dcb6; --sg-2: #a9b98a; --sg-3: #d59a3c; --sg-4: #7f9f8c; --sg-5: #b5503a; --sg-6: #f0ead4; --sg-came: lead; }
+.sg-tiffany { --sg-1: #4d9a9c; --sg-2: #d9793f; --sg-3: #e6c069; --sg-4: #5b8a4a; --sg-5: #8a4a78; --sg-6: #e6dcc2; --sg-came: copper; }
+.sg-prairie { --sg-1: #ead9a4; --sg-2: #c9782a; --sg-3: #8f9a3c; --sg-4: #4f6e3a; --sg-5: #9c3b26; --sg-6: #f3ecd6; --sg-came: brass; }
+.sg-parlour { --sg-1: #a8202f; --sg-2: #23704c; --sg-3: #e3a83f; --sg-4: #27509e; --sg-5: #d8c9a0; --sg-6: #efe6cf; --sg-came: tin; }
+.sg-sea { --sg-1: #6fb7bd; --sg-2: #2f6f9c; --sg-3: #cfe3da; --sg-4: #e8cf9a; --sg-5: #3f8f86; --sg-6: #eaf2ee; --sg-came: tin; }
+.sg-blush { --sg-1: #e9a7ab; --sg-2: #c9566f; --sg-3: #f1cf9e; --sg-4: #9db78f; --sg-5: #a67bb0; --sg-6: #f6e7e0; --sg-came: brass; }
+.sg-clear { --sg-1: #e4ebe8; --sg-2: #cfdedd; --sg-3: #dcd6c0; --sg-4: #c4d6cf; --sg-5: #d3d6e0; --sg-6: #f1f3ef; --sg-came: lead; }
+/* Your own: set --sg-brand to one colour and the other five are worked out from it. */
+.sg-brand { --sg-1: var(--sg-brand); --sg-2: oklch(from var(--sg-brand) .52 .17 calc(h + 150)); --sg-3: oklch(from var(--sg-brand) .82 .14 82); --sg-4: oklch(from var(--sg-brand) .58 .12 calc(h - 70)); --sg-5: oklch(from var(--sg-brand) .42 c calc(h + 28)); --sg-6: oklch(from var(--sg-brand) .92 .025 h); }
+
+/* ---------------------------------------------------------------- 4. ready-made parts */
+
+/* All of these are ordinary elements: put the class on, add an empty data-sg, change any variable you like. */
+
+@media (prefers-reduced-motion: no-preference) { :is(.sg-button, .sg-badge, .sg-toggle, .sg-check, .sg-nav > *, .sg-tabs > *, .sg-progress) { transition: --sg-lit .25s ease-out, --sg-value .5s ease-out, translate .12s; } }
+
+/* button: <button class="sg-button" data-sg>Book a table</button> */
+.sg-button { --sg-cut: plain; --sg-lead: 4; --sg-vary: .06; --sg-bend: .8; --sg-calm: .8; display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 46px; padding: .55em 1.4em; border-radius: 9px; font: inherit; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sg-button:hover { --sg-lit: 1.35; }
+.sg-button:active { --sg-lit: .8; translate: 0 1px; }
+.sg-button:disabled { --sg-lit: .32; cursor: not-allowed; }
+
+/* badge: <span class="sg-badge" data-sg>New</span> */
+.sg-badge { --sg-cut: plain; --sg-lead: 2.4; --sg-vary: .04; --sg-bend: .5; --sg-calm: .85; display: inline-flex; align-items: center; min-height: 26px; padding: 3px 12px; border-radius: 99px; font-size: 14px; font-weight: 700; line-height: 1.2; }
+
+/* card: <article class="sg-card" data-sg> ... </article>. Coloured edge, pale middle to read on. */
+.sg-card { --sg-calm: .5; --sg-cut: border; --sg-size: 16; --sg-lead: 3.4; --sg-glass: wavy; --sg-bend: .5; --sg-vary: .1; --sg-colours: #f3ecd9, var(--sg-1), var(--sg-2), var(--sg-3), var(--sg-4); display: block; padding: 42px; }
+
+/* panel: plainer than the card, no coloured edge. Good for long text and forms. */
+.sg-panel { --sg-calm: .6; --sg-cut: plain; --sg-lead: 5; --sg-glass: wavy; --sg-bend: .4; --sg-vary: .04; --sg-colours: #f3ecd9; display: block; padding: 28px; border-radius: 6px; }
+
+/* nav: <nav class="sg-nav" data-sg><a href="..." aria-current="page">Home</a><a href="...">Rooms</a></nav>. One piece of glass a link. */
+.sg-nav { --sg-calm: .8; --sg-cut: fit; --sg-lead: 4; --sg-bend: .8; --sg-vary: .08; display: flex; flex-wrap: wrap; border-radius: 8px; }
+.sg-nav > * { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 20px; --sg-colour: var(--sg-1); --sg-lit: .62; font: inherit; font-weight: 700; text-decoration: none; background: none; border: 0; cursor: pointer; }
+.sg-nav > :hover { --sg-lit: .95; }
+.sg-nav > :is([aria-current], [aria-selected="true"], [aria-pressed="true"]) { --sg-lit: 1.2; --sg-colour: var(--sg-3); }
+
+/* tabs: the same, as a row of pointed windows. <div class="sg-tabs" role="tablist" data-sg><button role="tab" aria-selected="true">... */
+.sg-tabs { --sg-calm: .85; --sg-cut: lancets; --sg-lead: 4; --sg-bend: .8; display: flex; }
+.sg-tabs > * { flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 112px; padding: 40px 10px 16px; --sg-lit: .55; font: inherit; font-weight: 700; line-height: 1.2; background: none; border: 0; cursor: pointer; }
+.sg-tabs > :hover { --sg-lit: .85; }
+.sg-tabs > [aria-selected="true"] { --sg-lit: 1.25; }
+
+/* switch: <label class="sg-toggle"><span data-sg><input type="checkbox" role="switch"></span> Email me</label> */
+.sg-toggle { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; min-height: 44px; }
+.sg-toggle > [data-sg] { --sg-cut: slide; --sg-lead: 3; --sg-colours: #9fb0ad, var(--sg-4), var(--sg-3); --sg-dim: .45; --sg-value: 0; width: 72px; height: 36px; flex: none; border-radius: 99px; }
+.sg-toggle > :has(:checked) { --sg-value: 1; }
+.sg-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+/* slider: <span class="sg-slider" data-sg><input type="range" aria-label="Volume"></span> */
+.sg-slider { --sg-cut: slide; --sg-lead: 3; --sg-colours: #aebbb6, var(--sg-1), var(--sg-3); --sg-dim: .5; display: block; height: 38px; border-radius: 99px; }
+.sg-slider input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
+
+/* tick box or radio: <label class="sg-check"><span data-sg><input type="checkbox"></span> Window seat</label> */
+.sg-check { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; min-height: 44px; }
+.sg-check > [data-sg] { --sg-cut: plain; --sg-lead: 3; --sg-lit: .34; width: 30px; height: 30px; flex: none; border-radius: 4px; display: grid; place-items: center; }
+.sg-check > :has([type="radio"]) { border-radius: 50%; --sg-glass: crown; }
+.sg-check > :has(:checked) { --sg-lit: 1.3; }
+.sg-check > :has(:checked)::after { content: ""; width: 7px; height: 13px; margin-top: -4px; border: solid var(--sg-pale); border-width: 0 3px 3px 0; rotate: 42deg; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .8)); }
+.sg-check > :has([type="radio"]:checked)::after { width: 10px; height: 10px; margin: 0; border: 0; border-radius: 50%; background: var(--sg-pale); }
+.sg-check input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+/* text box: <label>Name <span class="sg-field" data-sg><input></span></label>. Works round input, select and textarea. */
+.sg-field { --sg-calm: .7; --sg-cut: plain; --sg-lead: 4; --sg-glass: wavy; --sg-bend: .35; --sg-vary: .03; --sg-colours: #f6f1e2; display: block; border-radius: 6px; }
+.sg-field > :is(input, select, textarea) { display: block; width: 100%; min-height: 50px; box-sizing: border-box; padding: 10px 18px; border: 0; background: none; font: inherit; color: var(--sg-dark); outline: 0; border-radius: inherit; }
+.sg-field > ::placeholder { color: #574f40; opacity: 1; }
+:is(.sg-field, .sg-slider, .sg-toggle > [data-sg], .sg-check > [data-sg]):has(:focus-visible) { outline: 3px solid var(--sg-focus); outline-offset: 3px; }
+
+/* progress: <div class="sg-progress" data-sg role="progressbar" aria-valuenow="60" style="--sg-value: .6"></div>. Taller than wide, it fills upwards. */
+.sg-progress { --sg-cut: steps; --sg-size: 34; --sg-lead: 3; --sg-calm: .6; --sg-vary: .1; --sg-colours: var(--sg-6), var(--sg-4); --sg-dim: .5; display: block; height: 26px; border-radius: 5px; }
+
+/* divider: <hr> can't hold glass, so <div class="sg-divider" data-sg role="separator"></div> */
+.sg-divider { --sg-cut: panes; --sg-size: 22; --sg-lead: 2.6; --sg-accent: .8; height: 18px; }
+
+/* round picture: <span class="sg-avatar" data-sg="picture"><img src="me.jpg" alt="Me"></span> */
+.sg-avatar { --sg-shape: round; --sg-size: 13; --sg-lead: 1.6; --sg-rim: 5; display: block; width: 120px; height: 120px; overflow: visible; }
+
+/* dialog: <dialog class="sg-dialog" data-sg> */
+.sg-dialog { --sg-calm: .5; --sg-cut: border; --sg-size: 20; --sg-lead: 4; --sg-glass: wavy; --sg-bend: .4; --sg-colours: #f3ecd9, var(--sg-1), var(--sg-2), var(--sg-3), var(--sg-4); width: min(440px, calc(100vw - 32px)); padding: 48px; overflow: visible; }
+.sg-dialog::backdrop { background: rgb(12 10 14 / .66); }
+
+/* ---------------------------------------------------------------- 5. the parts without WebGL */
+
+/* They still have to say what's chosen, ticked and how far along, so the real controls show through.
+   An upright progress bar needs --sg-way: 0deg here, as CSS can't tell which way it's standing. */
+:root:not(.sg-lit) :is(.sg-nav, .sg-tabs) { background: #1d2024; box-shadow: none; padding: 4px; gap: 3px; }
+:root:not(.sg-lit) :is(.sg-nav, .sg-tabs) > :not(canvas) { color: var(--sg-pale); text-shadow: 0 1px 2px rgb(0 0 0 / .8); background: url(textures/antique.webp) 0 0 / 300px, linear-gradient(rgb(0 0 0 / .4), rgb(0 0 0 / .4)), linear-gradient(var(--sg-1), var(--sg-1)); background-blend-mode: hard-light, normal; }
+:root:not(.sg-lit) :is(.sg-nav, .sg-tabs) > :is([aria-current], [aria-selected="true"], [aria-pressed="true"]) { color: var(--sg-dark); text-shadow: none; background: var(--sg-3); }
+:root:not(.sg-lit) :is(.sg-card, .sg-panel, .sg-dialog, .sg-field) { color: var(--sg-dark); text-shadow: none; background: #f3ecd9; }
+:root:not(.sg-lit) .sg-progress { background: linear-gradient(var(--sg-way, 90deg), var(--sg-4) calc(var(--sg-value) * 100%), #cfd6d2 0); }
+:root:not(.sg-lit) :is(.sg-slider, .sg-toggle > [data-sg], .sg-check > [data-sg]) { background: none; box-shadow: none; }
+:root:not(.sg-lit) :is(.sg-slider, .sg-toggle, .sg-check) input { opacity: 1; accent-color: var(--sg-4); }
+:root:not(.sg-lit) .sg-check > :has(:checked)::after { content: none; }
+:root:not(.sg-lit) .sg-button:disabled { opacity: .55; }

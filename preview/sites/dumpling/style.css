@@ -1,0 +1,54 @@
+@import url(material.css);
+body { font-weight: 700; }
+body.cloth { background: var(--cloth, var(--check)) center top / 96px 96px; }
+.k-title { position: relative; isolation: isolate; line-height: .92; word-spacing: -.06em; color: transparent; text-wrap: wrap; }
+.no-kitchen .k-title, dialog .k-title { color: var(--ink); }
+.k-title .w { display: inline-block; white-space: nowrap; } .letters { position: absolute; pointer-events: none; z-index: 1; }
+h1.k-title { font-size: clamp(4.4rem, 17vw, 19rem); letter-spacing: -.012em; line-height: .84; }
+h2.k-title { font-size: clamp(3.2rem, 7.4vw, 7.4rem); } h3.k-title { font-size: clamp(2.3rem, 3.4vw, 3.3rem); }
+:is(.k-button, .k-home, .k-card, .k-badge, .k-fold, .k-choice label, .k-menu a, .k-menu button, .k-menu [aria-current]) { background: none; box-shadow: none; }
+.no-kitchen :is(.k-card, .k-fold, .k-choice label) { background: #fffaf4; } .no-kitchen .k-button { background: var(--jelly); }
+.k-button, .k-home { min-height: 62px; padding: .4em 1.8em .5em; font-weight: 900; color: var(--btn-ink, #fff); transition: scale .5s var(--bounce); }
+.k-button.k-second, .k-home { color: var(--cocoa); }
+.k-button:hover, .k-home:hover, .k-choice label:hover, .k-menu a:hover { filter: none; scale: 1.035 .98; }
+.k-button:active, .k-home:active, .k-choice label:active, .k-menu a:active { filter: none; translate: none; scale: 1.09 .84; transition-duration: .08s; }
+.k-card { padding: clamp(26px, 2.8vw, 42px) clamp(28px, 3.2vw, 48px); color: var(--cocoa); --ink: var(--cocoa); }
+.k-choice > div { gap: 14px; } .k-choice label, .k-menu a, .k-menu button { min-height: 60px; padding-inline: 1.5em; font-weight: 900; color: var(--cocoa); transition: scale .5s var(--bounce); }
+.k-menu { gap: 14px; } .k-choice label:has(:checked), .k-menu [aria-current] { color: var(--btn-ink, #fff); }
+.k-badge { color: var(--cocoa); font-weight: 900; padding: .25em 1em .35em; }
+.crust { position: relative; isolation: isolate; display: block; } .k-field :is(input, textarea, select) { background: none; padding: .9em 1.5em; min-height: 70px; color: var(--cocoa); font-weight: 700; }
+.k-field :focus-visible { outline: 0; } .crust:has(:focus-visible) { outline: 4px solid var(--ink); outline-offset: 3px; border-radius: 36px; }
+.k-check input { position: absolute; opacity: 0; width: 48px; height: 48px; } .k-check { position: relative; min-height: 56px; } .bite { flex: none; display: block; }
+.no-kitchen .k-check input { position: relative; opacity: 1; }
+.k-check:has(:focus-visible), .groove:has(:focus-visible) { outline: 4px solid var(--ink); outline-offset: 5px; border-radius: 30px; }
+.groove { position: relative; display: block; flex: none; } .groove canvas { position: absolute; pointer-events: none; }
+.groove input, .k-switch .groove input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.k-fold { padding: 10px 34px; color: var(--cocoa); } .k-fold summary { font-weight: 900; } .k-fold > :not(summary, canvas) { padding-bottom: .3em; }
+.news:not(:empty), dialog.notice { background: #fffaf4; color: var(--cocoa); border-radius: 40px; font-weight: 900; box-shadow: inset 0 -7px 0 #f3dcc8, 0 16px 34px -10px #70142c80; }
+.k-friend { display: block; width: 100%; aspect-ratio: 1; touch-action: manipulation; cursor: pointer; }
+.k-folded { background: none; box-shadow: none; }
+
+/* The burger is the menu. It sits at the top right of the window. Add k-left for the other side. */
+.k-burger { position: fixed; z-index: 40; top: 16px; right: 22px; width: 236px; height: 0; } .k-burger.k-left { right: auto; left: 22px; }
+.k-burger ul { margin: 0; padding: 0; list-style: none; } .k-burger li, .k-burger .bun { position: absolute; left: 0; top: 0; width: 236px; transform-origin: 50% 0; will-change: transform; isolation: isolate; }
+.k-burger .bun { height: 82px; z-index: 12; padding: 0; border: 0; background: none; cursor: pointer; } .k-burger .bun[aria-expanded="false"]::after { content: ""; position: absolute; inset: 0 0 auto; height: 230px; }
+.k-burger :is(a, li button) { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: 900 19px/1 var(--body); text-decoration: none; cursor: pointer; transition: translate .4s var(--bounce); }
+.k-burger ul:not([inert]) :is(a, button):is(:hover, :focus-visible) { translate: -10px 0; } .k-burger.k-left ul:not([inert]) :is(a, button):is(:hover, :focus-visible) { translate: 10px 0; }
+.k-burger :is(a, li button) > span { opacity: var(--open, 0); } .k-burger li[data-layer="cheese"] > * { padding-bottom: 27px; } .k-burger li:is([data-layer="leaf"], [data-layer="ham"], [data-layer="egg"]) > * { padding-bottom: 9px; }
+.no-kitchen .k-burger { position: static; width: auto; height: auto; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 14px var(--edge); }
+/* Kebab, meatballs and bento open on a paper doily. */
+.k-plate { position: relative; width: min(100%, 340px); } .k-plate > canvas { display: block; width: 100%; height: 340px; } .k-plate[data-menu="bento"] > canvas { height: 430px; margin-top: -90px; }
+.k-plate .lid { position: absolute; inset: 0; border: 0; border-radius: 60px; background: none; cursor: pointer; } .k-plate[data-menu="bento"] .lid { top: -90px; }
+.on-plate { position: absolute; inset: 0; pointer-events: none; } .k-plate[data-menu="bento"] .on-plate { top: -90px; }
+.on-plate > * { position: absolute; left: 0; top: 0; display: grid; place-items: center; min-width: 58px; min-height: 48px; padding: 4px 14px 6px; border: 0; border-radius: 26px; background: #fffaf4; color: var(--cocoa); font: 900 18px/1.05 var(--body); text-align: center; white-space: nowrap; pointer-events: auto; cursor: pointer; box-shadow: 0 4px 0 rgb(120 30 50 / .16); }
+.k-plate[data-menu="bento"] .on-plate > * { padding: 1px 7px 3px; min-height: 0; min-width: 44px; border-radius: 12px; font-size: 16px; box-shadow: none; } .k-plate[data-menu="bento"] .on-plate > ::before, .k-plate[data-menu="bento"] .on-plate > *::before { content: ""; position: absolute; inset: -34px -4px -6px; } .on-plate[inert] > * { pointer-events: none; } .on-plate > :is(:hover, :focus-visible) { background: var(--jelly); color: var(--btn-ink, #fff); }
+/* A pie of places. */
+.k-pie { position: relative; aspect-ratio: 1; width: min(100%, 640px); } .k-pie > canvas { width: 100%; height: 100%; }
+.k-pie > :is(a, button) { position: absolute; translate: -50% -50%; min-height: 48px; padding: 8px 18px 10px; border: 0; border-radius: 30px; background: #fffaf4; color: var(--cocoa); font: 900 18px/1.2 var(--body); cursor: pointer; box-shadow: 0 4px 0 rgb(120 30 50 / .16); } .k-pie > :is([aria-current], [aria-pressed="true"]) { background: var(--cocoa); color: #fff; }
+.no-kitchen .k-pie { aspect-ratio: auto; display: flex; flex-wrap: wrap; gap: 10px; } .no-kitchen .k-pie > * { position: static; translate: none; }
+/* The toaster. */
+.toaster { position: fixed; z-index: 41; right: 26px; bottom: 14px; width: 172px; height: 96px; pointer-events: none; } .toaster > canvas { position: absolute; }
+.toaster .slot { position: absolute; left: -10px; right: -10px; bottom: 77px; height: 260px; overflow: hidden; } .toaster .pop { position: absolute; left: 13px; bottom: 0; width: 166px; height: 162px; isolation: isolate; display: grid; place-items: center; transform: translateY(180px); }
+.toaster p { width: 128px; margin: 0; padding-bottom: 14px; font: 900 16px/1.2 var(--body); text-align: center; text-wrap: balance; }
+@media (max-width: 620px) { .k-burger { right: 10px; top: 10px; } .k-burger.k-left { left: 10px; } .toaster { right: 8px; } }
+.k-burger .bun:focus-visible { border-radius: 44px; }

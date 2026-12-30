@@ -1,0 +1,26 @@
+/* Cast lettering with soft corners. */
+@font-face{font-family:Lilita;src:url(fonts/Lilita.ttf)}
+/* Ink for small labels and correspondence. */
+@font-face{font-family:DM;src:url(fonts/Sans.ttf)}
+:root{
+/* Blue-black printing ink. */
+--ink:#102f37;
+/* Warm enamel. */
+--red:#d93820;
+/* Deep green paint. */
+--green:#00635e;
+/* Unbleached stock. */
+--cream:#fff4d6;
+/* Spun brass. */
+--brass:#ffbb38;
+}
+/* Painted cast lettering. */
+.cast{font:400 1em/.92 Lilita,sans-serif;letter-spacing:-.024em}
+/* Deep enamel with a rolled edge. */
+.enamel{background:var(--green);color:white;border:3px solid #103d40;box-shadow:inset 0 3px #ffffff42,0 5px #103d40,0 9px #6c351626;border-radius:13px}
+/* Red lacquer on a rubber foot. */
+.lacquer{background:#c5321c;color:white;border:3px solid #812411;box-shadow:inset 0 4px #ffffff38,0 6px #812411,0 10px #59260021;border-radius:40px}
+/* Folded stationery. */
+.stock{color:var(--ink);background:var(--cream);box-shadow:0 3px #c28b4c,0 9px #49281021;border-radius:4px}
+/* Brass nameplate with a punched rim. */
+.brass{background:#ffd05c;color:var(--ink);border:3px solid #863e16;border-radius:9px;box-shadow:inset 0 3px #fff0a0,0 5px #863e16}

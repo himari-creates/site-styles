@@ -1,0 +1,44 @@
+@import url(material.css);
+/* The glass is drawn behind these, so every part here is only layout and lettering. */
+body { position: relative; overflow-x: clip; }
+body > :not(.prism-stage) { position: relative; }
+.k-title { line-height: 1.02; word-spacing: .16em; }
+:is(.k-card, .k-fold) .k-title { word-spacing: .06em; }
+h1.k-title { font-size: clamp(3.6rem, 14vw, 17rem); line-height: .96; }
+.k-title .l { display: block; width: max-content; max-width: none; }
+.gl .k-title .l { color: transparent; }
+.gl .k-title .l::selection { color: transparent; background: rgb(120 140 255 / .3); }
+:is(.k-card, .k-button, .k-home, .k-fold, .k-badge, .k-choice label) { background: none; box-shadow: none; border-radius: 20px; color: var(--ink); }
+.k-button.k-second { background: none; color: var(--ink); }
+.k-card { padding: clamp(28px, 3.4vw, 54px) clamp(30px, 3.6vw, 58px); }
+.k-button, .k-home { min-height: 64px; padding-inline: 1.9em; }
+.k-button:hover, .k-home:hover, .k-button:active, .k-home:active { filter: none; }
+.k-field :is(input, textarea, select) { min-height: 68px; padding: .8em 1.4em; background: none; color: var(--ink); font-size: 1.1em; }
+.k-choice > div { gap: 0; padding: 7px; }
+.k-choice label { flex: 1 0 auto; background: none; }
+.k-choice label:has(:checked) { background: none; color: var(--ink); }
+.k-switch input { width: 84px; height: 42px; background: none; box-shadow: none; }
+.k-switch input::after, .k-check input:checked::after { display: none; }
+.k-switch input:checked { background: none; }
+.k-check input { width: 44px; height: 44px; background: none; box-shadow: none; }
+.k-check input:checked::after { display: block; inset: 12px; border-radius: 6px; background: linear-gradient(120deg, #ff5a6a, #ffd24a 30%, #4fe08a 55%, #4a8dff 78%, #8b48ff); }
+.k-slider input::-webkit-slider-runnable-track { background: none; box-shadow: none; }
+.k-slider input::-moz-range-track { background: none; box-shadow: none; }
+.k-slider input::-webkit-slider-thumb { opacity: 0; }
+.k-slider input::-moz-range-thumb { opacity: 0; }
+.k-fold { padding: 14px clamp(28px, 3vw, 50px); }
+.k-menu { position: fixed; z-index: 10; left: 50%; top: 14px; translate: -50% 0; flex-wrap: nowrap; gap: 0; width: max-content; max-width: calc(100vw - 28px); min-height: 68px; padding: 6px 12px; overflow-x: auto; scrollbar-width: none; }
+body > .k-menu, .k-menu { position: fixed; }
+.prism-menu { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.k-menu [aria-current] { background: none; color: var(--ink); }
+.k-pane { display: grid; place-items: center; min-height: 46svh; }
+.k-screen { display: block; width: 100%; border-radius: 22px; }
+.news:not(:empty), dialog.notice { background: color-mix(in srgb, var(--wall) 72%, white); color: var(--ink); border-radius: 22px; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 5px #b9a6ff66, inset 0 0 0 7px #8fe9d066, 0 24px 60px -16px #1a103a99; }
+[data-lights="off"] :is(.news:not(:empty), dialog.notice) { background: #1b1a24; box-shadow: inset 0 0 0 2px #ffffff55, inset 0 0 0 5px #b9a6ff55, 0 24px 60px -16px #000; }
+/* Without WebGL 2 the parts are plain plates and the controls still show their state. */
+.no-gl :is([data-g], .k-menu) { background: rgb(255 255 255 / .55); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .8); }
+.no-gl .k-choice label:has(:checked), .no-gl .k-switch input:checked { background: #fff; }
+.no-gl .k-slider input::-webkit-slider-runnable-track { background: linear-gradient(90deg, #7a6cff var(--at), #fff 0); }
+.no-gl .k-slider input::-webkit-slider-thumb { opacity: 1; }
+@media (max-width: 599px) { .k-card { padding: 28px 26px; } .k-button, .k-home { padding-inline: 1.4em; } }
+.k-folded { background: none; box-shadow: none; }

@@ -1,0 +1,77 @@
+:root{--edge:5vw}
+body{font-size:19px}
+.u-middle{padding:3.4vh 4vw;gap:6vw}
+.u-middle .u-name{font-size:clamp(34px,3.2vw,58px);letter-spacing:-.065em}
+.u-middle div a{font-size:18px;white-space:nowrap}
+.u-middle div a:not([aria-current]){opacity:.94}
+.u-middle div a:hover,.u-middle div a[aria-current]{color:#5247bf}
+body:has(.hero) .u-middle{position:absolute;inset:0 0 auto}
+.hero.u-now{height:100svh;min-height:600px;display:flex;align-items:end;justify-content:space-between;padding:0 var(--edge) 6vh;gap:20px}
+.hero h1.k-title,.room h1.k-title{max-width:none;font-size:clamp(44px,5vw,98px);margin:0 0 18px;word-spacing:0}
+.hero p{font-size:clamp(18px,1.45vw,24px);font-weight:600}
+.time{display:flex;align-items:center;gap:30px}
+.clock{width:clamp(250px,23vw,460px);text-align:center;gap:0}
+.clock output{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+.track{display:flex;gap:12px;align-items:center}
+.track svg{width:25px;flex:none}
+.track input{min-width:0}
+.k-button{font-size:18px;min-height:60px;padding-inline:28px}
+.room{padding:6vh var(--edge) 10vh;max-width:1560px;margin:auto}
+.room p{max-width:55ch}
+.gallery{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;margin-top:5vh}
+.gallery a{color:inherit;font-size:23px}
+.gallery a:first-child{grid-row:span 2}
+.gallery canvas{display:block;width:100%;height:27vh;margin-bottom:12px;object-fit:cover}
+.gallery a:first-child canvas{height:calc(54vh + 82px)}
+.gallery a:hover canvas{filter:brightness(1.09)}
+.drag{position:absolute;inset:17% 0 27%;cursor:grab;touch-action:none}
+.drag:active{cursor:grabbing}
+.lab-controls{width:38%;display:flex;gap:24px}
+.lab-controls label{flex:1}
+.story, .brief{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.story canvas{width:100%;display:block;margin-top:36px}
+.story section{margin-bottom:48px}
+.story .k-title,.brief .k-title{font-size:clamp(30px,3vw,55px)}
+.story aside{position:sticky;top:40px}
+.k-field textarea{min-height:145px;resize:vertical}
+.brief form{gap:22px}
+.brief article{overflow-wrap:anywhere}
+.brief article p{white-space:pre-line}
+.k-field input::placeholder,.k-field textarea::placeholder{color:#53515a}
+@media(max-width:900px){
+.u-middle{gap:3vw}.u-middle>div{gap:3vw}
+.time{gap:12px}.clock{width:220px}.hero h1.k-title{font-size:4.9vw}
+}
+@media(max-width:760px){
+.u-middle{display:flex;flex-wrap:wrap;justify-content:center;padding:19px 0 0;gap:5px 5vw}
+.u-middle .u-name{order:-1;width:100%;text-align:center}
+.u-middle div a{font-size:16px}
+.u-middle>div{gap:5vw}
+.hero.u-now{flex-direction:column;justify-content:end;align-items:center;text-align:center;padding:0 4vw 4svh;gap:20px;min-height:670px}
+.hero h1.k-title{font-size:clamp(36px,9vw,58px);margin-bottom:12px}
+.hero p{font-size:17px}
+.time{width:min(100%,460px);gap:16px}
+.clock{flex:1;min-width:0}.track{gap:6px}.track svg{width:21px}
+.k-button{padding-inline:21px;font-size:17px}
+.clock output{font-size:18px}
+.lab-controls{width:100%}.lab-controls label{min-width:0}
+.drag{inset:18% 0 36%}
+.story,.brief,.gallery{display:flex;flex-direction:column}
+.story aside{position:static}.brief>*{width:100%}
+.gallery a:first-child canvas,.gallery canvas{height:32vh}
+.room h1.k-title{font-size:8vw}
+}
+@media(max-width:370px){.u-middle,.u-middle>div{column-gap:3vw}}
+body>#background{position:absolute;inset:0;pointer-events:none}
+.story canvas{height:33vh}
+.hero>div:has(h1){width:46%}
+@media(max-width:760px){.hero>div:has(h1){width:100%}.hero .k-title .l{margin-inline:auto}}
+.no-gl .prism-stage{display:none}
+.no-gl[data-lights="off"] .k-button{background:#292c41}
+@media(max-width:760px){.hero h1.k-title{font-size:min(9vw,58px)}}
+.hero p{font-size:clamp(19px,1.45vw,24px)}
+.u-name:hover{color:#46379e}
+.u-middle a:active{transform:scale(.96)}
+/* Prism draws the glass rail and bead. Leave the input in place for touch and keys. */
+.gl .k-slider input{opacity:0}
+.gl .k-slider:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:5px;border-radius:16px}

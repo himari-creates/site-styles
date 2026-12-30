@@ -1,0 +1,114 @@
+#ocean{position:fixed;inset:-3vh 0 0;pointer-events:none;overflow:hidden;z-index:0;background:radial-gradient(ellipse at 50% -5%,#e3ffffdb,transparent 34%),linear-gradient(#00f4ff66,#00c4f244 35%,#0060b577 72%,#013e77df)}
+html{background:linear-gradient(#30e0f6,#0061b0)}
+#ocean:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 115deg at 49% -20%,#caffff22 0deg,transparent 4deg 7deg,#aaffff1f 9deg,transparent 10deg 15deg);mask-image:linear-gradient(black,transparent 84%);filter:blur(6px)}
+#sunlight,#garden{position:absolute;width:100%;height:100%;bottom:0}
+#sunlight{top:0;height:38%;mix-blend-mode:screen}
+#air i{position:absolute;aspect-ratio:1;border-radius:50%;box-shadow:inset 1px 2px 3px #fff9,inset -2px -3px 4px #64ffffbd,0 1px 3px #004fa369;background:radial-gradient(ellipse at 29% 20%,white 2%,transparent 15%),radial-gradient(circle at 61% 81%,#fff9,transparent 14%),radial-gradient(transparent 49%,#e2fbff57 68%,white);animation:float 8s ease-in-out infinite}
+[data-time=night] #ocean{filter:brightness(.52)}
+main{z-index:1}
+body:has(.k-dock) main{padding-bottom:0}
+.u-low{height:100svh;min-height:635px;padding:0;display:block;isolation:isolate}
+.hud{position:absolute;top:clamp(18px,3vw,42px);left:3vw;right:3vw;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.hud .reading{display:flex;align-items:center;padding:10px 21px;gap:13px;border-radius:40px;font-size:17px;line-height:1.1}
+.reading b{display:block;font-size:24px}
+.reading i{width:40px;height:40px}
+.hud .k-row{gap:12px}
+.hud .k-orb{width:54px;height:54px}
+.welcome{position:absolute;top:56%;transform:translateY(-50%);text-align:center;width:100%;pointer-events:none}
+main :is(.welcome,.room) h1.k-title:not(.glass .k-title){background:linear-gradient(white 26%,#e1ffff 51%,#abebff 55%,white 84%);background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #007aba) drop-shadow(0 5px 8px #00447a77);font-size:min(15vw,21vh);padding:0 .08em .13em;line-height:1.05;letter-spacing:-.065em}
+.welcome p.k-lead{margin:-.55em auto 1.05em;color:white;font-size:clamp(21px,1.9vw,32px);font-weight:700;text-shadow:0 2px 4px #004073,0 0 16px #00347995}
+.welcome .k-row{justify-content:center}
+.welcome a{pointer-events:auto;font-size:21px;min-width:200px;min-height:59px}
+.lime.btn{--b:#6cbd00;--bd:#479400;--bl:#c7ff45;--be:#438000;color:white;text-shadow:0 1px 3px #2d6000}
+.resident{position:absolute;display:block;filter:drop-shadow(0 14px 10px #002e6536)}
+.resident img{width:100%;display:block;animation:float 7s ease-in-out infinite}
+.r0{width:min(26vw,39vh);top:15%;left:11%;rotate:10deg;transform:scaleX(-1)}
+.r1{width:min(21vw,33vh);top:17%;right:10%;rotate:-9deg}
+.r1 img{animation-delay:-3s}
+.r2{width:min(13vw,22vh);top:11%;left:51%;rotate:-8deg}
+.r2 img{animation-delay:-5s}
+.r3,.r4{bottom:4%;width:min(15vw,23vh)}
+.r3{right:6%;rotate:-9deg}
+.r4{left:8%;rotate:19deg;width:min(12vw,19vh)}
+.r3 img,.r4 img{animation:none}
+@keyframes float{0%,100%{translate:0 -5%}50%{translate:0 5%}}
+.k-menu.shelf.u-tabs{inset:auto auto 0 50%;width:min(730px,96vw);padding:12px 16px 9px;align-items:end;background-color:#dcf6ffd4;border-radius:28px 28px 0 0;color:#043655}
+.k-menu.shelf.u-tabs a:has(i){flex:1;padding:0;color:#053652;font-size:17px}
+.k-menu.u-tabs a[aria-current] i{width:68px;height:68px}
+.k-menu.u-tabs a[aria-current] span{background:#07538c;color:white}
+.room{max-width:1000px;margin:auto;padding:36px 26px 170px;--gap:20px}
+main .room h1.k-title:not(.glass .k-title){font-size:clamp(43px,6vw,82px);margin:24px 0;text-align:center}
+.room .k-card,.room .k-fold{padding:clamp(20px,3vw,38px);background:var(--pane-solid)}
+.room h2{font-size:clamp(30px,4vw,48px)}
+.room p{margin:0;max-width:62ch}
+.room .k-home{font-size:20px}
+.guide,.visit,.booking{display:grid;grid-template-columns:32% 1fr;gap:24px;align-items:start}
+.guide nav a{justify-content:flex-start;gap:12px;padding:10px 15px}
+.guide nav img,.feed img{width:70px;height:48px;object-fit:contain}
+.specimen>img{width:100%;height:clamp(150px,25vh,270px);object-fit:contain;filter:drop-shadow(0 10px 7px #00385144)}
+.specimen a{justify-self:start}
+.feed{display:grid;grid-template-columns:110px 85px 1fr;gap:16px;align-items:center;font-weight:400;color:inherit}
+.feed strong,.feed b{font-size:22px}
+.facts,.turns{display:flex;justify-content:space-around;gap:10px;text-align:center;flex-wrap:wrap}
+.facts b,.sum{display:block;font-size:clamp(28px,4vw,48px);letter-spacing:-.05em}
+.water svg{width:100%;overflow:visible}
+.visit{grid-template-columns:4fr 5fr}
+.room .k-fold{padding:14px 22px}
+.booking{grid-template-columns:1.2fr 1fr}
+.price{display:grid;grid-template-columns:1fr 46px 25px 46px;align-items:center;text-align:center;gap:8px}
+.price div{text-align:left}
+.price button{padding:0;min-height:46px;font-size:24px}
+.notice h2{font-size:34px}
+.notice p{margin:0}
+@media(max-width:780px){
+ .room{padding:18px 14px 130px}
+ .guide,.visit,.booking{grid-template-columns:1fr}
+ .guide nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+ .guide nav a{min-height:44px;font-size:16px;padding:7px 12px}
+ .guide nav img{display:none}
+ .feed{grid-template-columns:1fr 70px;gap:4px}
+ .feed span{grid-column:1/-1}
+ .turns>div{width:44%}
+ .facts div{width:100%}
+ .k-menu.shelf.u-tabs{width:100%;gap:0;padding:8px 2px max(7px,env(safe-area-inset-bottom))}
+ .k-menu.shelf.u-tabs a:has(i){font-size:clamp(12px,3.45vw,16px)}
+ .k-menu.shelf.u-tabs i{width:min(12vw,48px);height:min(12vw,48px)}
+ .k-menu.u-tabs a[aria-current] i{width:min(14vw,56px);height:min(14vw,56px)}
+ .hud .reading{padding:8px 14px;font-size:16px;gap:8px}
+ .reading b{font-size:21px}
+ .hud .k-orb{width:46px;height:46px;min-height:46px}
+ .r0{width:40vw;left:3%;top:24%}
+ .r1{width:32vw;right:4%;top:28%}
+ .r2{width:20vw;top:14%;left:48%}
+ .welcome{top:57%}
+ main .welcome h1.k-title:not(.glass .k-title){font-size:22vw}
+ .welcome p.k-lead{font-size:21px;max-width:315px;margin:0 auto 20px}
+ .welcome .k-row{gap:9px}
+ .welcome a{font-size:clamp(16px,4vw,19px);padding:0 15px;min-width:0;min-height:51px}
+ .r3,.r4{bottom:12%;width:22vw}
+ .r4{width:18vw}
+}
+@media(max-height:710px) and (min-width:781px){.welcome{top:54%}main .welcome h1.k-title:not(.glass .k-title){font-size:17vh}.r0{top:14%}.r1{top:17%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.hud .reading{width:auto}
+.guide nav a{width:100%}
+.price button{justify-self:stretch}
+@media(max-width:780px){.guide nav a{width:auto}.r0{width:min(40vw,29svh)}.r1{width:min(32vw,25svh)}.r2{width:min(20vw,16svh)}main .welcome h1.k-title:not(.glass .k-title){font-size:min(22vw,14svh)}}
+@media(min-width:781px) and (max-width:1150px){.r3,.r4{bottom:16%;width:13vw}.r3{right:2%}.r4{left:3%}}
+main .room h1.k-title:not(.glass .k-title){background-image:linear-gradient(#075983,#022f50);filter:drop-shadow(0 1px 0 #fff8) drop-shadow(0 0 13px #d9ffff)}
+[data-time=night] main .room h1.k-title:not(.glass .k-title){background-image:linear-gradient(white,#bdefff);filter:drop-shadow(0 2px 6px #00365c)}
+.room h1[tabindex="-1"]:focus{outline:none}
+@media (min-width:500px) and (max-width:780px){.r0{top:19%}.r1{top:21%}.r3,.r4{width:16vw;bottom:16%}}
+@media (max-height:560px){.u-low{min-height:700px}.r3,.r4{bottom:14%;width:12vw}.r0{top:17%}.r1{top:20%}.r2{top:12%}.welcome{top:53%}}
+@media(max-width:780px){
+ .k-menu.shelf.u-tabs a:has(i){font-size:16px;letter-spacing:-.045em}
+ .k-menu.shelf.u-tabs a[aria-current] span{padding-inline:3px}
+ .k-menu.shelf.u-tabs{padding-inline:0}
+}
+@media(max-width:365px){
+ .k-menu.shelf.u-tabs a:has(i){letter-spacing:-.065em}
+ .k-menu.shelf.u-tabs a span{transform:scaleX(.88)}
+}
+.inside main{height:calc(100dvh - 119px);overflow-y:auto;scrollbar-width:thin}
+.inside .room{padding-bottom:40px}
+@media(max-width:780px){.inside main{height:calc(100dvh - 101px - env(safe-area-inset-bottom))}}

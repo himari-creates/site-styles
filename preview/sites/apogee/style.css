@@ -1,0 +1,15 @@
+@import url(material.css);
+:root { --ground: #02100b; --ink: var(--hot); --soft: #7fd9a0; --accent: #89ffae; --accent-ink: #02100b; --second: #0b3320; --second-ink: var(--hot); --card: #062515; --card-ink: var(--hot); --field: #010905; --body: Mono, monospace; --display: Pixel, monospace; --display-weight: 400; --round: 3px; --focus: #e9ffee; --lift: inset 0 0 0 2px #2f7a4b, inset 0 0 40px #0c4a2a; }
+body { background: repeating-linear-gradient(0deg, #0008033d 0 1px, #0000 1px 3px), radial-gradient(ellipse at 49% 44%, #073019, #03170e 52%, #010905 89%) fixed; }
+.k-title { text-shadow: 0 0 4px var(--flare), 0 0 22px #28ff6855; } p, label, summary { text-shadow: 0 0 9px #28ff6830; }
+/* Reverse video: lit phosphor with dark characters. */
+.k-button, .k-choice label:has(:checked), .k-menu [aria-current], .k-home { box-shadow: 0 0 14px #39ff7e59, 0 0 44px #39ff7e26; text-shadow: none; }
+.k-button.k-second, .k-choice label { box-shadow: inset 0 0 0 2px #41895d; }
+.k-home { background: #0b3320; color: var(--hot); box-shadow: inset 0 0 0 2px #5ddf8b, 0 0 16px #39ff7e33; }
+.k-field :is(input, textarea, select) { box-shadow: inset 0 0 0 2px #5ddf8b, inset 0 0 22px #0f5a33; caret-color: var(--beam); }
+.k-check input, .k-switch input { background: #010905; box-shadow: inset 0 0 0 2px #5ddf8b; } .k-switch input::after { border-radius: 2px; background: var(--beam); box-shadow: 0 0 12px var(--flare); } .k-switch input, .k-check input { border-radius: 3px; } .k-switch input:checked { background: #14552f; }
+.k-slider input { --track: 40px; height: 72px; }
+.k-slider input::-webkit-slider-runnable-track { height: 40px; border-radius: 0; background: repeating-linear-gradient(90deg, #02100b 0 3px, #0000 3px 12px), linear-gradient(90deg, #89ffae var(--at), #12432a 0); box-shadow: none; }
+.k-slider input::-webkit-slider-thumb { width: 10px; height: 60px; border-radius: 2px; margin-top: -10px; background: #e9ffee; box-shadow: 0 0 8px #89ffae, 0 0 26px #39ff7e; }
+.k-slider input::-moz-range-track { height: 40px; border-radius: 0; background: repeating-linear-gradient(90deg, #02100b 0 3px, #0000 3px 12px), linear-gradient(90deg, #89ffae var(--at), #12432a 0); box-shadow: none; }
+.k-slider input::-moz-range-thumb { width: 10px; height: 60px; border-radius: 2px; background: #e9ffee; box-shadow: 0 0 8px #89ffae, 0 0 26px #39ff7e; }

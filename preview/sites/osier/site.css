@@ -1,0 +1,63 @@
+nav,footer,.across{display:flex;align-items:center;justify-content:space-between;gap:20px}
+nav,footer{padding:18px 5%;position:sticky;top:0;z-index:10;background:var(--ground)}
+footer{position:relative;padding-block:50px}
+.brand{font:400 clamp(30px,2.65vw,46px)/1 var(--display);letter-spacing:-.04em;color:var(--ink)}
+.k-menu a{font:600 21px/1.2 var(--body)}
+.k-menu{gap:3vw}
+nav .k-button{font-size:19px;min-height:49px;padding-inline:1.65em}
+header{height:clamp(570px,46vw,850px);padding-top:clamp(100px,8.5vw,158px)}
+.k-words{justify-items:center;text-align:center;gap:18px}
+h1.k-title{font-size:clamp(90px,10.4vw,190px)}
+.k-words .k-lead{font-size:clamp(23px,1.98vw,34px);line-height:1.19;font-weight:500}
+.k-words a{margin-top:10px;--fill:var(--shade);color:white}
+section{margin:0 auto;padding:5vw 7%;scroll-margin-top:84px}
+header{scroll-margin-top:90px}
+h2.k-title{font-size:clamp(50px,5.5vw,100px)}
+p{margin:0;font-size:clamp(20px,1.6vw,26px);max-width:55ch;line-height:1.35}
+#fruit{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;text-align:center;margin-block:28px 50px}
+#fruit .k-painting{height:clamp(180px,18vw,330px);aspect-ratio:auto}
+#fruit p{margin:12px auto;max-width:26ch}
+#hours,#directions{margin:auto;text-align:center}
+#workshop,#tree{display:grid;grid-template-columns:40% 1fr;gap:7vw;align-items:center}
+#workshop>.k-painting{height:100%;aspect-ratio:auto;max-height:820px}
+.k-stack{gap:24px;min-width:0}
+.k-choice label{font-size:19px;min-height:47px;padding-inline:1.1em}
+.k-choice{min-width:0}
+#view{width:100vw;margin:30px -7vw;height:clamp(250px,29vw,520px);aspect-ratio:auto}
+#fields{display:grid;justify-content:center;margin-bottom:28px}
+#tree{grid-template-columns:1fr 44%}
+#treeArt{--shape:2.3}
+form p{font-size:20px}
+form .fine{font-size:19px;color:var(--soft)}
+@media(max-width:900px){
+nav{flex-wrap:wrap;gap:10px;padding:13px 5% 5px}
+.k-menu{order:3;width:100%;justify-content:space-around;gap:0}
+.k-menu a{font-size:18px;padding:6px}
+nav .k-button{font-size:17px;padding-inline:1.2em;min-height:42px}
+.across{flex-direction:column}
+section,header{scroll-margin-top:120px}
+#workshop,#tree{grid-template-columns:1fr}
+#workshop>.k-painting{height:290px}
+.k-choice label{padding-inline:12px;font-size:17px}
+}
+@media(max-width:650px){
+header{height:540px;padding-top:112px}
+h1.k-title{font-size:18vw}
+.k-words .k-lead{font-size:21px;max-width:78vw}
+.k-words br{display:none}
+.k-words{gap:16px}
+#fruit{grid-template-columns:1fr}
+section{padding-block:45px}
+#fruit .k-painting{height:205px}
+.brand{font-size:28px}
+.k-choice label{padding-inline:9px}
+.k-choice>div{padding:6px 3px}
+#tree form{padding:23px}
+}
+.k-words a{justify-self:center} nav{position:relative} header{scroll-margin-top:100px} section{scroll-margin-top:0} nav .k-button{--fill:var(--wash-pale);color:var(--ink)}
+footer{flex-wrap:wrap}footer details[open]{width:100%}
+body,nav,footer{background:repeating-linear-gradient(180deg,rgb(0 0 0 / .022) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgb(0 0 0 / .022) 0 1px,transparent 1px 3px),var(--ground)}
+nav{position:sticky}
+section{scroll-margin-top:90px}
+@media(max-width:900px){section,header{scroll-margin-top:125px}}
+.k-shuffle{--fill:var(--wash-pale);color:var(--ink)}

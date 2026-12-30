@@ -1,0 +1,15 @@
+@font-face { font-family: "Federo"; font-display: block; src: url(fonts/federo.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url(fonts/alegreya-sans-400.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(fonts/alegreya-sans-700.woff2) format("woff2"); }
+/* style.js mixes every one of these from four pigments: wash, shade, light and accent. This is the Lilies palette by day. */
+:root { --ground: #f5f1f7; --patch: #d4e0f6; --ink: #11271f; --soft: #3c5a4e; --line: #97acd0; --button: #b04363; --button-ink: #ffffff; --button-over: #244539; --link: #9c3e59; --wash: #84a5e0; --shade: #3e6f5d; --light: #dcc8e9; --accent: #d96886; --wash-pale: #c0d2f1; --light-pale: #e7dcef; --accent-pale: #f7cad3; }
+/* Bare primed canvas with a fine weave. */
+.canvas { background: repeating-linear-gradient(0deg, rgb(0 0 0 / .022) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0 / .022) 0 1px, transparent 1px 3px), var(--ground); }
+/* One loose brushstroke behind anything. --fill is the colour. --brush is --stroke-1 to 3, --bar-1, --dab-1 or 2, --patch-1 or 2, --line-1 or 2. */
+.daub { --brush: var(--stroke-1); --fill: var(--accent-pale); --spill: -.1em -.5em; position: relative; isolation: isolate; }
+.daub::before { content: ""; position: absolute; z-index: -1; inset: var(--spill, 0); background: var(--brush) center / 100% 100% no-repeat, var(--fill); background-blend-mode: hard-light; -webkit-mask: var(--brush) center / 100% 100% no-repeat; mask: var(--brush) center / 100% 100% no-repeat; pointer-events: none; }
+/* A painting. Give it any shape at all: --shape: 16/9, or a width and a height of its own. */
+.k-painting { position: relative; width: 100%; aspect-ratio: var(--shape, 4 / 3); }
+.k-painting > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.k-painting.k-ground { position: absolute; z-index: -1; inset: 0; height: 100%; aspect-ratio: auto; }
+.no-paint .k-painting { background: linear-gradient(var(--light), var(--wash) 55%, var(--shade)); }

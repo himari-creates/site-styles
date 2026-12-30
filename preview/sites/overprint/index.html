@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overprint</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="routes.js"></script>
+<script defer src="controls.js"></script>
+<script defer src="parts.js"></script>
+<script defer src="site.js"></script>
+<main>
+  <header>
+    <h1 class="k-title">Overprint</h1>
+    <p>Make a poster with two inks.</p>
+  </header>
+  <figure>
+    <canvas width="1800" height="2400" aria-label="Poster preview"></canvas>
+  </figure>
+  <form>
+    <label class="k-field">Headline
+      <input id="headline" name="headline" maxlength="24" value="RIPPLE" autocomplete="off" placeholder="Your title">
+    </label>
+    <fieldset class="k-choice">
+      <legend>Pattern</legend>
+      <div>
+        <label><input type="radio" name="pattern" value="Waves" checked>Waves</label>
+        <label><input type="radio" name="pattern" value="Rings">Rings</label>
+        <label><input type="radio" name="pattern" value="Fold">Fold</label>
+      </div>
+    </fieldset>
+    <fieldset class="k-choice">
+      <legend>Ink with black</legend>
+      <div>
+        <label><input type="radio" name="ink" value="Red" checked>Red</label>
+        <label><input type="radio" name="ink" value="Blue">Blue</label>
+        <label><input type="radio" name="ink" value="Lime">Lime</label>
+      </div>
+    </fieldset>
+    <label class="k-slider">Plate offset
+      <span class="plate" aria-hidden="true"></span>
+    </label>
+    <div class="k-row">
+      <button class="k-button" type="submit">Save PNG</button>
+      <button class="k-button k-second" type="reset">Reset</button>
+    </div>
+    <p>Your settings stay in this browser.</p>
+  </form>
+</main>
+</html>

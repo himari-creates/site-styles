@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rosebery Voices</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="routes.js"></script>
+<script defer src="controls.js"></script>
+<script defer src="parts.js"></script>
+<script defer src="style.js"></script>
+<script defer src="site.js"></script>
+<body>
+<div class="u-corner"><button class="k-button" popovertarget="places">Menu</button><nav popover id="places" class="k-card" aria-label="Main">
+<a href="#home" data-home>Rosebery Voices</a><a href="#listen">Listen &amp; read</a><a href="#next">Next singing</a><a href="#voice">Find your part</a><a href="#rehearsal">Rehearsals</a></nav></div>
+<main>
+<header id="home" class="u-low">
+<div class="windows">
+<div class="lancet" aria-hidden="true"></div>
+<button class="rose" data-object aria-label="Play Ubi caritas"></button>
+<div class="lancet" aria-hidden="true"></div>
+</div>
+<h1 class="k-title">Rosebery Voices</h1>
+<p class="k-lead">A London choir singing in empty churches.</p>
+<div class="k-row"><button class="k-button play">Listen to us</button><a class="k-button gold" href="#next">Where we sing next</a></div>
+</header>
+<section id="listen" class="u-panel">
+<article class="k-card">
+<div class="player"><h2 class="k-title">Ubi caritas</h2>
+<p>A setting for four voices, played here with choir samples.</p>
+<audio src="ubi.mp3" preload="metadata"></audio>
+<label class="k-slider"><span id="time">Playback position</span><input type="range" min="0" max="42" value="0" step=".1" aria-label="Playback position"></label>
+<div class="k-row"><button class="k-button play">Play</button><button class="k-button k-second" id="reset">Restart</button></div></div>
+<div><h3 class="k-title">The words</h3>
+<p lang="la">Ubi caritas et amor,<br>Deus ibi est.<br>Congregavit nos in unum<br>Christi amor.</p>
+<p>Where charity and love are,<br>God is there.<br>The love of Christ<br>has gathered us together.</p></div>
+</article></section>
+<section id="next" class="u-quiet">
+<div class="chapel" aria-hidden="true"></div><div><h2 class="k-title">Where we sing next</h2>
+<p class="k-lead">Saturday 23 January 2027 at 4 pm</p>
+<h3 class="k-title">St James, Clerkenwell</h3>
+<p>Clerkenwell Close, London EC1R 0EA</p>
+<p>We’ll sing <i>Ubi caritas</i> from the west end, then move into the chancel to hear how the echo changes. Take any pew. Entry is free.</p>
+<a class="k-button gold" href="singing.ics" download>Save the date</a></div></section>
+<section id="voice" class="u-wide"><h2 class="k-title">Find your voice part</h2>
+<p>Sing along on “ah” as the notes rise and fall. Try each part and choose the one that feels easiest, without reaching or pushing.</p>
+<fieldset class="k-choice"><legend>Choose a part to hear it</legend><div>
+<label><input type="radio" name="part" value="bass">Bass</label>
+<label><input type="radio" name="part" value="tenor">Tenor</label>
+<label><input type="radio" name="part" value="alto" checked>Alto</label>
+<label><input type="radio" name="part" value="soprano">Soprano</label>
+</div></fieldset>
+<p id="notes" aria-live="polite"></p>
+<div class="k-row"><button class="k-button" id="try">Play alto</button><button class="k-button gold" id="pick">This feels right</button></div>
+</section>
+<section id="rehearsal" class="u-panel"><div class="k-card">
+<h2 class="k-title">Come to a rehearsal</h2>
+<p class="k-lead">Wednesdays from 7 to 9 pm at St James, Clerkenwell.</p>
+<p>Come to the main door on Clerkenwell Close at 6.45 pm. We’ll give you a score and introduce you to someone in your part. You can change sections after the warm-up.</p>
+<p>Your first visit is free. No audition or booking needed.</p>
+<a class="k-button" id="calendar" download="rehearsal.ics">Save Wednesday</a></div></section>
+</main>
+<footer class="u-small"><div><a class="k-title" href="#home">Rosebery Voices</a><p>Clerkenwell, London</p><a href="audio-credits.txt" download>Audio credits</a></div><div><a href="#listen">Listen &amp; read</a><a href="#next">Where we sing next</a></div><div><a href="#voice">Find your part</a><a href="#rehearsal">Rehearsals</a></div></footer>
+</body></html>

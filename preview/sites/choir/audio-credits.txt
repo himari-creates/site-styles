@@ -1,0 +1,10 @@
+Rosebery Voices audio
+
+The four-part study for Ubi caritas and the voice exercises use the
+Choir Aahs samples from FluidR3 GM by Frank Wen. Samples rendered by
+the MIDI.js Soundfonts project, then sequenced, mixed and reverberated
+for this site. These tracks use open vowels throughout.
+
+Source https://github.com/gleitz/midi-js-soundfonts
+License Creative Commons Attribution 3.0 US
+https://creativecommons.org/licenses/by/3.0/us/

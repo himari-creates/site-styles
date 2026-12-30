@@ -1,0 +1,14 @@
+@import url(material.css);
+:root { --ground: var(--cream); --soft: #4a5c52; --accent: #215642; --accent-ink: #fff5d8; --second: #e7cca0; --card: #f6e7c0; --field: #fffaf0; --body: Book, serif; --display: Pen, cursive; --display-weight: 400; --round: 5px; --lift: 1px 3px 5px #56330d50, 3px 14px 16px -8px #56330d66; }
+body { font-size: clamp(20px, 1.45vw, 22px); background: linear-gradient(90deg, #56330d40, #0000 1.4%), radial-gradient(ellipse at 52% 45%, #fffdf2 10%, #fff9e5 68%, #f6dfad) fixed; } .k-title { color: var(--green); line-height: 1.06; } h1.k-title { padding-bottom: .1em; } .k-card .k-title { font-size: 2.4em; }
+/* Bookcloth over board, with a gilt panel. */
+.k-button:not(.k-second), .k-choice label:has(:checked), .k-menu [aria-current] { background: radial-gradient(#fff2 20%, #0000 30%) 0 0/3px 3px, radial-gradient(#0003 20%, #0000 30%) 1px 1px/3px 3px, #214635; box-shadow: inset 0 0 0 4px #214635, inset 0 0 0 6px #d9b45f, 1px 3px 4px #1a2c2277, 2px 9px 10px -4px #1a2c2288; }
+/* Well-thumbed index tabs. */
+.k-button.k-second, .k-choice label { background: linear-gradient(#f3ddb1, #dfbd84); box-shadow: inset 0 1px #fff6, 1px 3px 4px #56330d66; }
+.k-home { border-radius: 0 0 16px 16px; background: radial-gradient(#fff2 20%, #0000 30%) 0 0/3px 3px, #8f3427; color: #fff5d8; box-shadow: 1px 4px 6px #56330d77; }
+.k-field :is(input, textarea, select) { font: 1.35em/1.3 Hand; color: #215642; box-shadow: inset 0 2px 7px #56330d38, 0 1px #fff; } .k-check input { background: #fffaf0; box-shadow: inset 0 0 0 2px #7a6239; color: #ae3c26; } .k-check input:checked { background: #fffaf0; } .k-switch input { background: #cdb27b; } .k-switch input:checked { background: #215642; } .k-switch input::after { background: radial-gradient(circle at 35% 28%, #fff2c8, #d9a94c 60%, #92652a); }
+.k-slider input { --track: 40px; height: 76px; }
+.k-slider input::-webkit-slider-runnable-track { height: 40px; border-radius: 6px; background: linear-gradient(#fff5, #0000 30%, #0002), linear-gradient(90deg, #e6a31f var(--at), #fffaf0cc 0); box-shadow: 0 0 0 3px #b9a77c, inset 0 3px 7px #7a4a0055; }
+.k-slider input::-webkit-slider-thumb { width: 36px; height: 64px; border-radius: 5px; margin-top: -12px; background: radial-gradient(#fff2 20%, #0000 30%) 0 0/3px 3px, linear-gradient(#2c5b45, #1b3a2c); box-shadow: inset 0 0 0 3px #1b3a2c, inset 0 0 0 5px #d9b45f, 2px 8px 9px #1a2c2277; }
+.k-slider input::-moz-range-track { height: 40px; border-radius: 6px; background: linear-gradient(#fff5, #0000 30%, #0002), linear-gradient(90deg, #e6a31f var(--at), #fffaf0cc 0); box-shadow: 0 0 0 3px #b9a77c, inset 0 3px 7px #7a4a0055; }
+.k-slider input::-moz-range-thumb { width: 36px; height: 64px; border-radius: 5px; background: radial-gradient(#fff2 20%, #0000 30%) 0 0/3px 3px, linear-gradient(#2c5b45, #1b3a2c); box-shadow: inset 0 0 0 3px #1b3a2c, inset 0 0 0 5px #d9b45f, 2px 8px 9px #1a2c2277; }

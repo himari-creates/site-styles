@@ -1,0 +1,39 @@
+@import url(material.css);
+/* The kit's parts, cut from leaded glass. Change --sg-* on any of them. Palettes: .sg-chartres .sg-tudor .sg-tiffany .sg-prairie .sg-parlour .sg-sea .sg-blush */
+:root {
+  --stone: #eceeeb; --lead: #1c1f22; --putty: #4d5458; --cream: #f3ecd9; --blue: #3568cc; --amber: #eeb23a;
+  --ground: var(--stone); --ink: var(--lead); --soft: var(--putty); --card: var(--cream); --card-ink: var(--lead); --focus: var(--lead);
+  --body: "Alegreya Sans", "Gill Sans", sans-serif; --display: "Grenze Gotisch", serif; --display-weight: 700; --round: 8px;
+}
+:root.night { --stone: #131518; --lead: #eceae4; --putty: #b3b6b4; --focus: var(--amber); color-scheme: dark; }
+.night :is(.k-card, .k-fold, .news, .notice) { --lead: #1c1f22; }
+body { font-weight: 700; font-size: clamp(20px, 1.45vw, 22px); }
+h1.k-title { --sg-size: 90; --sg-lead: 5; font-size: clamp(4.4rem, 17vw, 17rem); font-weight: 800; line-height: .86; }
+h2.k-title { font-size: clamp(2.9rem, 6vw, 5.8rem); line-height: .92; }
+h3.k-title { font-size: clamp(2rem, 2.9vw, 2.9rem); }
+.k-button, .k-home, .k-choice label, .k-menu a, .k-badge { background: none; box-shadow: none; }
+/* The cutter picks pale or dark lettering to suit the glass it cut. */
+:is(.k-button, .k-home, .k-badge, .k-choice label, .k-menu a)[data-sg-ink="pale"], [data-sg-ink="pale"] > :is(label, a) { color: var(--sg-pale); }
+:is(.k-button, .k-home, .k-badge, .k-choice label, .k-menu a)[data-sg-ink="dark"], [data-sg-ink="dark"] > :is(label, a) { color: var(--sg-dark); }
+.k-button, .k-home { --sg-lead: 5; min-height: 60px; border-radius: 10px; font-weight: 800; }
+.k-button.k-second { --sg-use: 6; background: none; }
+.k-home { --sg-use: 3; }
+.k-button:hover, .k-home:hover { filter: none; } .k-button:active, .k-home:active { filter: none; }
+.k-card { background: none; box-shadow: none; padding: clamp(38px, 3.4vw, 56px); }
+.k-menu { --sg-lead: 5; gap: 0; } .k-menu a { min-height: 58px; padding-inline: 1.4em; border-radius: 0; }
+.k-menu [aria-current] { background: none; }
+.k-field > span { display: block; }
+.k-field :is(input, textarea, select) { background: none; }
+.k-choice > div { gap: 0; } .k-choice label { flex: 1; }
+.k-choice label:has(:checked) { background: none; --sg-lit: 1.25; }
+.k-choice .sg-tabs > * { min-height: 128px; align-items: flex-end; }
+.k-slider .sg-slider { height: 48px; } .k-slider .sg-slider input { height: 100%; }
+.k-check > [data-sg], .k-switch > [data-sg] { flex: none; }
+.k-check.sg-check > [data-sg] { width: 40px; height: 40px; }
+.k-check input, .k-switch input { background: none; box-shadow: none; }
+.k-check input:checked::after, .k-switch input::after { display: none; }
+.k-switch.sg-toggle > [data-sg] { width: 88px; height: 44px; }
+.k-fold { --sg-frame: 0; padding: 14px 34px; }
+.news:not(:empty), dialog.notice { background: url(textures/antique.webp) 0 0 / 300px, var(--cream); background-blend-mode: soft-light; color: #1c1f22; border: 7px solid #34383c; border-radius: 6px; box-shadow: inset 0 0 0 3px var(--amber), 0 24px 60px -18px #000c; }
+.k-window { min-height: 300px; }
+.k-folded { background: none; box-shadow: none; }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stillwater — Moss Garden Bath House</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="routes.js"></script>
+<script defer src="controls.js"></script>
+<script defer src="parts.js"></script>
+<script defer src="site.js"></script>
+<script defer src="garden.js"></script>
+<body>
+<main>
+<header id="baths" class="u-question">
+<canvas aria-hidden="true" id="garden"></canvas>
+<div class="brand"><h1 class="k-title"><a href="#baths">Stillwater</a></h1>
+<p>A bath house in a moss garden</p></div>
+<div class="chooser">
+<h2 class="k-title">Which bath calls to you?</h2>
+<div class="u-answers">
+<a class="k-card paper" href="#hours" data-bath="0"><canvas data-bath-art="0"></canvas><b class="k-title">Spring Bath</b><span>34°C &nbsp; · &nbsp; 30 min</span></a>
+<a class="k-card paper" href="#hours" data-bath="1"><canvas data-bath-art="1"></canvas><b class="k-title">Cedar Bath</b><span>38°C &nbsp; · &nbsp; 20 min</span></a>
+<a class="k-card paper" href="#hours" data-bath="2"><canvas data-bath-art="2"></canvas><b class="k-title">Stone Bath</b><span>41°C &nbsp; · &nbsp; 10 min</span></a>
+</div></div>
+</header>
+<section id="visit" class="stretch">
+<h2 class="k-title">Your first visit</h2>
+<p class="k-lead">Your $38 hour includes a soak in your chosen bath and time to wash, cool down and take tea in the garden.</p>
+<div class="steps">
+<article><div data-icon="towel"></div><h3 class="k-title">Arrive a little early</h3><p>Come ten minutes before your hour. Bring a swimsuit. We’ll give you a locker, two towels and a robe.</p></article>
+<article><div data-icon="bath"></div><h3 class="k-title">Wash before soaking</h3><p>Leave your phone in your locker. Shower with soap, rinse off and tie up long hair. Keep towels out of the water.</p></article>
+<article><div data-icon="tea"></div><h3 class="k-title">Rest by the moss</h3><p>Step out whenever you feel ready. Wrap up in your robe and help yourself to barley tea. Keep voices low throughout the garden.</p></article>
+</div></section>
+<section id="hours" class="stretch">
+<h2 class="k-title">Find a quiet hour</h2>
+<p class="k-lead">Up to eight people share the garden each hour. Quiet hours have four or fewer guests, including you.</p>
+<div class="visit-options"><fieldset class="k-choice"><legend>Choose your bath</legend><div id="bathsList"></div></fieldset>
+<label class="k-field">Visit date<input type="date" id="date"></label></div>
+<p id="description"></p>
+<fieldset class="k-choice" id="chart"><legend>Guests booked each hour</legend><div></div></fieldset>
+<p id="report" aria-live="polite"></p>
+<a href="#reserve" class="k-button" id="choose">Reserve this hour</a>
+</section>
+<section id="reserve" class="stretch">
+<h2 class="k-title">Reserve your hour</h2>
+<form class="u-makes" id="booking">
+<div class="k-stack">
+<label class="k-field">Guest name<input required name="guest" maxlength="60" autocomplete="name" placeholder="Your name"></label>
+<p>One guest per reservation. The schedule is a sample. Reservations are saved only in this browser and won’t be sent to a bath house.</p>
+<a href="#hours" class="k-button k-second">Change bath or hour</a>
+</div>
+<article class="k-card paper" id="ticket"><div data-icon="bath"></div><h3 class="k-title"></h3><p></p><strong></strong><button class="k-button">Save reservation</button></article>
+</form>
+<div id="saved"></div></section>
+<footer class="u-last"><h2 class="k-title">Until your next soak</h2><div class="k-row"><a class="k-button" href="#baths">Back to Stillwater</a><a class="k-button k-second" href="#hours">Check hours</a></div></footer>
+</main>
+<nav class="u-dock k-card paper" aria-label="Main"><a href="#baths" aria-label="Stillwater baths" aria-current="location"><i data-icon="bath"></i>Baths</a><a href="#visit"><i data-icon="towel"></i>First visit</a><a href="#hours"><i data-icon="clock"></i>Hours</a><a href="#reserve"><i data-icon="book"></i>Reserve</a></nav>
+</body></html>

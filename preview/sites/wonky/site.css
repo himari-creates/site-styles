@@ -1,0 +1,334 @@
+body {
+  --edge: 5%;
+  background: var(--ground);
+  line-height: 1.26;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.u-bar {
+  top: 0;
+  margin: 0 auto;
+  padding: 20px 5%;
+  max-width: 1560px;
+  background: var(--ground);
+  gap: 10px;
+}
+.u-name {
+  font: 700 clamp(40px, 4vw, 64px)/1 Gaegu;
+  letter-spacing: -0.07em;
+  transform: rotate(-5deg);
+}
+.k-menu {
+  gap: clamp(12px, 3vw, 54px);
+}
+.k-menu a {
+  padding: 5px;
+  font-size: clamp(21px, 1.9vw, 30px);
+}
+.k-menu a:hover,
+.k-menu a[aria-current] {
+  color: var(--blue);
+}
+.k-menu [aria-current]::before {
+  --crayon: #ffdf67;
+  inset: 6px -7px;
+  rotate: -3deg;
+}
+.u-bar .k-button {
+  font-size: clamp(20px, 1.8vw, 27px);
+  min-height: 48px;
+  padding: 0.48em 1.1em;
+  --accent: var(--red);
+  rotate: 1deg;
+}
+.u-piece {
+  max-width: 1520px;
+  margin: auto;
+  padding: 1.5vh 4% 48px;
+  gap: clamp(22px, 4vh, 50px);
+}
+.u-piece .u-art {
+  display: block;
+  aspect-ratio: 1200/565;
+  transition: transform 0.38s steps(3);
+}
+.u-art:hover {
+  transform: rotate(-0.6deg) scale(1.01);
+}
+canvas,
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.u-under {
+  margin: 0 4%;
+  gap: 20px;
+}
+.u-under .k-lead {
+  font: 400 clamp(30px, 3.3vw, 52px)/1.1 Hand;
+}
+.u-under .k-button {
+  font-size: clamp(24px, 2.3vw, 36px);
+  rotate: -2deg;
+  padding: 0.53em 1.4em;
+}
+@media (max-width: 850px) {
+  .u-bar {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 16px 5% 5px;
+  }
+  .u-bar .k-menu {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    overflow: visible;
+    gap: 0;
+  }
+  .k-menu a {
+    font-size: clamp(17px, 4.7vw, 23px);
+    min-height: 44px;
+    padding: 0;
+  }
+  .u-bar .k-button {
+    min-height: 41px;
+  }
+  .u-piece {
+    padding: 4vh 3%;
+  }
+  .u-under {
+    flex-direction: column;
+    text-align: center;
+    gap: 26px;
+  }
+  .u-under .k-lead {
+    max-width: 16em;
+    font-size: clamp(31px, 6vw, 42px);
+  }
+}
+a.k-button:not(.k-second) {
+  color: white;
+}
+.room {
+  width: min(90%, 1320px);
+  margin: 3vh auto 0;
+  text-align: center;
+  padding-bottom: 80px;
+  overflow-wrap: anywhere;
+}
+.room h1.k-title {
+  font-size: clamp(54px, 6.6vw, 94px);
+}
+.room .k-lead {
+  margin: 18px auto;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 50px 4%;
+  margin: 45px auto 70px;
+}
+.gallery a {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+}
+.gallery img {
+  transition: transform 0.38s steps(3);
+}
+.gallery a:hover img {
+  transform: rotate(4deg) scale(1.06);
+}
+.gallery a:nth-child(3n + 2) {
+  transform: translateY(24px) rotate(-3deg);
+}
+.gallery a:nth-child(3n + 1) {
+  rotate: 2deg;
+}
+.gallery h3 {
+  color: var(--ink);
+  font: 700 40px/1 Gaegu;
+}
+.gallery .k-badge {
+  justify-self: center;
+}
+.detail,
+.studio form,
+.archive {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 5%;
+  align-items: center;
+  text-align: left;
+  margin-top: 6vh;
+}
+.detail p {
+  max-width: 32ch;
+}
+.detail .k-button {
+  max-width: 100%;
+}
+.archive {
+  grid-template-columns: 1fr 3fr;
+  max-width: 900px;
+  margin: 32px auto;
+  text-align: center;
+}
+.archive nav {
+  flex-direction: column;
+  justify-self: center;
+  font-size: 36px;
+}
+.archive nav a {
+  font-size: 36px;
+  padding: 10px 30px;
+}
+.archive img {
+  max-width: 530px;
+  margin: auto;
+}
+.archive p {
+  margin: 10px auto;
+}
+.dates .u-facts {
+  padding: 60px 0;
+  justify-content: space-around;
+  gap: 40px;
+}
+.u-facts b.k-title {
+  font-size: clamp(42px, 4.8vw, 68px);
+  color: var(--blue);
+}
+.u-facts p:nth-child(2) b {
+  color: var(--leaf);
+}
+.u-facts p:last-child b {
+  color: var(--purple);
+}
+.dates .k-stack {
+  max-width: 760px;
+  margin: auto;
+  text-align: left;
+}
+.studio form {
+  margin-top: 36px;
+  align-items: start;
+}
+.studio .k-stack {
+  gap: 18px;
+}
+.studio p {
+  margin: 0;
+  font-size: 20px;
+}
+.pad canvas {
+  touch-action: none;
+  cursor: crosshair;
+  outline: 4px solid var(--ink);
+  border-radius: var(--round);
+  margin: 6px 0 24px;
+  box-shadow: 7px 9px #f4df9a;
+}
+.pad canvas:focus-visible {
+  outline-color: var(--blue);
+}
+.studio .k-choice label,
+.pad button {
+  font-size: 20px;
+  padding: 8px 16px;
+  min-height: 44px;
+}
+.studio .palette label {
+  --crayon: var(--paint);
+  min-width: 42px;
+  min-height: 42px;
+  padding: 4px 8px;
+}
+.palette label:has(:checked) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.palette label:last-child {
+  --paint: #f7deac;
+  color: var(--ink);
+}
+.palette > div {
+  gap: 15px;
+}
+.studio input[type],
+.studio .k-field input {
+  padding: 7px 10px;
+}
+@media (max-width: 850px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .detail,
+  .studio form,
+  .archive {
+    grid-template-columns: 100%;
+    gap: 30px;
+    margin-top: 24px;
+  }
+  .detail {
+    text-align: center;
+  }
+  .detail p {
+    margin: 18px auto;
+  }
+  .archive nav {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .archive nav a {
+    font-size: 26px;
+    padding: 8px 14px;
+  }
+  .studio .k-stack {
+    gap: 16px;
+  }
+  .gallery h3 {
+    font-size: 29px;
+  }
+  .dates .u-facts {
+    flex-direction: column;
+    align-items: center;
+    padding: 38px 0;
+  }
+}
+@media (max-width: 600px) {
+  .u-piece {
+    padding-top: 2vh;
+    gap: 30px;
+  }
+  .u-piece .u-art {
+    aspect-ratio: auto;
+  }
+  .u-under .k-lead {
+    max-width: 11em;
+    font-size: clamp(32px, 8.8vw, 46px);
+  }
+  .gallery {
+    gap: 34px 3%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Keep white lettering over solid pigment even if masks are unavailable. */
+.k-button:not(.k-second) {
+  background-color: var(--crayon);
+}
+.brand:hover { transform:rotate(-9deg) scale(1.04) }
+.brand:active,.u-art:active,.gallery a:active { scale:.97 }
+.gallery a:focus-visible img { transform:rotate(-3deg) }
+.k-choice label:has(:checked) {
+  background-color: var(--crayon);
+}

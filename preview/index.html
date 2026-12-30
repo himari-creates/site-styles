@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" class="crt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0b14">
+  <title>Made by Codex · Site Styles</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body id="top">
+  <header>
+    <h1><img src="openai.svg" alt="OpenAI">Made by Codex</h1>
+  </header>
+  <main>
+    <div class="bar">
+      <nav aria-label="Explore Site Styles">
+        <a href="#sites">Sites <span id="total"></span></a>
+        <a href="#new">New</a>
+        <a href="#kits">Kits</a>
+        <a href="#layouts">Layouts</a>
+        <a href="../site-styles/board/index.html#formats">Formats</a>
+      </nav>
+      <div class="tools">
+        <label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Search gallery" placeholder="Search sites" autocomplete="off">
+        </label>
+        <button id="crt" type="button" role="switch" aria-checked="true" aria-label="CRT filter" title="Toggle CRT filter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="3"/><path d="M8 21h8M6 8h12M6 12h12"/></svg>
+          CRT <i></i>
+        </button>
+      </div>
+    </div>
+    <div class="sr" role="status" id="count"></div>
+    <p id="layout-note" hidden>Pick a starting style to explore all 42 layouts.</p>
+    <section id="grid" aria-label="Gallery"></section>
+    <div id="empty" hidden>No matches. <button type="button">Clear search</button></div>
+    <noscript>Enable JavaScript to browse the gallery, or <a href="sites/osier/index.html">visit Osier Lane</a>.</noscript>
+  </main>
+  <footer id="archive">
+    <div>
+      <h2>Explore</h2>
+      <a href="../site-styles/board/index.html">Style board</a>
+      <a href="../site-styles/board/ui.html">All layouts</a>
+      <a href="#top">Back to top</a>
+    </div>
+    <div>
+      <h3>One brief, several styles</h3>
+      <a href="../sites/more/moth/index.html">Moth Hour</a>
+      <a href="../sites/more/moth-night/index.html">Three more night cafés</a>
+      <a href="../sites/more/tide-v2/index.html">Poetry in five styles</a>
+    </div>
+    <div>
+      <h3>Shops</h3>
+      <a href="../sites/more/showcase/ramen/index.html">Maru Ramen</a>
+      <a href="../sites/more/showcase/candles/index.html">Vesper &amp; Thorn</a>
+    </div>
+    <div>
+      <h3>Games</h3>
+      <a href="../sites/more/games/rooftop/index.html">Rooftop Run</a>
+      <a href="../sites/more/games/press/index.html">The Daily Press</a>
+      <details>
+        <summary>Missing Ink</summary>
+        <a href="../sites/more/games/01-swatchbook/index.html">Swatchbook</a>
+        <a href="../sites/more/games/05-faceplate/index.html">Faceplate</a>
+        <a href="../sites/more/games/06-blueprint/index.html">Blueprint</a>
+        <a href="../sites/more/games/13-console/index.html">Console</a>
+        <a href="../sites/more/games/16-frutiger-aero/index.html">Frutiger Aero</a>
+      </details>
+      <details>
+        <summary>Tic Tac Toe</summary>
+        <a href="../sites/more/games/Tic-Tac-Toe.html">Pocket Play</a>
+        <a href="../sites/more/games/Tic-Tac-Toe-Aero.html">Frutiger Aero</a>
+        <a href="../sites/more/games/Tic-Tac-Toe-Ledger.html">Ledger</a>
+      </details>
+    </div>
+  </footer>
+  <template>
+    <article>
+      <a class="visit"><img width="960" height="600" alt=""><h2></h2></a>
+      <a class="style"></a>
+      <button type="button" class="prompt" title="View prompt">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m8 0h8"/></svg>
+      </button>
+    </article>
+  </template>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+    <h2 id="title"></h2>
+    <p id="prompt"></p>
+    <button id="copy" type="button">Copy prompt</button>
+    <output role="status"></output>
+  </dialog>
+</body>
+</html>

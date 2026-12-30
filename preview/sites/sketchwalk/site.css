@@ -1,0 +1,377 @@
+:root {
+  --paper: #f7f7f3;
+  --sheet: #fff;
+}
+a {
+  color: inherit;
+  font-weight: 400;
+}
+p {
+  margin: 0;
+  max-width: 63ch;
+}
+header,
+.brand {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.brand {
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+}
+.brand h1 {
+  max-width: 95vw;
+}
+.front {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 3vh 0 5vh;
+}
+.front header {
+  gap: 7px;
+  font-size: clamp(20px, 1.8vw, 29px);
+}
+.panorama {
+  display: block;
+  position: relative;
+  width: min(98vw, 158vh, 1700px);
+}
+.panorama canvas {
+  height: auto;
+  aspect-ratio: 1320/430;
+}
+.panorama span {
+  position: absolute;
+  right: 11%;
+  bottom: 1%;
+  color: #26699e;
+  rotate: -4deg;
+  font-size: clamp(19px, 1.6vw, 28px);
+}
+.u-index {
+  min-height: 0;
+  width: min(96%, 1450px);
+  padding: 2vh 0 0;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  font-weight: 400;
+}
+.u-index a,
+.u-index a:nth-child(even) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+}
+.u-index b {
+  font-size: clamp(34px, 3.48vw, 56px);
+  white-space: nowrap;
+  -webkit-text-stroke: 0.6px;
+}
+.u-index span {
+  font-size: clamp(19px, 1.42vw, 23px);
+  color: #494b51;
+}
+.u-index .k-draw {
+  height: clamp(64px, 9.6vh, 112px);
+  width: 80%;
+  transition: transform 0.34s;
+}
+.u-index a:hover b {
+  translate: none;
+}
+.u-index a:is(:hover, :focus-visible) b,
+.panorama:hover span {
+  color: var(--crayon);
+}
+.u-index a:hover canvas {
+  transform: rotate(-5deg) translateY(-5px);
+}
+.inside {
+  width: min(92%, 1280px);
+  margin: auto;
+  padding: 28px 0 60px;
+}
+.content {
+  margin: 4vh auto 0;
+}
+.content h2 {
+  text-align: center;
+  font-size: clamp(51px, 6vw, 88px);
+  margin-bottom: 36px;
+}
+.shelf,
+.upload,
+.agenda {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 4vw;
+  align-items: start;
+}
+.shelf nav {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.gallery a:first-child {
+  grid-column: 1/-1;
+}
+.gallery a:hover {
+  rotate: 0deg;
+  color: var(--crayon);
+}
+.gallery .k-card {
+  padding: 14px 20px;
+}
+.gallery canvas,
+.gallery img {
+  height: clamp(150px, 23vh, 290px);
+  width: 100%;
+  object-fit: contain;
+}
+.gallery a:first-child canvas {
+  height: auto;
+  aspect-ratio: 1320/430;
+}
+.large .k-row {
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+.large h2 {
+  margin: 0;
+}
+.large img,
+.large canvas {
+  display: block;
+  width: 100%;
+  height: 54vh;
+  object-fit: contain;
+}
+.large p {
+  margin: 25px auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.walk {
+  text-align: center;
+}
+.walk .k-lead {
+  margin: -10px auto 45px;
+}
+.agenda {
+  grid-template-columns: 1fr 1.65fr;
+  max-width: 1050px;
+  margin: auto;
+  align-items: center;
+}
+.agenda canvas {
+  height: 210px;
+  margin-bottom: 30px;
+}
+.agenda section > div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  text-align: left;
+  margin: 25px 0;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5vw;
+}
+.steps canvas {
+  height: 30vh;
+}
+.steps p,
+.steps h3 {
+  margin-top: 15px;
+}
+.timer {
+  justify-content: center;
+  margin-top: 5vh;
+}
+output {
+  font-size: 32px;
+}
+.upload {
+  grid-template-columns: 1fr 1fr;
+  max-width: 1060px;
+  margin: auto;
+}
+.upload > div {
+  min-width: 0;
+  gap: 20px;
+}
+.file {
+  position: relative;
+  overflow: hidden;
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.file:focus-within {
+  outline: 3px dashed var(--crayon);
+}
+.preview canvas {
+  height: 230px;
+  opacity: 0.6;
+}
+.preview img {
+  display: block;
+  width: 100%;
+  height: 35vh;
+  object-fit: contain;
+}
+@media (max-width: 930px) {
+  .u-index {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 22px;
+  }
+  .u-index b {
+    font-size: 40px;
+  }
+  .front {
+    gap: 22px;
+  }
+  .shelf {
+    grid-template-columns: 1fr;
+  }
+  .shelf nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 680px) {
+  .front {
+    padding: 4vh 0;
+    gap: 14px;
+  }
+  .front header {
+    font-size: 19px;
+  }
+  .panorama {
+    width: 100%;
+    overflow: hidden;
+    padding-bottom: 23px;
+  }
+  .panorama canvas {
+    width: 174%;
+    margin-left: -36%;
+  }
+  .panorama span {
+    bottom: 0;
+    right: 7%;
+    font-size: 17px;
+  }
+  .u-index {
+    width: 100%;
+    row-gap: 24px;
+    padding-top: 0;
+  }
+  .u-index a {
+    gap: 3px;
+    padding: 0 3px;
+  }
+  .u-index b {
+    font-size: clamp(26px, 7.9vw, 38px);
+  }
+  .u-index span {
+    font-size: 16px;
+    max-width: 150px;
+    line-height: 1.3;
+  }
+  .u-index .k-draw {
+    height: 65px;
+  }
+  .upload,
+  .steps,
+  .agenda,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .inside {
+    padding-top: 20px;
+    width: 89%;
+  }
+  .content h2 {
+    margin-bottom: 24px;
+  }
+  .agenda section > div {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .agenda canvas {
+    height: 120px;
+  }
+  .shelf nav {
+    gap: 12px;
+  }
+  .shelf nav a,
+  .k-choice label {
+    font-size: 18px;
+    padding: 12px;
+  }
+  .gallery a:first-child canvas {
+    height: 150px;
+  }
+  .large canvas,
+  .large img {
+    height: 37vh;
+  }
+  .large .k-card {
+    padding: 6px;
+  }
+  .large .k-row {
+    justify-content: center;
+    gap: 0;
+  }
+  .preview canvas {
+    height: 140px;
+  }
+  .upload {
+    gap: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .u-index canvas {
+    transition: none;
+  }
+}
+.k-title,
+.u-index b {
+  -webkit-text-stroke: 0.04em currentColor;
+}
+.brand h1 {
+  font-family: "Londrina Solid";
+  font-weight: 900;
+}
+.brand:hover {
+  filter: contrast(1.4);
+}
+.brand:active,
+.panorama:active,
+.u-index a:active,
+.gallery a:active {
+  translate: 0 3px;
+}
+.gallery a:focus-visible {
+  color: var(--crayon);
+}
+.inside {
+  padding-bottom: 28px;
+}

@@ -1,0 +1,68 @@
+@font-face {
+  font-family: Barlow;
+  src: url(fonts/Barlow.ttf);
+}
+@font-face {
+  font-family: Caveat;
+  src: url(fonts/Caveat.ttf);
+}
+@font-face {
+  font-family: Hand;
+  src: url(fonts/Hand.ttf);
+}
+
+/* Sunlight leaves a deep Prussian blue in the paper. */
+:root {
+  --blue: #0e4191;
+  --deep: #082e73;
+  --chalk: #f1f8eb;
+  --trace: #9ad6ff;
+  --pencil: #ffdb55;
+}
+/* A mottled coat of iron salts with fine paper tooth. */
+.cyanotype {
+  background: var(--blue) var(--scene-texture,linear-gradient(transparent,transparent)) center/cover;
+  color: var(--chalk);
+}
+/* Faint squares of the drafting table. */
+.squared {
+  background-image:
+    linear-gradient(#b6e9ff13 1px, transparent 1px),
+    linear-gradient(90deg, #b6e9ff13 1px, transparent 1px),
+    linear-gradient(#b6e9ff12 1px, transparent 1px),
+    linear-gradient(90deg, #b6e9ff12 1px, transparent 1px);
+  background-size:
+    24px 24px,
+    24px 24px,
+    120px 120px,
+    120px 120px;
+}
+/* Compressed chalk leaves softly rounded joins. */
+.chalk {
+  stroke: var(--chalk);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+  fill: none;
+}
+/* Fine construction marks survive the rinse. */
+.guide {
+  stroke: var(--trace);
+  stroke-width: 1;
+  fill: none;
+  opacity: 0.65;
+}
+/* Wax pencil sits on top of the developed print. */
+.pencil {
+  fill: var(--pencil);
+  color: var(--pencil);
+  stroke: none;
+  font-family: Caveat, cursive;
+}
+/* Sawdust-coloured stock for writing on. */
+.stock {
+  background: #ffefc5;
+  color: #153b67;
+  box-shadow: 1px 4px 0 #07276666;
+  clip-path: polygon(0 1%, 99.7% 0, 100% 98%, 0.4% 100%);
+}

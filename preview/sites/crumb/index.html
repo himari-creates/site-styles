@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crumb &amp; Co. · Custom birthday cakes</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="routes.js"></script>
+<script defer src="controls.js"></script>
+<script defer src="parts.js"></script>
+<script defer src="site.js"></script>
+<body class="gingham">
+<nav aria-label="Main"><div class="wrap">
+<a data-home class="k-title brand" href="#">Crumb &amp; Co.</a>
+<div class="k-menu"><a href="#cakes">Our cakes</a><a href="#prices">Prices &amp; timing</a><a href="#kids">Kid reviews</a></div>
+<a class="k-button" href="#design">Design a cake</a>
+</div></nav>
+<main>
+<header class="wrap">
+<div class="copy"><h1 class="k-title">You dream it.<br><span>We bake it.</span></h1>
+<p class="k-lead">We’re a tiny bakery making birthday cakes in any shape your kid can dream up.</p>
+<div class="k-row"><a class="k-button k-big" href="#design">Design a cake</a><a class="k-button k-big k-second" href="#cakes">See our cakes</a></div></div>
+<div class="stage"><button data-object class="squish" data-cake="0" aria-label="Meet the strawberry bunny cake"><img src="c0.webp" alt="Pink strawberry bunny cake with a striped birthday candle on a mint cake stand"></button></div>
+</header>
+<section id="cakes" class="milk"><div class="wrap">
+<h2 class="k-title">Cakes we’ve made</h2><div class="shelf"></div>
+</div></section>
+<section id="design" class="wrap">
+<h2 class="k-title">Design a cake</h2>
+<div class="maker"><form class="k-card k-stack">
+<label class="k-field">What did they ask for?<textarea name="wish" maxlength="350" placeholder="A dinosaur in yellow rain boots"></textarea></label>
+<div id="choices" class="k-stack"></div>
+<label class="k-field">Birthday message<input name="message" maxlength="48" placeholder="Happy 5th, Lila!"></label>
+</form>
+<aside class="k-card k-stack"><h3 class="k-title">Your cake</h3><div id="brief"></div><div aria-live="polite" id="estimate"></div>
+<button class="k-button" id="save">Download cake plan</button>
+<span id="local">Edits are saved on this device. This plan doesn’t reserve a pickup.</span></aside></div>
+</section>
+<section class="milk" id="prices"><div class="wrap"><h2 class="k-title">Prices &amp; timing</h2>
+<table><thead><tr><th>Servings</th><th>Base price</th><th>Lead time</th></tr></thead><tbody></tbody></table>
+<p>Each cake includes a custom shape, buttercream and a birthday message. Hand-shaped figures add $25 and two days. We confirm the final price and pickup date after reviewing your idea.</p></div></section>
+<section class="wrap" id="kids"><h2 class="k-title">Kid reviews</h2><div class="notes"></div></section>
+</main>
+<footer><div class="wrap k-row"><a class="k-title brand" href="#">Crumb &amp; Co.</a><a class="k-button" href="#design">Design a cake</a></div></footer>
+<dialog class="k-card"><button data-close aria-label="Close">×</button><article></article></dialog>
+</body></html>

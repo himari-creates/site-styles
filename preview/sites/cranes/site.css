@@ -1,0 +1,90 @@
+.u-drawer{left:auto;right:0;top:4.5vh;translate:none;display:block}
+.u-drawer summary.k-button{writing-mode:horizontal-tb;min-height:54px;border-radius:12px 0 0 12px;gap:14px;padding:12px 30px 12px 21px;margin-left:auto;width:max-content}
+.u-drawer i{width:21px;height:4px;background:currentColor;box-shadow:0 -7px,0 7px;border-radius:2px}
+.u-drawer nav.panel{background:var(--slab);box-shadow:0 9px var(--slab-side),0 17px 25px #06385366;margin:18px 20px;padding:20px;gap:13px}
+.u-drawer nav a{padding:12px;display:flex;min-height:47px}
+.u-corners{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:space-between;padding:5vh 4.6vw 6vh;min-height:max(100svh,630px)}
+.u-corners h1{width:37vw;margin:0}
+.gl h1 span{display:none}
+.port{position:absolute;inset:0 1% 14% 13%;filter:drop-shadow(6px 15px 5px #05395550);pointer-events:none}
+.u-note.panel{max-width:355px;padding:21px 26px}
+.u-note p{font-size:clamp(20px,1.7vw,26px);font-weight:750;line-height:1.24}
+.jobs{align-self:end;position:absolute;bottom:6vh;right:4.6vw;gap:22px}
+.jobs .btn{min-height:72px;font-size:clamp(20px,1.7vw,26px);padding:0 32px}
+.inside{padding:5vh 5vw 9vh;min-height:100svh}
+.k-home{position:absolute;top:4.5vh;left:4vw;min-height:54px}
+.inside h2.k-title{width:max(30vw,310px);margin:7vh auto 60px;--cell:20}
+.fleet,.signup,.schedule{width:min(1140px,100%);margin:auto}
+.fleet a{display:grid;gap:20px;color:inherit;text-decoration:none;align-content:start}
+.fleet [data-picture]{margin-bottom:12px}
+.fleet b{color:var(--c2)}
+.inside p,.inside h3{margin:0}
+.inside h3{font-size:clamp(27px,2.3vw,36px)}
+.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,26vw);align-items:center;gap:20px}
+.machine .port{position:relative;inset:auto;height:73svh;min-height:480px}
+.work h2.k-title{margin:1vh auto 0;--cell:15;width:min(26vw,330px)}
+.k-stack{gap:23px}
+.schedule{display:grid;gap:22px;max-width:800px}
+.schedule .k-check{display:grid;grid-template-columns:32px 75px 1fr;gap:18px;align-items:center;font-size:19px}
+.schedule .k-check:has(:checked) span{color:var(--c4)}
+.signup{display:grid;grid-template-columns:1.35fr 1fr;align-items:start;gap:42px}
+.signup .seg{flex-wrap:wrap}
+.signup .seg label{flex:auto}
+.watch{display:grid;gap:12px;margin-bottom:18px}
+@media(max-width:1000px){
+.u-note.panel{max-width:290px}.jobs .btn{padding:0 20px}
+.port{inset:5% 0 15% 5%}
+.signup{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+.u-corners{padding:4svh 5vw 5svh;align-items:center;justify-content:flex-start;gap:22px;min-height:100svh}
+.u-corners h1{width:min(57vw,340px)}
+.u-drawer summary.k-button{font-size:17px;min-height:46px;padding:9px 15px;gap:9px}
+.u-drawer{top:4svh}
+.port{position:relative;inset:auto;width:100vw;min-height:76vw;flex:1}
+.u-note.panel{max-width:440px;width:100%;padding:16px 18px;text-align:center}
+.u-note p{font-size:19px}
+.jobs{position:static;align-self:center;display:grid;grid-template-columns:1fr 1.16fr;width:min(440px,100%);gap:14px}
+.jobs .btn{font-size:17px;min-height:59px;padding:8px}
+.inside{padding:4svh 6vw 9vh}
+.inside h2.k-title,.work h2.k-title{margin:95px auto 34px;width:min(74vw,300px);--cell:13}
+.machine{display:flex;flex-direction:column;gap:16px}
+.machine .port{height:78vw;min-height:0;flex:none}
+#console{width:min(100%,460px);gap:16px}
+.k-home{top:4svh;font-size:17px;min-height:46px;padding:9px 18px}
+.schedule .k-check{grid-template-columns:28px 1fr;gap:6px 13px}
+.schedule span{grid-column:2}
+.fleet{grid-template-columns:1fr;gap:38px;max-width:440px}
+}
+.u-drawer nav.panel{position:absolute;right:0;top:100%;max-height:calc(96svh - 98px);overflow:auto;padding-bottom:31px;width:min(330px,90vw)}
+.u-drawer nav a.btn{color:var(--on);width:100%;justify-content:center;translate:none}
+.u-drawer nav a.btn:hover{translate:0 -2px}
+.u-drawer nav a.btn[aria-current]{outline:3px solid var(--ink);outline-offset:3px}
+.fleet{padding:12px 0 40px}
+.schedule .k-check{grid-template-columns:42px 75px 1fr}
+.tug{position:absolute;left:4.5%;top:37%;width:min(20vw,32vh);aspect-ratio:1.25;filter:drop-shadow(5px 11px 4px #05395550);pointer-events:none}
+@media(max-width:800px){
+.tug{display:none}
+.jobs .btn{width:100%;justify-content:center}
+.schedule .k-check{grid-template-columns:42px 1fr}
+.u-corners .port{flex:none;height:81vw;min-height:0;margin-block:auto}
+.u-corners{gap:24px}
+}
+@media(min-width:801px) and (min-aspect-ratio:19/10){
+.u-corners h1{width:32vw}
+}
+.port{pointer-events:auto;cursor:grab;touch-action:pan-y}
+.port:active{cursor:grabbing}
+.u-corners h1,.u-corners .u-note{position:relative;z-index:1}
+.k-field input[name=nickname]{box-shadow:inset 0 4px 3px #12346720,inset 0 0 0 1px #12346718}
+.fleet a:hover,.fleet a:focus-visible{transform:translateY(-5px)}
+.fleet a:active{transform:translateY(3px)}
+.watch b{overflow-wrap:anywhere}
+@media(max-width:800px){
+.work h2.k-title{margin:70px auto 16px;min-height:60px;--cell:12}
+.work{padding-bottom:5svh}
+.machine .port{height:min(76vw,49svh)}
+#console{display:grid;grid-template-columns:1fr 1fr;padding:20px}
+#console :is(h3,p),#console .btn:last-child:not(.btn + .btn){grid-column:1/-1}
+#console .btn{width:100%;padding:8px;font-size:17px}
+}

@@ -1,0 +1,85 @@
+:root{--accent:#ed3966;--milk:#fffaea;--second:var(--milk);--card:var(--milk)}
+body.gingham{--base:#fff3e3;--dye:#ff93792d;--check:64px}
+.wrap{width:min(88%,1280px);margin:auto}
+nav,footer,.milk{background:var(--milk)}
+nav{position:sticky;top:0;z-index:10;filter:drop-shadow(0 4px 3px #a94d5320)}
+nav .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;min-height:90px}
+.brand{font-size:clamp(30px,2.85vw,44px);white-space:nowrap;letter-spacing:-.025em}
+nav:after,.milk:before,footer:before,.milk:after{content:'';position:absolute;width:100%;height:20px;left:0;top:calc(100% - 1px);background:radial-gradient(ellipse 26px 18px at 50% 0,var(--milk) 97%,transparent 100%) center top/50px 20px repeat-x}
+.milk:before,footer:before{top:-19px;transform:rotate(180deg)}
+footer{position:relative;padding:24px 0}
+.k-menu a{padding-inline:1vw;font-size:20px}
+.k-menu a:hover{color:var(--accent)}
+.k-button{font-size:20px}
+header{display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(58px,5vw,80px) 0 clamp(63px,5vw,84px)}
+.copy{z-index:1;position:relative;padding-bottom:8px}
+h1.k-title{font-size:clamp(55px,6.55vw,96px);letter-spacing:-.035em;line-height:1.14;white-space:nowrap;-webkit-text-stroke-width:.117em}
+h1 span{color:#fff9df}
+.copy .k-lead{font-size:clamp(22px,1.88vw,29px);line-height:1.32;max-width:19em;margin:1.07em 0 1.28em;font-weight:500}
+.k-button.k-big{min-height:64px;padding-inline:1.45em;font-size:clamp(20px,1.6vw,24px)}
+.stage{position:relative;display:grid;place-items:center;isolation:isolate}
+.stage:before{content:'';position:absolute;bottom:-5%;width:85%;height:13%;background:radial-gradient(ellipse,#9b463e66,transparent 70%);filter:blur(6px)}
+.stage button{position:relative;width:87%;filter:drop-shadow(3px 12px 7px #a34e4930)}
+.stage img{display:block;width:100%}
+.stage button:hover{transform:rotate(2deg) scale(1.03)}
+.deco{position:absolute;pointer-events:none;filter:drop-shadow(1px 5px 3px #9c4a4833);width:var(--size);left:var(--x);top:var(--y);rotate:var(--r)}
+i.deco{height:auto;aspect-ratio:2.8;border-radius:100px;background:var(--color);box-shadow:inset 1px 2px 3px #fff9,inset -1px -2px 2px #86204632}
+section{padding:72px 0 90px;scroll-margin-top:98px}
+h2.k-title{text-align:center;font-size:clamp(39px,4.25vw,66px);letter-spacing:-.02em;margin-bottom:48px}
+#cakes{padding-top:56px}
+.shelf,.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.shelf button{display:grid;justify-items:center;gap:22px;padding-bottom:38px;transition:transform .35s var(--spring)}
+.shelf button:hover{transform:translateY(-6px) rotate(-1deg)}
+.shelf img{width:90%;height:clamp(180px,19vw,270px);object-fit:contain;object-position:bottom;filter:drop-shadow(1px 10px 6px #83394938)}
+.shelf .k-title{font-size:clamp(25px,2.2vw,35px);color:var(--milk)}
+.k-card:after{border-color:#aa40554d}
+.maker{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;max-width:1060px;margin:auto}
+aside{position:sticky;top:135px;--card:#daf6ef;overflow-wrap:anywhere}
+#brief,#estimate{white-space:pre-line}
+#estimate{font-weight:700;font-size:23px}
+#local{font-size:17px}
+.k-choice>div{gap:14px}
+.k-choice label{font-size:18px;padding-inline:18px}
+.k-choice label:focus-within{outline:3px solid var(--berry);outline-offset:3px}
+.k-field textarea{min-height:105px}
+#prices .wrap{max-width:790px}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:14px 6px;border-bottom:2px dashed #e8b4b0}
+td:first-child{font-weight:700}
+#prices p{margin:30px auto 0}
+.notes{gap:44px 30px}
+.notes article{rotate:-2deg}
+.notes article:nth-child(even){rotate:2deg;--card:#ffedaf}
+.notes p,dialog p{font:700 25px/1.32 Kalam;margin:0 0 16px}
+.notes img{position:absolute;width:45px;top:-21px;right:12%;filter:drop-shadow(1px 3px 3px #76294035)}
+dialog.k-card{position:fixed;border:none;width:min(470px,94vw);max-height:90dvh;text-align:center;box-shadow:var(--lift),0 14px 45px #73304966}
+dialog::backdrop{background:transparent}
+dialog img{width:75%;height:29vh;object-fit:contain}
+dialog h3{margin:12px auto!important}
+dialog [data-close]{position:absolute;right:16px;top:14px;z-index:1}
+dialog .k-button{margin:22px auto 8px}
+@media(max-width:1000px){
+.wrap{width:92%}.k-menu{gap:2px}.k-menu a{font-size:18px}.k-button{padding-inline:20px;font-size:18px}.k-button.k-big{padding-inline:20px;min-height:58px;font-size:19px}.shelf,.notes{gap:25px 16px}.maker{gap:20px}.copy .k-lead{font-size:21px}.copy .k-row{gap:12px}
+}
+@media(max-width:780px){
+nav .wrap{flex-wrap:wrap;padding-top:10px;min-height:0}.brand{font-size:29px}.k-menu{order:3;width:100%;justify-content:space-evenly;margin-top:6px}.k-menu a{font-size:17px;min-height:41px}nav .k-button,footer .k-button{font-size:16px;min-height:45px;padding-inline:17px}
+header{grid-template-columns:100%;padding:50px 0 48px;gap:36px;text-align:center}.copy .k-row{justify-content:center}.copy .k-lead{margin:20px auto 23px;max-width:18em;font-size:20px}h1.k-title{font-size:min(12.8vw,78px)}.stage{width:min(90%,430px);margin:auto}.stage button{width:86%}
+.shelf,.notes{grid-template-columns:1fr 1fr}.maker{grid-template-columns:100%}aside{position:relative;top:0}.k-card{padding:28px}section{padding:54px 0 66px;scroll-margin-top:110px}h2.k-title{margin-bottom:34px}.notes{gap:35px 20px}
+}
+@media(max-width:540px){
+.shelf,.notes{grid-template-columns:1fr}.shelf img{height:220px}.k-button.k-big{font-size:17px;padding-inline:18px;min-height:52px}.brand{font-size:clamp(22px,6.9vw,32px)}.k-menu a{font-size:16px}.k-menu{justify-content:space-between}.k-choice label{font-size:16px;padding-inline:13px}td,th{font-size:17px}.notes article{rotate:0deg!important}h2.k-title{font-size:9vw}.copy .k-row{gap:10px}.copy .k-lead{font-size:19px}body.gingham{--check:44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+h1.k-title{letter-spacing:-.018em;word-spacing:.04em;font-size:min(6.26vw,92px)}
+h2.k-title,.brand{word-spacing:.055em;letter-spacing:0}
+@media(max-width:780px){
+h1.k-title{font-size:min(12.15vw,75px)}
+header .deco{display:none}
+header .deco:nth-child(3),header .deco:nth-child(4),header .deco:nth-child(5),header .deco:nth-child(6){display:block;width:8%;top:57%;left:6%}
+header .deco:nth-child(4){left:84%;top:60%}
+header .deco:nth-child(5){left:1%;top:75%}
+header .deco:nth-child(6){left:92%;top:77%}
+}
+#local{font-size:19px}
+.brand:hover,dialog [data-close]:hover{color:#e72d60}
+.brand:active,dialog [data-close]:active,.shelf button:active,.stage button:active{scale:.96}

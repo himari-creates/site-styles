@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lantern Walk • Ghosts of the Old City</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="routes.js"></script>
+<script defer src="controls.js"></script>
+<script defer src="parts.js"></script>
+<script defer src="style.js"></script>
+<script defer src="site.js"></script>
+<body>
+<nav class="u-middle" aria-label="Main">
+<div><a href="#route">The route</a><a href="#stories">Stories</a></div>
+<a class="u-name k-title" href="#home">Lantern Walk</a>
+<div><a href="#questions">How scary?</a><a href="#nights">Join a group</a></div>
+</nav>
+<main>
+<header class="u-corners" id="home" data-view="door">
+<div id="city" aria-hidden="true"></div>
+<h1 class="k-title">Ghosts of<br>the Old City</h1>
+<button id="lantern" data-object aria-label="Hear the North Gate story"></button>
+<p class="k-lead u-note">Follow a lantern through Greywick’s walled city on a 90‑minute ghost walk. Five stops, five stories.</p>
+<div class="k-row jobs"><a class="k-button" href="#nights">Choose a night</a><a class="k-button k-second" href="#route">Explore the route</a></div>
+</header>
+<section id="route" data-view="left">
+<div class="k-stack"><h2 class="k-title">The route</h2>
+<p class="k-lead">Walk 1½ miles from North Gate to South Wall. Pick a stop to hear its story.</p>
+<div id="map"></div></div>
+<article class="k-card k-stack" id="stories">
+<i class="bloom"></i>
+<div aria-live="polite"><strong id="location"></strong><h3 class="k-title" id="story"></h3><p id="words"></p></div>
+<div class="k-row"><button class="k-button" id="play">Listen</button><button class="k-button k-second" id="next">Next stop</button></div>
+<audio id="voice" preload="metadata"></audio>
+</article>
+</section>
+<section class="u-ask" id="questions" data-view="near">
+<h2 class="k-title">How scary is it?</h2>
+<div class="k-stack">
+<details class="k-fold" open><summary>Will anyone jump out?</summary><p>No. Your guide tells ghost stories by lantern light. Expect dark lanes, long silences and tales of drowning and loss. There’s no gore, touching or sudden loud noise.</p></details>
+<details class="k-fold"><summary>Can children come?</summary><p>We recommend the walk for ages ten and up. Anyone under sixteen needs an adult with them. Try the story at North Gate together first.</p></details>
+<details class="k-fold"><summary>Are there steps or steep streets?</summary><p>We stay at street level below the walls. The route is step-free, with uneven cobbles on Candle Lane and a short slope up to the tower. There’s a bench at the well.</p></details>
+<details class="k-fold"><summary>Where do we meet and finish?</summary><p>Meet under the arch at North Gate at 8:45 pm. Look for a brass lantern. We leave at 9 pm and finish at South Wall at 10:30 pm, a ten-minute walk back to the gate along Market Street.</p></details>
+<details class="k-fold"><summary>What if it rains?</summary><p>Bring a coat and shoes with a good grip. We walk in light rain. In a storm, choose another night.</p></details>
+</div></section>
+<section class="u-loose" id="nights" data-view="high">
+<h2 class="k-title">Choose a night</h2>
+<fieldset class="k-choice"><legend>Walk at 9 pm on a night near your favourite moon phase.</legend><div id="phases"></div></fieldset>
+<div id="group">
+<div class="k-stack"><h3 class="k-title" id="when"></h3><p class="k-lead" id="light"></p><p class="k-text">Meet at North Gate at 8:45 pm. The walk is free for groups of up to twelve.</p></div>
+<article class="k-card">
+<form class="k-stack">
+<h3 class="k-title">Join a group</h3>
+<label class="k-field">Your name<input required maxlength="50" autocomplete="given-name" name="guest" pattern=".*\S.*"></label>
+<label class="k-field">People including you<select name="size"></select></label>
+<p>This is a fictional walk. Your group entry stays in this browser only.</p>
+<div class="k-row"><button class="k-button" id="join">Join this walk</button><button class="k-button k-second" type="button" id="cancel" hidden>Cancel</button></div>
+</form>
+<div class="k-stack" hidden id="ticket" aria-live="polite"><h3 class="k-title">Your walk</h3><p></p><p>Saved in this browser only.</p><div class="k-row"><button id="edit" class="k-button">Change walk</button><button class="k-button k-second" id="leave">Leave group</button></div></div>
+</article></div>
+</section>
+</main>
+<footer class="u-small" data-view="under"><div><a class="k-title" href="#home">Lantern Walk</a><p>North Gate, Greywick</p></div><div><a href="#route">The route</a><a href="#stories">Stories</a></div><div><a href="#questions">How scary?</a><a href="#nights">Join a group</a></div></footer>
+</body></html>

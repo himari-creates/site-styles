@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dumpling Bus — Today’s stop and pickup</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="routes.js"></script>
+<script defer src="controls.js"></script>
+<script defer src="parts.js"></script>
+<script defer src="style.js"></script>
+<script defer src="site.js"></script>
+<body class="cloth" id="today">
+<nav class="u-shelf k-card" aria-label="Main"><div class="k-menu">
+<a href="#today" aria-current="page">Today</a><a href="#fillings">Fillings</a><a href="#box">Build a box</a><a href="#order">Order ahead</a>
+</div></nav>
+<nav class="k-burger" aria-label="All sections"><a href="#today">Dumpling Bus</a><a href="#fillings">Fillings</a><a href="#box">Build a box</a><a href="#order">Order ahead</a><a href="#questions">Questions</a></nav>
+<main>
+<header class="u-mast">
+<h1 class="k-title">Dumpling Bus</h1>
+<div class="u-cols">
+<article class="k-card note stop"><div id="pin"></div><strong>Today’s stop</strong><b id="place"></b><span id="street"></span><span>11:30 am – 7 pm</span><button class="k-link route">See weekly route</button></article>
+<button data-object id="bus" aria-label="See the Dumpling Bus weekly route"></button>
+<article class="k-card note stock"><div id="basket"></div><strong>Still steaming</strong><b id="remaining"></b><span>dumplings left</span><a class="k-link" href="#fillings">Meet the fillings</a></article>
+</div>
+<a class="k-button pack" href="#box">Build a box of 8 · £10</a>
+</header>
+<section class="milk" id="fillings" data-edge="lace">
+<h2 class="k-title">Meet the fillings</h2>
+<div id="menu"></div>
+</section>
+<section id="box">
+<div class="u-makes k-card">
+<div class="k-stack"><h2 class="k-title">Build a box</h2><p>Pick any eight for £10. Tap a dumpling in your box to take it out.</p><div id="choices"></div></div>
+<div class="result"><div id="tray"></div><p id="progress" aria-live="polite"></p><div class="k-row"><button id="mix" class="k-button k-second">Mix for me</button><button id="clear" class="k-link">Clear box</button></div><a href="#order" class="k-button">Order ahead</a></div>
+</div>
+</section>
+<section id="order" class="milk" data-edge="cream">
+<h2 class="k-title">Order ahead</h2>
+<form class="k-stack" id="pickup">
+<p id="summary"></p><a href="#box" class="k-link">Edit box</a>
+<label class="k-field">Pickup name<input required maxlength="35" name="customer" autocomplete="given-name" placeholder="Your first name"></label>
+<fieldset class="k-choice"><legend>Pickup time in London</legend><div id="times"></div></fieldset>
+<p>This offline demo saves your order on this device only. The bus won’t receive it.</p>
+<button class="k-button" id="save">Save pickup order · £10</button>
+</form>
+<div id="ticket" class="k-card" hidden><h3 class="k-title">Saved on this device</h3><p id="receipt"></p><button class="k-button" id="cancel">Cancel order</button></div>
+</section>
+<section id="questions" class="u-ask"><h2 class="k-title" data-letters="pudding">Questions</h2><div class="k-stack">
+<details class="k-fold"><summary>Where do I collect?</summary><p>Look for the red double-decker at today’s stop. Give your pickup name at the striped hatch downstairs.</p></details>
+<details class="k-fold"><summary>Which fillings are vegan?</summary><p>Shiitake and greens is vegan. We steam all four kinds in the same kitchen.</p></details>
+<details class="k-fold"><summary>What about allergies?</summary><p>All wrappers contain wheat. We use soy, sesame and prawns in the kitchen. Ask the crew about cross-contact before ordering.</p></details>
+</div></section>
+</main>
+<footer class="u-last milk" data-edge="lace"><h2 class="k-title">See you at the bus!</h2><div class="k-row"><a class="k-button" href="#today">Dumpling Bus</a><a class="k-button k-second" href="#box">Build a box</a></div></footer>
+</body></html>

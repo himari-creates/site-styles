@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apogee</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="routes.js"></script>
+<script defer src="controls.js"></script>
+<script defer src="parts.js"></script>
+<script defer src="site.js"></script>
+<main>
+  <header>
+    <h1 class="k-title">Apogee</h1>
+    <p>Satellite simulator</p>
+  </header>
+  <figure>
+    <canvas width="1440" height="1200" tabindex="0" role="slider" aria-label="Globe longitude" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="20"></canvas>
+    <figcaption>Drag the globe or use the arrow keys to turn it.</figcaption>
+  </figure>
+  <section aria-label="Flight controls">
+    <fieldset class="k-choice">
+      <legend>Track a satellite</legend>
+      <div>
+        <label><input type="radio" name="craft" value="0" checked>Finch</label>
+        <label><input type="radio" name="craft" value="1">Kestrel</label>
+        <label><input type="radio" name="craft" value="2">Swift</label>
+      </div>
+    </fieldset>
+    <dl>
+      <div><dt>Altitude</dt><dd id="altitude"></dd></div>
+      <div><dt>Inclination</dt><dd id="tilt"></dd></div>
+      <div><dt>Orbit time</dt><dd id="period"></dd></div>
+      <div><dt>Latitude</dt><dd id="latitude"></dd></div>
+    </dl>
+    <div class="k-slider"><span>Flight time <output for="time"></output></span>
+      <span class="track" aria-hidden="true"></span>
+    </div>
+    <div class="k-row">
+      <button class="k-button" id="play">Play orbit</button>
+      <button class="k-button k-second" id="reset">Reset</button>
+    </div>
+    <p id="note"></p>
+  </section>
+</main>
+</html>

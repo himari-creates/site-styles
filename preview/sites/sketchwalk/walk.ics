@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Slow Lines//London//EN
+BEGIN:VEVENT
+UID:20270116-broadway@slowlines.local
+DTSTAMP:20261229T120000Z
+DTSTART:20270116T100000Z
+DTEND:20270116T120000Z
+SUMMARY:Slow Lines at Broadway Market
+LOCATION:Outside the Cat & Mutton\, 76 Broadway Market\, London E8
+DESCRIPTION:Bring paper and a pencil. Look for a blue sketchbook.
+END:VEVENT
+END:VCALENDAR

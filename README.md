@@ -1,24 +1,37 @@
 # Site Styles
 
-I built Site Styles because I kept getting the same website with different words. Now I can ask Codex for a feeling, pick one of **29 visual kits**, or let it surprise me. Each kit supplies the type, materials and working controls. Codex designs the site around what visitors come to do.
+Site Styles gives Codex **29 visual kits** for building websites. Pick a style, describe a feeling or let Codex surprise you. Each kit supplies the type, materials and controls. Codex designs the site around what visitors come to do.
 
 [Browse the examples](#browse-the-examples) · [Install](#install) · [Write a prompt](#write-a-prompt) · [Build by hand](#build-by-hand) · [Maintain the collection](#maintain-the-collection)
 
-![The style board with a painted lily pond, a glowing sonar display and a toy hospital.](docs/showcase/board.jpg)
+[![Made by Codex. A pixel sunset above eight of the sites in the local gallery.](docs/showcase/gallery.jpg)](#browse-the-examples)
 
 ## Browse the examples
 
-After [cloning the repo](#install), open these files in a browser. GitHub shows their source. You can explore without installing the skill.
+After [cloning the repo](#install), open **[preview/index.html](preview/index.html)** in a browser. The top-level `index.html` opens the same gallery. All 42 sites load from disk. You can browse before installing the skill.
+
+The first 29 sites show one build from every kit, in style order. Search for a subject like `orchard`, a kit like `Phosphor` or a number like `#02`. Pick a picture to visit the site or **`>_`** to read and copy its prompt. **CRT** switches off the scanlines and colour effects for a clean comparison. The filter only affects the gallery.
+
+Choose **New** to try the two latest builds.
+
+| [Apogee](preview/sites/apogee/index.html) · 02 Phosphor | [Overprint](preview/sites/overprint/index.html) · 11 Raster |
+| --- | --- |
+| ![Green dot-matrix globe and satellite controls.](preview/pics/run-apogee.jpg) | ![Red and black two-ink poster press.](preview/pics/run-overprint.jpg) |
+| Turn the globe and scrub through a simulated orbit. Switch to Kestrel to see a polar pass. | Set a headline, pick a pattern and slide the colour plate. Download the result as a 1800 × 2400 PNG. |
+
+### Explore the skill
 
 | Open | Try this |
 | --- | --- |
-| [Example gallery](sites/index.html) | Visit 11 sites made with Codex. Pick a picture to open the site, its style name to explore the kit, or **Prompt** to copy a starting brief. |
+| [Kits](preview/index.html#kits) | Open a kit to try its type, materials and controls. |
 | [Style board](site-styles/board/index.html) | Search for `wet`, `cosy` or `#12`. Open a print, then choose **See its parts** to try the controls. |
 | [Layouts](site-styles/board/ui.html) | Try the same 42 layouts in different styles. Copy the HTML for one you like. |
 | [Formats](site-styles/board/index.html#formats) | Drag one of 26 illustrated objects to see how a visitor could move through a site. Click it to copy a prompt. |
 
 <details>
 <summary>Preview the kits, layouts and formats on GitHub</summary>
+
+![The style board with a painted lily pond, a glowing sonar display and a toy hospital.](docs/showcase/board.jpg)
 
 **A style** sets the material. The Lunch kit makes jelly buttons and a slider out of toast and butter.
 
@@ -87,12 +100,12 @@ $site-styles make a cosy repair café where I can choose a broken item and see w
 $site-styles use Blueprint as a cutaway for a theatre. Open each room to meet the crew.
 ```
 
-[Kite Radio](sites/made/kite-radio/) turns style 5 into a lighthouse receiver. [Tansy Field](sites/made/tansy-field/) uses style 1 to let visitors pick a bunch of flowers. [Suds](sites/made/suds/) uses style 28 to show when each washing machine will finish. The [gallery](sites/index.html) pairs each example with a shortened prompt. Some sites have small hand edits, mostly to colours and the pages inside Suds.
+Try the same kit with two different briefs. [Osier Lane](preview/sites/osier/) and [Tansy Field](sites/made/tansy-field/) both use Impressionism. One lets visitors reserve an orchard tree, the other lets them pick a bunch of flowers. The [gallery](preview/index.html) includes the original briefs for the first 29 sites and shorter starting prompts for the other examples.
 
 <details>
 <summary>Which examples need a server?</summary>
 
-The gallery and all 11 sites open from disk. For the three server features below, run one command at a time from the repository root and open [localhost:3000](http://localhost:3000). Stop with Ctrl+C. No package install is needed.
+For the three optional server features below, run one command at a time from the repository root and open [localhost:3000](http://localhost:3000). Stop with Ctrl+C. No package install is needed.
 
 | Example | Command | What changes |
 | --- | --- | --- |
@@ -126,7 +139,13 @@ An optional `node site-styles/scripts/review.mjs ../tea-shop` sends the screensh
 
 ## Maintain the collection
 
-The [skill instructions](site-styles/SKILL.md) describe the build process. [Styles](site-styles/styles/) hold reusable materials, [board sites](site-styles/board/sites/) demonstrate them, and [finished examples](sites/made/) live outside the installed skill.
+The [skill instructions](site-styles/SKILL.md) describe the build process. [Styles](site-styles/styles/) hold reusable materials and [board sites](site-styles/board/sites/) demonstrate them. The local gallery lives outside the installed skill.
+
+### Add a gallery example
+
+1. Put the finished site in `preview/sites/<slug>/`. Include its `index.html`, local assets, credits and licences. Leave out working notes, databases and visitor records.
+2. Save a 960 × 600 JPEG as `preview/pics/run-<slug>.jpg`. Add its slug, title, style number and prompt to [catalog.js](preview/catalog.js). Set `fresh` to `true` to include it in **New**. The 11 entries marked `legacy` use the existing [sites/made/](sites/made/) and [sites/previews/](sites/previews/) paths.
+3. Run `node tests/test_gallery.cjs` with Chrome and `playwright-core` available. Check the site from disk, then refresh the gallery screenshot and counts here.
 
 <details>
 <summary>Add a style or refresh the board</summary>
@@ -143,8 +162,8 @@ node tests/test_starters.mjs
 node tests/test_board.mjs
 ```
 
-Use `node tools/board.mjs --wall` after editing pin text. Edit [formats.md](site-styles/formats.md) and [the illustrations](tools/wall.mjs) together. When you add a finished example, put its site in `sites/made/`, add a 640 × 400 JPEG to `sites/previews/` and link both from `sites/index.html`. Run `node tests/test_gallery.cjs` to check the links, prompts and keyboard controls. The [tests](tests/) use Chrome. The `.cjs` files also require `playwright-core`.
+Use `node tools/board.mjs --wall` after editing pin text. Edit [formats.md](site-styles/formats.md) and [the illustrations](tools/wall.mjs) together. Keep the kit list and first example for each style in [catalog.js](preview/catalog.js) in the same order as the board. The [tests](tests/) use Chrome. The `.cjs` files also require `playwright-core`.
 
 </details>
 
-Design guides adapted from [Bergside’s Awesome Design Skills](https://github.com/bergside/awesome-design-skills). See [third-party notices](site-styles/THIRD_PARTY.md) and the font licences alongside the assets.
+Design guides adapted from [Bergside’s Awesome Design Skills](https://github.com/bergside/awesome-design-skills). The [OpenAI mark](https://openai.com/brand/) belongs to OpenAI. See [third-party notices](site-styles/THIRD_PARTY.md) and the font licences alongside the assets.

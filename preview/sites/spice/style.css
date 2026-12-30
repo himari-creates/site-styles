@@ -1,0 +1,15 @@
+@import url(material.css);
+:root { --ground: var(--stock); --soft: #5f4f3d; --accent: #812634; --accent-ink: #ffeedd; --second: #ead7ac; --card: #fbf0d6; --field: #fff9e8; --body: EB, serif; --display: EB, serif; --display-weight: 400; --round: 3px; --lift: 0 1px 1px #4b2b1970, 1px 4px 5px #482d1840, 4px 16px 20px -8px #40220d80; }
+body { font-size: clamp(21px, 1.5vw, 23px); background-image: repeating-linear-gradient(111deg, #23351206 0 1px, transparent 1px 4px), radial-gradient(ellipse at 40% 32%, #fff9e9b0, #0000 75%), linear-gradient(111deg, #d4b68145, #0000 30%, #d2ac682b); }
+.k-title { color: var(--wine); text-shadow: 0 1px #fff9, 0 -.6px #41131985; letter-spacing: -.025em; }
+/* Woven silk with a bright selvedge. */
+.k-button:not(.k-second), .k-choice label:has(:checked), .k-menu [aria-current], .k-home { border-radius: 2px; background: repeating-linear-gradient(5deg, #ffffff14 0 1px, #0001 1px 2px), linear-gradient(#561222, #a33344 9%, #8a1f32 16% 82%, #a83446 92%, #5b0d19); box-shadow: 0 2px 2px #4b2b1966, 2px 9px 11px -4px #40220d99; }
+.k-home { clip-path: polygon(0 0, 100% 0, 97.5% 25%, 100% 50%, 97.5% 75%, 100% 100%, 0 100%); padding-right: 2em; }
+.k-button.k-second, .k-choice label { background: linear-gradient(103deg, #fffaeb, #f3e4be); box-shadow: 0 1px 2px #4b2b1980, 2px 7px 9px -4px #40220d77; }
+.k-field :is(input, textarea, select) { box-shadow: inset 0 0 14px #c9a86b55, 0 1px 3px #4b2b1980; font: 1.45em/1.2 Caveat; color: #244f63; }
+.k-check input { background: #fff9e8; box-shadow: inset 0 0 0 2px #7d5d3a; color: #244f63; } .k-check input:checked { background: #fff9e8; } .k-switch input { background: #cbb283; } .k-switch input:checked { background: #812634; } .k-switch input::after { background: radial-gradient(circle at 35% 28%, #fffbe9, #d9c18f); }
+.k-slider input { --track: 44px; height: 98px; }
+.k-slider input::-webkit-slider-runnable-track { height: 44px; border-radius: 2px; background: repeating-linear-gradient(90deg, #b19a7480, #f4e6c500 1px 3px, #baa58280 4px, #f8edcf00 6px 8px), linear-gradient(#f8edcf, #d9c297); box-shadow: 0 3px 5px #4b2b1966, inset 0 -3px 4px #6b4a2444; }
+.k-slider input::-webkit-slider-thumb { width: 34px; height: 86px; border-radius: 2px; margin-top: -21px; background: repeating-linear-gradient(5deg, #fff2 0 1px, #0001 1px 2px), linear-gradient(90deg, #561222, #a33344 20%, #8a1f32 80%, #540d1b); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+.k-slider input::-moz-range-track { height: 44px; border-radius: 2px; background: repeating-linear-gradient(90deg, #b19a7480, #f4e6c500 1px 3px, #baa58280 4px, #f8edcf00 6px 8px), linear-gradient(#f8edcf, #d9c297); box-shadow: 0 3px 5px #4b2b1966, inset 0 -3px 4px #6b4a2444; }
+.k-slider input::-moz-range-thumb { width: 34px; height: 86px; border-radius: 2px; background: repeating-linear-gradient(5deg, #fff2 0 1px, #0001 1px 2px), linear-gradient(90deg, #561222, #a33344 20%, #8a1f32 80%, #540d1b); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
