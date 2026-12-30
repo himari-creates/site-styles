@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { existsSync, readdirSync } = require('node:fs');
+const { existsSync, readdirSync, readFileSync } = require('node:fs');
 const { join, basename, dirname } = require('node:path');
 const { pathToFileURL, fileURLToPath } = require('node:url');
 const { chromium } = require('playwright-core');
@@ -13,6 +13,28 @@ async function verifyLinks(page) {
   for (const href of await page.locator('a, img').evaluateAll(els => els.map(a => a.href || a.src))) {
     assert(existsSync(fileURLToPath(href)), href);
   }
+}
+
+async function verifyReadme(page, count) {
+  const expected = await page.locator('article').evaluateAll((cards, count) =>
+    cards.slice(0, count).map(card => ({
+      label: card.querySelector('.style').textContent,
+      image: 'preview/' + card.querySelector('img').getAttribute('src'),
+      url: new URL(card.querySelector('.visit').getAttribute('href'),
+        'https://himari-creates.github.io/site-styles/preview/').href,
+    })), count);
+  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+  const table = readme.match(/<table>[\s\S]*?<\/table>/)?.[0];
+  assert(table, 'README style grid');
+  const rows = await page.evaluate(html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    return [...doc.querySelectorAll('tr')].map(row => [...row.querySelectorAll('img')].map(img => ({
+      label: img.closest('a').textContent.trim(),
+      image: img.getAttribute('src'),
+      url: img.closest('a').href,
+    })));
+  }, table);
+  assert.deepEqual(rows, Array.from({length: Math.ceil(count / 4)}, (_, i) => expected.slice(i * 4, i * 4 + 4)));
 }
 
 async function testNewSites(page) {
@@ -84,6 +106,7 @@ async function testNewSites(page) {
     await page.waitForSelector('article');
     await page.evaluate(() => document.fonts.ready);
     await verifyLinks(page);
+    await verifyReadme(page, pins.length);
     assert.equal(await page.locator('footer, #archive').count(), 0);
     const prints = page.locator('article');
     const links = await prints.locator('.visit').evaluateAll(els => els.map(link => link.href));
