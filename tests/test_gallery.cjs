@@ -16,14 +16,18 @@ async function verifyLinks(page) {
 }
 
 async function verifyReadme(page, count) {
-  const expected = await page.locator('article').evaluateAll((cards, count) =>
-    cards.slice(0, count).map(card => ({
+  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+  const gallery = readme.match(/\[Browse all \d+ examples\]\((https:\/\/[^)]+)\)/)?.[1];
+  assert.match(gallery, /^https:\/\/(himari-creates\.github\.io\/site-styles|rawcdn\.githack\.com\/himari-creates\/site-styles\/[a-f0-9]{40})\/preview\/(index\.html)?$/);
+  const examples = await page.locator('article').evaluateAll((cards, gallery) =>
+    cards.map(card => ({
       label: card.querySelector('.style').textContent,
       image: 'preview/' + card.querySelector('img').getAttribute('src'),
-      url: new URL(card.querySelector('.visit').getAttribute('href'),
-        'https://himari-creates.github.io/site-styles/preview/').href,
-    })), count);
-  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+      url: new URL(card.querySelector('.visit').getAttribute('href'), gallery).href,
+    })), gallery);
+  const list = readFileSync(join(root, 'docs/examples.md'), 'utf8');
+  for (const {url} of examples) assert(list.includes('(' + url + ')'), url);
+  const expected = examples.slice(0, count);
   const table = readme.match(/<table>[\s\S]*?<\/table>/)?.[0];
   assert(table, 'README style grid');
   const rows = await page.evaluate(html => {
