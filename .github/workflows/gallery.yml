@@ -1,0 +1,70 @@
+name: Publish gallery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/gallery.yml
+      - index.html
+      - preview/**
+      - sites/made/**
+      - sites/previews/**
+      - site-styles/styles/*/fonts/**
+      - site-styles/THIRD_PARTY.md
+      - docs/credits.md
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: GitHub-hosted runner
+        type: choice
+        default: ubuntu-slim
+        options:
+          - ubuntu-slim
+          - ubuntu-24.04-arm
+          - macos-15
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ inputs.runner || 'ubuntu-slim' }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Package the static gallery and its assets
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir _site
+          git archive HEAD -- index.html preview sites/made sites/previews \
+            docs/credits.md site-styles/THIRD_PARTY.md \
+            site-styles/styles/{02-phosphor,13-console}/fonts \
+            ':(exclude)**/server.*' ':(exclude)**/package.json' \
+            | tar -xf - -C _site
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+      - name: Check the published gallery
+        shell: bash
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          set -eo pipefail
+          for file in index.html preview/index.html preview/catalog.js preview/gallery.js preview/gallery.css; do
+            curl --fail --silent --show-error --location --retry 6 --retry-all-errors \
+              "${PAGE_URL%/}/$file?v=$GITHUB_SHA" | cmp - "_site/$file"
+          done
