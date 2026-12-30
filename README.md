@@ -71,14 +71,3 @@ Let me change the roof and see the drawing update.
     <td colspan="3" align="center"><a href="https://himari-creates.github.io/site-styles/preview/"><strong>Browse all 42 examples →</strong></a></td>
   </tr>
 </table>
-
-[More prompts](docs/examples.md) · [Credits](docs/credits.md)
-
-<details>
-<summary>Setup help</summary>
-
-- Restart Codex if the skill doesn’t appear after installation.
-- Building a site requires Node.js 22 or later. For visual checks, use Chrome, Chromium or Edge.
-- To browse offline, ask Codex to open the Site Styles board.
-
-</details>

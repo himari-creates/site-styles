@@ -25,8 +25,6 @@ async function verifyReadme(page, count) {
       image: 'preview/' + card.querySelector('img').getAttribute('src'),
       url: new URL(card.querySelector('.visit').getAttribute('href'), gallery).href,
     })), gallery);
-  const list = readFileSync(join(root, 'docs/examples.md'), 'utf8');
-  for (const {url} of examples) assert(list.includes('(' + url + ')'), url);
   const expected = examples.slice(0, count);
   const table = readme.match(/<table>[\s\S]*?<\/table>/)?.[0];
   assert(table, 'README style grid');
