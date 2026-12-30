@@ -1,25 +1,12 @@
 const grid = document.querySelector('#grid');
-const search = document.querySelector('input[type=search]');
-const crt = document.querySelector('#crt');
 const dialog = document.querySelector('dialog');
 const promptText = document.querySelector('#prompt');
 const statusText = dialog.querySelector('output');
-const views = ['sites', 'new', 'kits', 'layouts'];
+const views = { sites: examples, kits, layouts };
 const board = '../site-styles/board/';
 const number = kit => kit.id.slice(0, 2);
 const label = kit => number(kit) + ' ' + kit.name;
 document.querySelector('#total').textContent = examples.length;
-
-function setCRT(on) {
-  document.documentElement.classList.toggle('crt', on);
-  crt.setAttribute('aria-checked', String(on));
-}
-try { setCRT(localStorage.getItem('site-styles.crt') !== 'off'); } catch { /* Private files can block storage. */ }
-crt.onclick = () => {
-  const on = crt.getAttribute('aria-checked') !== 'true';
-  setCRT(on);
-  try { localStorage.setItem('site-styles.crt', on ? 'on' : 'off'); } catch {}
-};
 
 function showPrompt(item) {
   document.querySelector('#title').textContent = item.name;
@@ -71,48 +58,19 @@ function card(item, view, index) {
     button.setAttribute('aria-label', 'View prompt for ' + item.name);
     button.onclick = () => showPrompt(item);
   }
-  node.dataset.search = [item.name, label(kit), item.prompt || ''].join(' ').toLowerCase();
-  node.dataset.number = Number(number(kit));
   return node;
 }
 
-function filter() {
-  const q = search.value.trim().toLowerCase();
-  const n = q.match(/^#?(\d+)$/);
-  let visible = 0;
-  for (const card of grid.children) {
-    card.hidden = n ? card.dataset.number !== String(Number(n[1])) : !card.dataset.search.includes(q);
-    if (!card.hidden) visible++;
-  }
-  document.querySelector('#empty').hidden = visible > 0;
-  document.querySelector('#count').textContent = visible + (visible === 1 ? ' result' : ' results');
-}
 function render() {
-  const [slug, query] = location.hash.slice(1).split('?');
-  const view = views.includes(slug) ? slug : 'sites';
-  for (const a of document.querySelectorAll('nav a')) {
-    if (a.getAttribute('href') === '#' + view) a.setAttribute('aria-current','page');
-    else a.removeAttribute('aria-current');
+  const slug = location.hash.slice(1).split('?')[0];
+  const view = Object.hasOwn(views, slug) ? slug : 'sites';
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === '#' + view) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   }
-  search.placeholder = 'Search ' + (view === 'new' ? 'new sites' : view);
-  search.value = new URLSearchParams(query).get('q') || '';
-  const items = { sites:examples, new:examples.filter(site => site.fresh), kits, layouts }[view];
   grid.dataset.view = view;
   document.querySelector('#layout-note').hidden = view !== 'layouts';
-  grid.replaceChildren(...items.map((item, index) => card(item, view, index)));
-  filter();
+  grid.replaceChildren(...views[view].map((item, index) => card(item, view, index)));
 }
-search.oninput = () => {
-  const hash = document.querySelector('nav [aria-current]').hash;
-  try {
-    history.replaceState(null, '', hash + (search.value ? '?q=' + encodeURIComponent(search.value) : ''));
-  } catch { /* Some browsers restrict local history updates. Filtering still works. */ }
-  filter();
-};
-document.querySelector('#empty button').onclick = () => {
-  search.value = '';
-  search.oninput();
-  search.focus();
-};
 window.addEventListener('hashchange', render);
 render();

@@ -10,14 +10,48 @@ Site Styles gives Codex **29 visual kits** for building websites. Pick a style, 
 
 After [cloning the repo](#install), open **[preview/index.html](preview/index.html)** in a browser. The top-level `index.html` opens the same gallery. All 42 sites load from disk. You can browse before installing the skill.
 
-The first 29 sites show one build from every kit, in style order. Search for a subject like `orchard`, a kit like `Phosphor` or a number like `#02`. Pick a picture to visit the site or **`>_`** to read and copy its prompt. **CRT** switches off the scanlines and colour effects for a clean comparison. The filter only affects the gallery.
+The first 29 sites show one build from every kit. Pick a picture to visit the site or **`>_`** to read and copy its prompt. The CRT effect applies only to the gallery.
 
-Choose **New** to try the two latest builds.
+Try turning the globe in [Apogee](preview/sites/apogee/index.html) or making a two-ink poster in [Overprint](preview/sites/overprint/index.html).
 
-| [Apogee](preview/sites/apogee/index.html) · 02 Phosphor | [Overprint](preview/sites/overprint/index.html) · 11 Raster |
+<details>
+<summary>All 42 examples by kit</summary>
+
+GitHub shows the source for each link. Open the same file in your local copy to try it.
+
+| Kit | Sites |
 | --- | --- |
-| ![Green dot-matrix globe and satellite controls.](preview/pics/run-apogee.jpg) | ![Red and black two-ink poster press.](preview/pics/run-overprint.jpg) |
-| Turn the globe and scrub through a simulated orbit. Switch to Kestrel to see a polar pass. | Set a headline, pick a pattern and slide the colour plate. Download the result as a 1800 × 2400 PNG. |
+| 01 Impressionism | [Osier Lane](preview/sites/osier/index.html) · orchard visits<br>[Tansy Field](sites/made/tansy-field/index.html) · flower picking |
+| 02 Phosphor | [Night Line](preview/sites/nightline/index.html) · late-night radio<br>[Apogee](preview/sites/apogee/index.html) · satellite simulator |
+| 03 Mochi | [Crumb & Co.](preview/sites/crumb/index.html) · birthday cakes<br>[Lost Bears Office](sites/made/lost-bears-office/index.html) · lost toys |
+| 04 Meniscus | [Dew](preview/sites/dew/index.html) · rainwater scents |
+| 05 Faceplate | [Tapehead](preview/sites/tapehead/index.html) · cassette repairs<br>[Kite Radio](sites/made/kite-radio/index.html) · lighthouse radio |
+| 06 Blueprint | [Plank](preview/sites/plank/index.html) · treehouse design |
+| 07 Preprint | [Institute of Yawning](preview/sites/yawn/index.html) · yawn research |
+| 08 Statute | [Kettle Street Commons](preview/sites/commons/index.html) · tool lending |
+| 09 Broadsheet | [The Tidings](preview/sites/tidings/index.html) · island newspaper |
+| 10 Dossier | [The Case of the Missing Trifle](preview/sites/lostcat/index.html) · village mystery |
+| 11 Raster | [Harbour Mile](preview/sites/velo/index.html) · cycle race<br>[Overprint](preview/sites/overprint/index.html) · poster maker |
+| 12 Folio | [Saffron Row](preview/sites/spice/index.html) · spice shop |
+| 13 Console | [Hum](preview/sites/hum/index.html) · synth lessons |
+| 14 Helpdesk | [Millbrook Pothole Office](preview/sites/potholes/index.html) · pothole reports |
+| 15 Ledger | [Low Mill](preview/sites/grist/index.html) · working watermill |
+| 16 Frutiger Aero | [Tidepool Aquarium](preview/sites/tidepool/index.html) · rock pool<br>[Long Meadow](sites/made/long-meadow/index.html) · campsite |
+| 17 Crayon | [Wonky](preview/sites/wonky/index.html) · dog drawings<br>[Dungarees](sites/made/dungarees/index.html) · drawing club |
+| 18 Gothic | [Lantern Walk](preview/sites/lantern/index.html) · ghost walk<br>[The Blackthorn Masque](sites/made/blackthorn-masque/index.html) · masked ball |
+| 19 Pixel | [Lamp Keeper](preview/sites/keeper/index.html) · lighthouse game<br>[Spore Log](sites/made/spore-log/index.html) · mushroom journal |
+| 20 Corkboard | [Third Floor](preview/sites/swapshop/index.html) · neighbourhood notices |
+| 21 Airshow | [The Loop Sisters](preview/sites/loop/index.html) · wing walking |
+| 22 Moss Garden | [Stillwater](preview/sites/stillwater/index.html) · garden baths |
+| 23 Contraption | [The Breakfast Engine](preview/sites/breakfast/index.html) · chain reaction |
+| 24 Contour | [The Long Fell](preview/sites/fell/index.html) · mountain trek |
+| 25 Stained Glass | [Rosebery Voices](preview/sites/choir/index.html) · choir rehearsal<br>[Hazel End](sites/made/hazel-end/index.html) · cider orchard |
+| 26 Prism | [Spectra](preview/sites/spectra/index.html) · light sculptures |
+| 27 One Pencil | [Slow Lines](preview/sites/sketchwalk/index.html) · street sketching<br>[The Mending Table](sites/made/mending-table/index.html) · repair café |
+| 28 Lunch | [Dumpling Bus](preview/sites/dumpling/index.html) · dumpling route<br>[Suds](sites/made/suds/index.html) · launderette |
+| 29 Blocks | [Little Docks](preview/sites/cranes/index.html) · container port<br>[Crate Street](sites/made/crate-street/index.html) · night market |
+
+</details>
 
 ### Explore the skill
 
@@ -26,7 +60,6 @@ Choose **New** to try the two latest builds.
 | [Kits](preview/index.html#kits) | Open a kit to try its type, materials and controls. |
 | [Style board](site-styles/board/index.html) | Search for `wet`, `cosy` or `#12`. Open a print, then choose **See its parts** to try the controls. |
 | [Layouts](site-styles/board/ui.html) | Try the same 42 layouts in different styles. Copy the HTML for one you like. |
-| [Formats](site-styles/board/index.html#formats) | Drag one of 26 illustrated objects to see how a visitor could move through a site. Click it to copy a prompt. |
 
 <details>
 <summary>Preview the kits, layouts and formats on GitHub</summary>
@@ -41,7 +74,7 @@ Choose **New** to try the two latest builds.
 
 ![Twelve layouts rendered in different kits.](docs/showcase/layouts.jpg)
 
-**A format** shapes the whole visit. A cutaway opens rooms. A globe turns to reveal places.
+**A [format](site-styles/board/index.html#formats)** shapes the whole visit. A cutaway opens rooms. A globe turns to reveal places.
 
 ![The format board with a cutaway house, a globe and a bookshelf.](docs/showcase/formats.jpg)
 
@@ -100,6 +133,40 @@ $site-styles make a cosy repair café where I can choose a broken item and see w
 $site-styles use Blueprint as a cutaway for a theatre. Open each room to meet the crew.
 ```
 
+<details>
+<summary>26 example prompts, one for each format</summary>
+
+Copy a line into Codex and change the subject or the action. Add a kit number to choose the visual style.
+
+- `$site-styles show a fairground as a Picture map. Let me pick a ride to see its height limit.`
+- `$site-styles use a Zoom plane to explore a reef from the whole lagoon down to a single polyp.`
+- `$site-styles build an Endless wall of gig posters. Open a poster to hear a short set.`
+- `$site-styles make a Cutaway of a puppet theatre. Let me visit the prop room and work the lights.`
+- `$site-styles use Walkabout for a sculpture trail. Let me follow the path between works.`
+- `$site-styles make a Long descent through the ocean. Show what lives at each depth.`
+- `$site-styles build a Working model of a canal lock. Let me raise a boat by operating the gates.`
+- `$site-styles tell a Scroll story about an eclipse. Show the shadow moving across a town.`
+- `$site-styles arrange field guides on a Shelf. Let me open a book and bookmark a species.`
+- `$site-styles make a Desktop for a detective. Let me compare a map, a letter and a photo.`
+- `$site-styles grow a Garden of cooking notes. Connect recipes that use the same herb.`
+- `$site-styles use Branching passages for a cave rescue. Make each decision change the route.`
+- `$site-styles plot rainfall as an Annotated chart. Let me inspect the storms behind each peak.`
+- `$site-styles show a day at a bakery as a Comic strip. Open each panel for a recipe step.`
+- `$site-styles use Recasting for a film archive. Switch between a timeline and a map without losing my selection.`
+- `$site-styles build an Instrument that turns a row of coloured tiles into a melody.`
+- `$site-styles create a Sound walk through a harbour. Fade between boats and market stalls as I move.`
+- `$site-styles put radio stations on a Globe. Play the nearest station as I turn the earth.`
+- `$site-styles draw a Family tree of apple varieties. Trace two apples to their shared ancestor.`
+- `$site-styles make a Score for a string quartet. Let me listen to one part at a time.`
+- `$site-styles build a Calendar of fruit seasons. Let me compare harvest dates across years.`
+- `$site-styles make a Timetable for island ferries. Highlight connections I can catch.`
+- `$site-styles use Correspondence to tell a mystery through letters. Let me trace each reply.`
+- `$site-styles use Library address for a seed bank. Let me find a packet by its drawer number.`
+- `$site-styles design a Partitioned poster for a festival. Give the headline act the most space.`
+- `$site-styles build an Exploded drawing of a camera. Let me pull the lens apart and inspect each piece.`
+
+</details>
+
 Try the same kit with two different briefs. [Osier Lane](preview/sites/osier/) and [Tansy Field](sites/made/tansy-field/) both use Impressionism. One lets visitors reserve an orchard tree, the other lets them pick a bunch of flowers. The [gallery](preview/index.html) includes the original briefs for the first 29 sites and shorter starting prompts for the other examples.
 
 <details>
@@ -144,7 +211,7 @@ The [skill instructions](site-styles/SKILL.md) describe the build process. [Styl
 ### Add a gallery example
 
 1. Put the finished site in `preview/sites/<slug>/`. Include its `index.html`, local assets, credits and licences. Leave out working notes, databases and visitor records.
-2. Save a 960 × 600 JPEG as `preview/pics/run-<slug>.jpg`. Add its slug, title, style number and prompt to [catalog.js](preview/catalog.js). Set `fresh` to `true` to include it in **New**. The 11 entries marked `legacy` use the existing [sites/made/](sites/made/) and [sites/previews/](sites/previews/) paths.
+2. Save a 960 × 600 JPEG as `preview/pics/run-<slug>.jpg`. Add its slug, title, style number and prompt to [catalog.js](preview/catalog.js). Link the site under its kit in the [examples list](#browse-the-examples). The 11 entries marked `legacy` use the existing [sites/made/](sites/made/) and [sites/previews/](sites/previews/) paths.
 3. Run `node tests/test_gallery.cjs` with Chrome and `playwright-core` available. Check the site from disk, then refresh the gallery screenshot and counts here.
 
 <details>

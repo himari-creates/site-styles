@@ -104,28 +104,32 @@ async function testNewSites(page) {
       await page.keyboard.press('Escape');
       assert(await trigger.evaluate(el => el === document.activeElement));
     }
-    const crt = page.locator('#crt');
-    assert.equal(await crt.getAttribute('aria-checked'),'true');
-    await crt.click();
-    await page.reload();
-    assert.equal(await crt.getAttribute('aria-checked'),'false');
-    assert.equal(await page.locator('html.crt').count(),0);
-    await crt.click();
-    await page.locator('input[type=search]').fill('#02');
-    assert(await page.locator('article:visible').count() >= 2);
-    assert(await page.locator('article:visible .style').evaluateAll(nodes => nodes.every(n => n.textContent === '02 Phosphor')));
-    await page.reload();
-    assert.equal(await page.locator('input[type=search]').inputValue(),'#02');
-    await page.locator('input[type=search]').fill('zzz999zzz');
-    await page.locator('#empty button').click();
-    assert.equal(await page.locator('article:visible').count(), expected.length);
-    const newCount = await page.evaluate(() => examples.filter(site => site.fresh).length);
-    assert(newCount > 0);
-    for (const [view,count] of [['new',newCount],['kits',pins.length],['layouts',4],['sites',expected.length]]) {
+    assert.deepEqual(await page.locator('nav a').evaluateAll(links => links.map(a => a.hash)),
+      ['#sites', '#kits', '#layouts']);
+    assert.equal(await page.locator('input[type=search], #crt, a[href$="#formats"]').count(), 0);
+    for (const [view,count] of [['kits',pins.length],['layouts',4],['sites',expected.length]]) {
       await page.locator('nav a[href="#' + view + '"]').click();
       await page.waitForSelector('nav a[aria-current][href="#' + view + '"]');
       assert.equal(await prints.count(), count);
       await verifyLinks(page);
+      if (view === 'kits') {
+        const images = prints.locator('img');
+        await images.evaluateAll(nodes => Promise.all(nodes.map(image => {
+          image.loading = 'eager';
+          return image.decode();
+        })));
+        for (const width of [320,390,768,920,1440]) {
+          await page.setViewportSize({width,height:800});
+          const sizes = await images.evaluateAll(nodes => nodes.map(image => {
+            const {width,height} = image.getBoundingClientRect();
+            return {width,height};
+          }));
+          for (const size of sizes) {
+            assert(size.width > 0 && Math.abs(size.height - size.width * 4/3) < 1, JSON.stringify(size));
+            assert(Math.abs(size.height - sizes[0].height) < 1, 'Uneven kit thumbnails at ' + width);
+          }
+        }
+      }
     }
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value:null }));
     for (const width of [320,390,768,920,1440]) {
@@ -138,7 +142,7 @@ async function testNewSites(page) {
     }
     await testNewSites(page);
     assert.deepEqual(errors, []);
-    console.log('PASS offline gallery,',expected.length,'sites, styles, prompts, keyboard, search, CRT, simulator and PNG export');
+    console.log('PASS offline gallery,',expected.length,'sites, styles, prompts, keyboard, uniform kit thumbnails, simulator and PNG export');
   } finally {
     await browser.close();
   }

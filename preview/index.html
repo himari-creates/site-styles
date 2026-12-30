@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="crt">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,29 +14,13 @@
     <h1><img src="openai.svg" alt="OpenAI">Made by Codex</h1>
   </header>
   <main>
-    <div class="bar">
-      <nav aria-label="Explore Site Styles">
-        <a href="#sites">Sites <span id="total"></span></a>
-        <a href="#new">New</a>
-        <a href="#kits">Kits</a>
-        <a href="#layouts">Layouts</a>
-        <a href="../site-styles/board/index.html#formats">Formats</a>
-      </nav>
-      <div class="tools">
-        <label>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <input type="search" aria-label="Search gallery" placeholder="Search sites" autocomplete="off">
-        </label>
-        <button id="crt" type="button" role="switch" aria-checked="true" aria-label="CRT filter" title="Toggle CRT filter">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="3"/><path d="M8 21h8M6 8h12M6 12h12"/></svg>
-          CRT <i></i>
-        </button>
-      </div>
-    </div>
-    <div class="sr" role="status" id="count"></div>
+    <nav aria-label="Explore Site Styles">
+      <a href="#sites">Sites <span id="total"></span></a>
+      <a href="#kits">Kits</a>
+      <a href="#layouts">Layouts</a>
+    </nav>
     <p id="layout-note" hidden>Pick a starting style to explore all 42 layouts.</p>
     <section id="grid" aria-label="Gallery"></section>
-    <div id="empty" hidden>No matches. <button type="button">Clear search</button></div>
     <noscript>Enable JavaScript to browse the gallery, or <a href="sites/osier/index.html">visit Osier Lane</a>.</noscript>
   </main>
   <footer id="archive">
