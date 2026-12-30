@@ -490,5 +490,5 @@ body {
 }
 
 /* The way to the layouts page. */
-#layouts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; width: fit-content; margin: 10px auto 70px; padding: 22px 34px 24px; border-radius: 6px; background: #f4ecd8; color: #1d2a24; text-decoration: none; box-shadow: 0 14px 26px -10px #0009; rotate: -1deg; transition: rotate .3s, translate .3s; }
+#layouts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; width: fit-content; max-width: 90%; margin: 10px auto 70px; padding: 22px 34px 24px; border-radius: 6px; background: #f4ecd8; color: #1d2a24; text-decoration: none; box-shadow: 0 14px 26px -10px #0009; rotate: -1deg; transition: rotate .3s, translate .3s; }
 #layouts b { font-size: 34px; line-height: 1; } #layouts span { font: 500 19px/1.3 "DM Sans", system-ui, sans-serif; letter-spacing: 0; } #layouts:hover { rotate: 0deg; translate: 0 -4px; }

@@ -17,7 +17,9 @@ const start = (...args) =>
   });
 try {
   const template = readFileSync(join(root,'design-template.md'),'utf8');
-  assert(readFileSync(join(root,'../docs/pins.md'),'utf8').includes(template));
+  const sample = parseDesign(template);
+  assert(sample.rows.length >= 2 && sample.rows.every(row => row.length === 5 && row.every(Boolean)));
+  assert(sample.type.title && sample.type.body && sample.type.action);
   const crlf = (file) => readFileSync(join(root, file), 'utf8').replace(/\r?\n/g, '\r\n');
   assert.deepEqual(parseFormats(crlf('formats.md')), formats);
   assert.deepEqual(metadata('\uFEFF' + crlf('styles/' + pins[0].id + '/pin.md'), pins[0].id), pins[0]);
