@@ -1,0 +1,148 @@
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Michroma";src:url(fonts/michroma-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Chivo Mono";src:url(fonts/chivo-mono-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Red Hat Mono";src:url(fonts/red-hat-mono-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Rubik";src:url(fonts/rubik-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Hedvig Letters Serif";src:url(fonts/hedvig-letters-serif-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(fonts/open-sans-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"UnifrakturCook";src:url(fonts/unifrakturcook-latin-700-normal.woff2);font-weight:700;font-display:swap}
+html,body#top{margin:0;width:100%;height:100%;overflow:hidden}
+body#top{--hud:var(--surface);--key-bg:var(--surface);--key-color:var(--ink);--live:var(--accent);--lit:var(--on-accent);--type:var(--font-body);--brand:var(--font-display);--figures:var(--font-mono);--bar-h:clamp(64px,9vh,86px);height:100dvh;display:flex;flex-direction:column;color:var(--ink);font:700 16px/1.2 var(--type);background:var(--bg)}
+#hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:relative;z-index:3;background:var(--hud);padding:env(safe-area-inset-top) max(3vw,env(safe-area-inset-right)) 0 max(3vw,env(safe-area-inset-left));min-height:calc(var(--bar-h) + env(safe-area-inset-top));box-shadow:0 2px 6px #10122425}
+.brand,.scores,.tools,#extras,.controls,#top button,[data-icon]{display:flex;align-items:center;justify-content:center}
+.brand{justify-content:start;gap:12px}
+#hud h1{font:700 clamp(22px,2.45vw,40px)/1 var(--brand);letter-spacing:-.045em;white-space:nowrap;margin:0}
+#hud .brand svg{width:42px;height:42px;color:var(--live);stroke-width:2}
+.scores{gap:clamp(20px,3vw,56px)}
+.scores>div{display:flex;align-items:center;gap:10px;font-size:15px}
+.scores b{font:700 clamp(18px,1.8vw,29px)/1 var(--figures);font-variant-numeric:tabular-nums}
+.tools,#extras{gap:9px}
+.tools{justify-content:end;position:relative}
+#top :is(#hud,.controls,dialog) button{appearance:none;font:inherit;cursor:pointer;border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:var(--key-bg);color:var(--key-color);border-radius:999px;gap:8px;min-height:44px;min-width:44px;padding:0 14px;touch-action:manipulation}
+#top #hud button{padding:0;width:44px}
+#top #hud #themes{width:auto;padding-inline:16px;font-size:15px}
+#top :is(#hud,.controls,dialog) button:hover{filter:brightness(1.08);box-shadow:inset 0 0 0 2px currentColor}
+#top button:focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 7px #121729}
+#top button:active{transform:translateY(1px)}
+#top button .icon{width:21px;height:21px;stroke-width:2.25}
+#top #hud #more,#extras button span+span{display:none}
+#content{flex:1;min-height:0;width:100%;padding:0;position:relative;overflow:hidden;isolation:isolate;outline:none;background:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none;cursor:pointer}
+.controls{position:absolute;bottom:max(4.6vh,calc(env(safe-area-inset-bottom) + 12px));left:0;right:0;gap:clamp(12px,2vw,32px);pointer-events:none}
+#top .controls button{pointer-events:auto;min-height:clamp(58px,7.6vh,82px);width:clamp(148px,14vw,218px);box-shadow:0 4px 14px #08091a55;gap:12px;font-size:clamp(18px,1.6vw,24px);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#top .controls #start{background:var(--live);color:var(--lit);width:clamp(176px,17vw,260px)}
+#top .controls .icon{width:1.25em;height:1.25em;stroke-width:3.3}
+#top .controls [data-icon=play] .icon{transform:translateX(1px)}
+#ending:not([hidden]){position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12vh;background:#0b10265c;color:white;text-shadow:0 2px 8px #15122e;gap:14px;pointer-events:none}
+#ending strong{font:700 clamp(34px,6vw,90px)/1.1 var(--brand);letter-spacing:-.04em;text-align:center}
+#ending span{font:700 clamp(14px,1.6vw,24px) var(--figures)}
+#top dialog{margin:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:26px;width:min(92vw,430px);border-radius:20px;max-height:88dvh}
+dialog::backdrop{background:#0b112590;backdrop-filter:blur(5px)}
+dialog h2{font:700 26px/1.2 var(--type);margin:6px 0 16px}
+dialog p{font:400 17px/1.5 var(--type);margin:12px 0 18px}
+#picker form{float:right}
+#top #picker form button{padding:0}
+#picker nav{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+#top #picker nav button{padding:0 10px}
+#picker nav button:before{content:"";background:var(--band);width:24px;height:24px;border-radius:50%}
+#top dialog button:is([aria-current],#ok){background:var(--live);color:var(--lit)}
+.look09 #top{--brand:var(--font-plate);--type:"Libre Franklin",Arial,sans-serif;--figures:monospace}
+.look09[data-paper=newsprint] #top{--hud:#fff8e8;--key-bg:#fff8e8}
+.look09 #hud{border-bottom:5px double}
+.look09 #hud h1{font-size:clamp(32px,3vw,54px);letter-spacing:-.01em}
+.look09 #hud .scores b{color:var(--live)}
+.look06 #top{--type:"Chivo Mono",monospace;--brand:var(--type);--figures:var(--type);--hud:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/16px 16px,var(--bg)}
+.look06 #hud{border-bottom:2px solid var(--ink)}
+.look06 .scores b{color:var(--mark)}
+.look06 #top .controls button{border:2px solid}
+.look13 #top{--brand:"Red Hat Mono",monospace;--type:var(--brand);--figures:var(--brand);--hud:var(--bg)}
+.look13 .scores{background:var(--surface-2);padding:12px 20px;border-radius:15px}
+.look13 .scores b{color:var(--live)}
+.look16 #top{--type:"Open Sans",sans-serif;--hud:var(--td-glow),var(--tint);--key-bg:var(--td-ice);--live:var(--td-light);--lit:#113725}
+.look16 #top #hud,.look16 #top #hud button,.look16 #top .controls button{box-shadow:var(--td-edge)}
+.look16 #top #hud .brand svg{color:var(--accent)}
+.look16 #hud .scores{text-shadow:var(--td-glint)}
+.look01 #top{--type:Rubik,Arial,sans-serif;--brand:"Hedvig Letters Serif",Georgia,serif;--hud:var(--c0);--key-bg:var(--surface);--live:var(--c4);--lit:#24252a}
+.look01 #hud .brand svg{color:var(--ink)}
+.look01 #top #jump{background:var(--c2)}
+.look01 #top #duck{background:var(--c3)}
+.look05 #top{--brand:Michroma,sans-serif;--hud:var(--brush),linear-gradient(#fff4,#0001),var(--surface);--key-bg:linear-gradient(#fff,#fff0),var(--key);--key-color:#171c21;--live:var(--lamp);--lit:#171c21}
+.look05 #hud{background-blend-mode:soft-light,normal,normal}
+.look05 #hud h1{font-weight:400;font-size:clamp(19px,2vw,32px)}
+.look05 #hud .brand svg{color:inherit}
+.look05 .scores{padding:12px 24px;border-radius:12px;background:var(--glass);box-shadow:inset 0 3px 7px #0009,0 1px #fff9;color:var(--lamp)}
+.look05 .scores b{text-shadow:0 0 8px color-mix(in srgb,currentColor 50%,transparent)}
+@media(max-width:1120px){
+ #hud .scores>div{flex-direction:column;gap:4px;font-size:13px}
+ #hud .scores{padding:7px 14px}
+ #top #hud #themes{padding:0;width:44px}
+ #city{display:none}
+}
+@media(max-width:820px){
+ #top #hud #more{display:flex}
+ #extras{display:none;position:absolute;right:0;top:calc(100% + 12px);background:var(--surface);color:var(--ink);padding:12px;box-shadow:0 6px 30px #0004;border-radius:18px;width:180px}
+ #more[aria-expanded=true]+#extras{display:grid}
+ #extras button span+span{display:block}
+ #top #hud #extras button{width:156px}
+ .brand{gap:6px}
+ #hud .brand svg{width:28px;height:28px}
+ #hud .scores{gap:12px}
+ .tools{gap:5px}
+}
+@media(max-width:620px){
+ body#top{--bar-h:72px}
+ #hud{padding-inline:10px}
+ #hud .brand h1,.look09 #hud .brand h1,.look05 #hud .brand h1{font-size:17px;white-space:normal;max-width:80px;line-height:1.04}
+ .look09 #hud .brand h1{font-size:23px}
+ .look05 #hud .brand h1{font-size:13px}
+ #hud .brand [data-icon]{display:none}
+ #hud .scores{padding:6px 8px;gap:9px}
+ #hud .scores b{font-size:14px}
+ #hud .scores>div{font-size:11px}
+ #top #hud :is(#sound,#more,#themes){width:35px;min-width:35px;min-height:37px}
+ #top .controls button,#top .controls #start{flex:1;min-width:0;max-width:160px;font-size:16px;padding:0 5px;gap:5px}
+ #top .controls #start{flex:1.25}
+ .controls{gap:8px;padding-inline:10px;bottom:max(7dvh,env(safe-area-inset-bottom))}
+}
+@media(max-width:365px){
+ #hud{padding-inline:5px}
+ .tools{gap:2px}
+ #hud .scores{padding:4px;gap:6px}
+ #hud .scores b{font-size:12px}
+ #top .controls button,#top .controls #start{font-size:14px}
+}
+@media(max-height:550px){
+ body#top{--bar-h:54px}
+ #hud .scores{padding:4px 9px}
+ #top .controls button,#top .controls #start{min-height:40px;font-size:16px}
+ .controls{bottom:8px}
+}
+@media(max-height:400px){
+ body#top{--bar-h:48px}
+ #hud .scores>div{flex-direction:row;gap:6px}
+ #hud .scores b{font-size:15px}
+ #hud .scores{gap:10px}
+ #top .controls button,#top .controls #start{min-height:36px}
+ .controls{bottom:6px}
+}
+#top #content .controls button{
+ white-space:nowrap;min-width:0;min-height:clamp(56px,7.7dvh,80px);
+ font:700 clamp(18px,1.55vw,24px)/1 var(--type);
+ gap:.46em;touch-action:none;padding:0 14px;
+}
+#top #content .controls button .icon{width:1.24em;height:1.24em;stroke-width:3.4}
+#top #content .controls button:focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 7px #121729}
+@media(max-width:620px){
+ #top #content .controls button{padding:0 4px;font-size:clamp(12px,3.85vw,17px);gap:4px;min-height:54px}
+ #top #content #start{flex:1.31}
+ #top #content .controls{gap:9px}
+}
+@media(max-height:550px){
+ #top #content .controls button{min-height:38px;font-size:15px}
+}
+
+canvas{touch-action:none}
+#top #content .controls{flex-direction:column}
+.controls .tip{background:#162037;color:white;padding:5px 12px;font:17px/1.3 sans-serif;text-align:center}
+body:has(#start [data-icon=pause]) .tip,.controls:has(#start[aria-label=Pause]) .tip{display:none}

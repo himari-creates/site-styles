@@ -1,0 +1,17 @@
+@import url(material.css);
+:root { --ground: #e9f2ea; --soft: #2d5650; --accent: #235e55; --accent-ink: #f6f8ed; --second: #cfe3d3; --card: #f6f8ed; --field: #fbfdf5; --body: Crimson, serif; --display: Forum, serif; --display-weight: 400; --round: 4px; --lift: 0 1px 1px #123e3844, 0 18px 24px -14px #123e3899; }
+body { font-size: clamp(21px, 1.5vw, 23px); background: radial-gradient(ellipse at 16% 4%, #fff, #0000 44%), radial-gradient(ellipse at 88% 34%, #a9cfc088, #0000 48%), linear-gradient(#eff6ed, #d3e7dd 48%, #8fbfb3) fixed; }
+.k-title { letter-spacing: -.02em; }
+/* River stones, wet along the top. */
+.k-button, .k-home, .k-choice label, .k-menu [aria-current] { border-radius: 52px 44px 56px 40px / 40px 50px 36px 46px; min-height: 62px; box-shadow: inset 3px 5px 8px #ffffff66, inset -5px -8px 12px #0b2b2888, 0 3px 2px #123e3888, 0 13px 14px -5px #163c3577; }
+.k-button:not(.k-second), .k-choice label:has(:checked), .k-menu [aria-current] { background: radial-gradient(#fff2 12%, #0000 16%) 0 0/9px 7px, radial-gradient(ellipse at 34% 10%, #7d968e, #3f5f58 46%, #24423d); color: #f6f8ed; }
+.k-button.k-second, .k-choice label { background: radial-gradient(ellipse at 34% 10%, #fff, #d6e2d5 52%, #a4bbae); }
+.k-choice label:has(:checked) { background: radial-gradient(ellipse at 34% 10%, #a4c27c, #55803f 52%, #2f5426); color: #fff; }
+/* A maker's seal. */
+.k-home { border-radius: 5px; background: var(--seal); color: #fff5dc; clip-path: polygon(1% 4%, 45% 0, 49% 4%, 98% 1%, 100% 60%, 98.6% 66%, 99.4% 98%, 72% 100%, 69% 96%, 1% 99%, 1.6% 78%, 0 72%); box-shadow: none; }
+.k-field :is(input, textarea, select) { box-shadow: inset 0 3px 10px #235e5533, 0 1px #fff; } .k-check input { background: #fbfdf5; box-shadow: inset 0 0 0 2px #5f8f84; color: var(--seal); border-radius: 10px 13px 9px 12px; } .k-check input:checked { background: #fbfdf5; } .k-switch input { background: linear-gradient(#a9cfc0, #6ba395); } .k-switch input:checked { background: linear-gradient(#55803f, #7fa85b); } .k-switch input::after { background: radial-gradient(ellipse at 34% 14%, #a9bbb4, #4d6b64 60%); } .k-badge { background: #a83e29; color: #fff5dc; }
+.k-slider input { --track: 42px; height: 58px; }
+.k-slider input::-webkit-slider-runnable-track { height: 42px; border-radius: 30px; background: repeating-radial-gradient(ellipse 34px 9px at var(--at) 50%, #ffffff66 0 2px, #0000 2px 9px), linear-gradient(#cfe8dd, #5b9a8c 70%, #2f6f65); box-shadow: inset 0 4px 8px #123e3877, 0 1px #fff; }
+.k-slider input::-webkit-slider-thumb { width: 72px; height: 46px; border-radius: 52% 48% 55% 45% / 58% 52% 46% 44%; margin-top: -2px; background: radial-gradient(ellipse at 34% 10%, #a9bbb4, #4d6b64 50%, #263f3a); box-shadow: inset 2px 3px 5px #fff6, 0 8px 7px #123e38aa; }
+.k-slider input::-moz-range-track { height: 42px; border-radius: 30px; background: repeating-radial-gradient(ellipse 34px 9px at var(--at) 50%, #ffffff66 0 2px, #0000 2px 9px), linear-gradient(#cfe8dd, #5b9a8c 70%, #2f6f65); box-shadow: inset 0 4px 8px #123e3877, 0 1px #fff; }
+.k-slider input::-moz-range-thumb { width: 72px; height: 46px; border-radius: 52% 48% 55% 45% / 58% 52% 46% 44%; background: radial-gradient(ellipse at 34% 10%, #a9bbb4, #4d6b64 50%, #263f3a); box-shadow: inset 2px 3px 5px #fff6, 0 8px 7px #123e38aa; }

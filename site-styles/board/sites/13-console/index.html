@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bleep | A music language in twelve words</title>
+    <link rel="stylesheet" href="material.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../../../kit/controls.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body class="rubber">
+    <main id="manual">
+      <header class="enamel">
+        <i class="screw"></i><i class="screw"></i>
+        <div class="face">
+          <div class="brand">
+            <h1>Bleep</h1>
+            <p>A music language in twelve words.</p>
+          </div>
+          <button id="meter" class="glass" aria-label="Play the Bleep tune">
+            <canvas></canvas>
+          </button>
+          <div class="tempo">
+            <div class="ticks">
+              <div
+                class="knob"
+                id="dial"
+              ></div>
+            </div>
+            <output></output>
+          </div>
+        </div>
+        <nav class="keyboard" aria-label="Jump to a word"></nav>
+        <div class="lower">
+          <button id="run" class="cap">
+            <span class="play"></span><span>Play all</span>
+          </button>
+          <div class="vents"></div>
+        </div>
+      </header>
+      <div class="hanger">
+        <button id="song" class="rubber" aria-label="Open My song">
+          <span>My song <b>0</b></span
+          ><i></i><i></i>
+        </button>
+      </div>
+      <div class="slot"></div>
+      <div class="roll stock">
+        <div id="lessons"></div>
+        <footer><button id="top">Return to keys</button></footer>
+      </div>
+    </main>
+    <section id="studio" hidden class="stock">
+      <div class="machine enamel">
+        <i class="screw"></i><i class="screw"></i>
+        <div class="transport">
+          <button id="back" data-home>All lessons</button>
+          <h2>My song</h2>
+          <span id="speed"></span>
+        </div>
+        <div class="mechanism">
+          <div class="wire left"></div>
+          <div class="wire right"></div>
+          <div class="reel"></div>
+          <div class="controls">
+            <div class="meters">
+              <div class="vu"></div>
+              <div class="vu"></div>
+            </div>
+            <div class="console rubber">
+              <button id="rewind" class="cap" aria-label="Rewind to the start">
+                <b>0:00</b>
+              </button>
+              <button id="perform" class="cap">
+                <span class="play"></span><span>Play</span>
+              </button>
+              <time id="clock">00:00</time>
+            </div>
+          </div>
+          <div class="reel"></div>
+          <i class="roller left"></i><i class="roller right"></i>
+        </div>
+      </div>
+      <div id="path" class="rubber">
+        <div
+          id="tape"
+          tabindex="0"
+          role="slider"
+          aria-label="Tape position in beats"
+          aria-valuemin="0"
+        >
+          <div id="rail"><div id="clips"></div></div>
+          <div id="leader">Drop a scrap here</div>
+        </div>
+        <div class="head"></div>
+      </div>
+      <div id="bench">
+        <div class="guide">
+          <h3>Splice a tune</h3>
+          <p></p>
+        </div>
+        <div id="supply"></div>
+      </div>
+    </section>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

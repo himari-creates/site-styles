@@ -1,0 +1,382 @@
+main {
+  min-height: 100svh;
+  position: relative;
+}
+.arrival {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 1fr auto;
+  padding: 5vh 3vw 6vh;
+  align-items: center;
+}
+.treasure {
+  display: block;
+  transform: rotate(-10deg);
+  margin: 15vh 2vw 0 1vw;
+  transition: transform 0.55s;
+}
+.mask {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 20px 14px #080009cc);
+  max-height: 48vh;
+  object-fit: contain;
+}
+.treasure:is(:hover, :focus-visible) {
+  transform: perspective(950px) rotateY(14deg) rotate(-4deg) scale(1.045);
+}
+.invitation {
+  text-align: center;
+  margin-right: 2vw;
+}
+.invitation h1.k-title {
+  font-size: min(9.45vw, 17vh);
+  line-height: 0.86;
+  font-weight: 500;
+}
+.invitation h1 span {
+  display: block;
+  font:
+    400 0.58em/.85 Italianno,
+    cursive;
+}
+.invitation p.k-text {
+  font-size: clamp(22px, 2vw, 34px);
+  margin: 3.4vh auto;
+  line-height: 1.25;
+}
+.arrival nav {
+  grid-column: 1/-1;
+  justify-self: center;
+}
+.arrival .k-menu a {
+  font-size: clamp(20px, 1.7vw, 27px);
+  padding-inline: 2.6vw;
+}
+.k-menu a:is(:hover, :focus-visible) .flame,
+.arrival .k-menu .flame {
+  opacity: 1;
+}
+.k-menu a:hover {
+  color: var(--head);
+}
+main:not(.home) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5vw;
+  padding: 110px 6vw 62px;
+}
+.k-home {
+  position: absolute;
+  top: 25px;
+  left: 3vw;
+  z-index: 3;
+  font-size: 19px;
+  min-height: 50px;
+  padding-inline: 30px;
+}
+main:not(.home) h1.k-title {
+  font-size: clamp(54px, 6vw, 108px);
+  line-height: 0.96;
+  margin-bottom: 20px;
+}
+.k-card {
+  width: min(47vw, 640px);
+}
+.k-card p {
+  margin: 16px 0 24px;
+}
+.tour {
+  width: 100%;
+  display: grid;
+  gap: 6vh;
+  align-content: center;
+}
+.tour nav {
+  justify-self: center;
+}
+.tour .k-card {
+  margin-left: auto;
+  max-width: 520px;
+}
+[data-view='near'] .tour .k-card,
+[data-view='aisle'] .tour .k-card {
+  margin: 0;
+}
+.k-pipes {
+  height: 200px;
+}
+.timepiece {
+  width: min(37vw, 63vh);
+  margin-top: 14vh;
+}
+.clock {
+  display: block;
+  filter: drop-shadow(0 15px 20px #100812);
+}
+#hand {
+  transition: transform 0.7s;
+}
+.k-choice label {
+  font-size: 19px;
+  padding: 30px 12px 12px;
+  min-height: 75px;
+  min-width: 0;
+}
+.hours .k-choice > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.event {
+  margin-top: 32px;
+  min-height: 150px;
+}
+.event p {
+  margin-bottom: 0;
+}
+.display {
+  width: 50%;
+  order: 2;
+  margin-top: 14vh;
+}
+.fitting {
+  width: 45%;
+}
+.fitting p {
+  margin: 24px 0;
+}
+small {
+  display: block;
+  font: 600 19px/1.3 var(--body);
+  margin-top: 20px;
+}
+.fitting small {
+  color: var(--ink);
+  text-shadow: 0 1px 6px black;
+}
+.letter {
+  width: min(46vw, 590px);
+  overflow-wrap: anywhere;
+}
+.letter .bloom {
+  position: absolute;
+  width: 38%;
+  right: -14%;
+  top: -13%;
+}
+.letter .k-title,
+.letter .k-check {
+  color: var(--quill);
+}
+.letter .k-check {
+  font: 600 clamp(20px, 1.8vw, 30px)/1.2 var(--body);
+  text-shadow: none;
+}
+.dance .letter {
+  rotate: -2deg;
+}
+.dance .owner {
+  margin: 0 0 24px;
+}
+.dance .dance {
+  margin: 16px 0;
+}
+.dance .k-field {
+  font: 600 18px var(--body);
+  color: var(--quill);
+  margin-top: 10px;
+}
+.dance .k-field input {
+  color: var(--paper);
+  min-height: 44px;
+  padding: 8px 14px;
+}
+.reply .letter {
+  rotate: -4deg;
+  width: 39vw;
+  margin-top: 15vh;
+}
+.reply .k-card {
+  width: min(40vw, 535px);
+}
+.reply .k-choice {
+  margin: 22px 0;
+}
+.reply .k-choice label,
+.masks .k-choice label {
+  flex: 1;
+}
+.reply .k-button {
+  width: 100%;
+}
+@media (max-width: 850px) {
+  .arrival {
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+    padding: 4svh 3vw;
+    align-content: space-evenly;
+    gap: 2svh;
+  }
+  .treasure {
+    width: min(76vw, 48svh);
+    margin: 0 auto;
+    transform: rotate(-6deg);
+  }
+  .invitation {
+    margin: 0;
+  }
+  .invitation h1.k-title {
+    font-size: min(18vw, 11svh);
+  }
+  .invitation p.k-text {
+    font-size: 22px;
+    margin: 2.5svh auto;
+  }
+  .k-menu {
+    padding: 0 18px;
+  }
+  .arrival .k-menu a,
+  .tour .k-menu a {
+    font-size: 17px;
+    padding-inline: 1.65vw;
+    white-space: nowrap;
+  }
+  main:not(.home) {
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 5vw 48px;
+    gap: 30px;
+  }
+  .k-home {
+    left: 5vw;
+    top: 20px;
+  }
+  main .k-card,
+  .reply .k-card,
+  .letter,
+  .reply .letter,
+  .fitting,
+  .display {
+    width: min(100%, 540px);
+    margin: 0 auto;
+  }
+  .display {
+    order: 0;
+    width: min(85vw, 47svh);
+  }
+  .fitting {
+    text-align: center;
+  }
+  .k-choice legend {
+    margin-inline: auto;
+  }
+  .timepiece {
+    width: min(58vw, 32svh);
+    margin: 0;
+  }
+  .k-choice > div {
+    gap: 7px;
+  }
+  .k-choice label {
+    font-size: 17px;
+    padding: 26px 6px 10px;
+    min-height: 65px;
+  }
+  .hours .k-choice label {
+    font-size: 16px;
+  }
+  .event {
+    min-height: 0;
+  }
+  .tour {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26svh;
+  }
+  .tour .k-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tour .k-menu a {
+    padding-inline: 6px;
+  }
+  .letter .bloom {
+    right: -6%;
+    top: -8%;
+    width: 30%;
+  }
+  .reply .letter {
+    margin: 30px auto 0;
+    rotate: -2deg;
+  }
+  .dance .letter {
+    margin-top: 12vh;
+  }
+}
+@media (max-width: 440px) {
+  .arrival .k-menu a {
+    font-size: 16px;
+    padding-inline: 1.3vw;
+  }
+  .tour .k-menu a {
+    font-size: 16px;
+    padding-inline: 4px;
+  }
+  .k-menu {
+    padding-inline: 10px;
+  }
+  .k-menu > :first-child:before {
+    left: -10px;
+  }
+  .k-menu > :last-child:before {
+    right: -10px;
+  }
+  .k-card {
+    padding: 34px 24px;
+  }
+  .reply .letter {
+    font-size: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+@media (max-width: 365px) {
+  .arrival .k-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .arrival .k-menu a {
+    font-size: 18px;
+  }
+  .hours .k-card {
+    padding-inline: 16px;
+  }
+  .hours .k-choice > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.k-home {
+  min-height: 54px;
+}
+.letter p {
+  -webkit-text-stroke: 0.044em currentColor;
+}
+.k-menu a::before {
+  background-size:
+    100% 6px,
+    100% 6px,
+    auto;
+}
+.k-menu b {
+  margin-bottom: 12px;
+}
+.k-pipes button:is(:focus-visible, :active) {
+  filter: brightness(1.55);
+}

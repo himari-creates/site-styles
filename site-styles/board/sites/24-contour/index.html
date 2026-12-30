@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Hut Book of the Hollin</title><link rel="stylesheet" href="material.css"><link rel="stylesheet" href="style.css"></head><body class="rag">
+<main id="map"><div id="stage">
+<canvas id="sky"></canvas><canvas id="land" data-solid></canvas><canvas id="ink"></canvas><div id="homes"></div>
+<header id="title"><h1>The Hut Book<br><i>of the</i> Hollin</h1><p>Nine huts on one mountain.<br>Notes from the visitors’ books since 1931.</p></header>
+<button id="find"><svg viewBox="0 0 60 60" width="43" fill="none" stroke="currentColor" stroke-width="2"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="15"/><path d="M11 22Q12 11 23 11M33 36L38 41L41 38L36 33M36 42L42 36L58 52Q59 58 52 58Z" /><path stroke-width="4" d="M40 41L55 56"/></svg>Search books</button>
+<div id="guide"><strong>Valley station</strong><span>Scroll to climb · Drag to turn</span></div>
+<button id="voice"></button><button id="compass" aria-label="Return to valley station"></button>
+<section id="index" hidden><button id="done" data-home>Back to the map</button><h2>Book index</h2><input type="search" placeholder="Name or word" aria-label="Name or word"><div id="results"></div></section>
+</div></main>
+<main id="room" hidden></main><div id="status" role="status"></div>
+<script src="entries.js"></script><script src="cabins.js"></script><script src="script.js"></script></body></html>

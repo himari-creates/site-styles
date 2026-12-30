@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bellamy’s Flying Circus | Sussex, summer 2027</title>
+<link rel="stylesheet" href="material.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main data-page="sky">
+<div class="weather" aria-hidden="true"><div class="screen"></div><img class="cloud high" src="art/cloud.webp"><img class="cloud low" src="art/cloud.webp"><img class="cloud west" src="art/cloud.webp"></div>
+<div class="stage">
+<svg class="trail" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M1510 490 Q1280 588 1090 639 C710 738 875 430 977 573 S685 755 481 640"/></svg>
+<div class="craft"><div class="bob cut"><img src="art/plane.webp" alt="A wing walker balancing on a banking biplane"></div></div>
+<div class="crowd cut"><img src="art/crowd.webp" alt="The crowd on the grass looks up"><img class="arm" src="art/crowd.webp" alt=""></div>
+<section id="sky">
+<h1 class="rubbed"><svg viewBox="0 0 650 550" role="img" aria-label="Bellamy’s Flying Circus">
+<g class="brand"><text x="305" y="110" text-anchor="middle" class="brush">Bellamy’s</text><path id="star" d="M0 -24 6 -7 25 -7 10 4 15 23 0 12 -15 23 -10 4 -25 -7 -6 -7Z" transform="translate(57 70)"/><use href="#star" x="500"/></g>
+<g class="wood" id="letters"><text x="8" y="314" textLength="607" lengthAdjust="spacingAndGlyphs">Flying</text><text x="8" y="515" textLength="607" lengthAdjust="spacingAndGlyphs">Circus</text></g>
+<use href="#letters" fill="#085567" transform="translate(4 2)" stroke="#085567" stroke-width="4"/><use href="#letters" transform="translate(-7 -9)" fill="var(--stock)" stroke="var(--ink)" stroke-width="2"/>
+</svg></h1>
+<button class="burst" data-go="acts"><span class="bill scuff">See the<br>acts</span></button>
+<button class="notice paper" data-go="tour"><span class="bill scuff">Fields &amp; dates</span><span class="imprint">Sussex &nbsp;★&nbsp; Summer 2027</span></button>
+</section>
+<section id="acts" hidden>
+<button class="back paper torn" data-home data-go="sky">Back to the poster</button>
+<article aria-live="polite"></article>
+<div id="air">
+<svg viewBox="0 0 800 700" preserveAspectRatio="none" aria-hidden="true"><path id="route"/></svg>
+<div id="glide" tabindex="0" role="slider" aria-label="Flight path" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<div id="rig"></div><span class="tow paper bill"></span>
+</div>
+<div class="drop" aria-hidden="true"></div>
+<svg class="line" aria-hidden="true"><path/></svg>
+<button class="next bill" id="next"></button>
+</div>
+<button class="notice paper" data-go="tour"><span class="bill">Fields &amp; dates</span></button>
+</section>
+<section id="tour" hidden>
+<div class="sheet paper"><button class="back paper torn" data-home data-go="sky">Back to the poster</button><div id="atlas"></div><div id="content"></div></div>
+</section>
+</div>
+<div class="grain"></div>
+</main>
+<script src="script.js"></script>
+</body></html>

@@ -1,0 +1,81 @@
+@font-face{font-family:Hand;src:url(hand.ttf)}@font-face{font-family:Gaegu;src:url(gaegu.ttf);font-weight:700}
+*{box-sizing:border-box}body,h1,h2,p,button{margin:0}body{font-family:Hand,sans-serif;overflow-x:hidden}button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit;touch-action:manipulation}button:focus{outline:none}button:focus-visible,canvas:focus-visible{outline:3px dashed var(--purple);outline-offset:5px;border-radius:32%}#world{height:100svh;min-height:480px;position:relative;overflow:hidden}#page{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:calc(28 * var(--u));isolation:isolate}
+.obj{position:absolute;display:block;transform:rotate(var(--r,0deg));transform-origin:center;user-select:none;-webkit-user-select:none}
+img{width:100%;display:block;pointer-events:none}button.obj{transition:scale .17s,rotate .18s}button.obj:hover{scale:1.045;rotate:-2deg}button.obj:active{scale:.96}
+.creature{transform-origin:0 0;position:absolute;top:0;left:0;width:100px}
+.face{display:block;position:relative;transform-origin:50% 92%;animation:breathe 3.1s ease-in-out infinite alternate}
+.creature:hover .face{rotate:-3deg;scale:1.035;transition:.2s}.creature:active .face{scale:.94}
+.creature:focus-visible{outline-width:1px;outline-offset:1px;border-radius:45%}
+.eye{position:absolute;transition:translate .12s ease-out;animation:blink 6s infinite;transform-origin:center}
+#red .eye{animation-delay:1.7s}#green .eye{animation-delay:3.1s}#red .face{animation-delay:-2s}#green .face{animation-delay:-1s}
+@keyframes breathe{from{transform:skew(-.9deg) scaleY(.987)}to{transform:skew(1deg) scaleY(1.019)}}
+@keyframes blink{0%,45%,48%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.035)}}
+@keyframes land{from{translate:0 6%;rotate:4deg}to{translate:0 0;rotate:0deg}}
+@keyframes scribble{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.open .creature{animation:land .65s cubic-bezier(.2,.9,.32,1.5)}.open h1{animation:scribble .72s steps(16)}
+#scenery,#words{pointer-events:none}#words button,#words canvas,#words input{pointer-events:auto}
+#words{position:relative;z-index:3}#scenery{position:relative;z-index:-1}
+h1{font-size:0}h1 svg{width:100%;display:block;overflow:visible}
+.name,h2,.command{font-family:Gaegu,Hand,sans-serif;font-weight:700;line-height:.93;white-space:nowrap}
+.lamp{transform-origin:50% 0}.lamp:hover{rotate:6deg!important}
+.soot .floor{filter:invert(1);mix-blend-mode:screen}.soot .creature img:not(.eye){filter:drop-shadow(0 0 1px #feeece)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#page{transform:translate(-50%,-50%) scaleX(var(--stretch,1))}
+.byline,.note{font-weight:400;line-height:1.16;text-shadow:none;mask:none;-webkit-mask:none}
+.spider{transform-origin:50% 0;transition:transform .5s!important}
+.spider.drop{transform:scale(1.55) rotate(12deg)}
+.spider.drop:after{content:"Pip!";position:absolute;top:100%;left:19%;font-family:Gaegu;rotate:-12deg}
+.sock{transform-origin:65% 0;animation:sway 2.4s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-4deg}to{rotate:5deg}}
+.scar{position:relative;display:inline-block}
+.scar{background:#ffc555;color:#632422;rotate:-6deg;text-decoration:line-through;text-decoration-color:var(--red)}
+.note em{font-style:normal;color:var(--red)}
+button.star{transition:filter .18s,scale .18s}button.star.lit{scale:1.23;filter:hue-rotate(150deg);rotate:8deg}
+.star b{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--u)*46) Gaegu}
+.dust{animation:float 2.2s infinite alternate ease-in-out}
+@keyframes float{to{translate:0 -9%;rotate:9deg}}
+@keyframes chew{30%{transform:scaleY(.77) scaleX(1.1)}70%{transform:scaleY(1.08)}}
+.chew .face{animation:chew .6s}.effect{position:absolute;pointer-events:none;z-index:5}
+canvas.obj{touch-action:none;cursor:crosshair}
+@media(max-aspect-ratio:4/5){.star b{font-size:calc(26 * var(--u))}}
+.unlit{filter:grayscale(1) invert(.88);transform-origin:50% 0}
+#page>.effect{pointer-events:none}
+#page>.effect canvas{pointer-events:none!important}
+button:focus-visible.pen,button:focus-visible.crayon{border-radius:14%}
+button:focus-visible.star,button:focus-visible.dust{border-radius:50%}
+#words canvas:focus-visible{border-radius:6%;outline-offset:-6px}
+#scenery canvas:focus-visible{border-radius:0;outline-offset:-7px}
+#words .back{min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+.face>img:first-child{animation:boil .38s steps(1) infinite}
+@keyframes boil{0%{transform:skew(.13deg,-.08deg)}33%{transform:scale(.998,1.002) skew(-.08deg)}67%{transform:skew(.05deg,.12deg)}}
+}
+
+.creature:disabled{pointer-events:none}
+#page .creature[style*="opacity: 0"] *{animation-play-state:paused}
+.wax:focus-visible{mask:none;-webkit-mask:none}
+button.pen[aria-label="Yellow crayon"]{filter:hue-rotate(138deg) saturate(2) brightness(1.55)!important}
+button.pen:before{content:"";position:absolute;inset:-12px 0}
+#words button.name:before{content:"";position:absolute;inset:-7px 0}
+.pigment{pointer-events:none;z-index:-1;opacity:.87}
+/* All annotations leave together, before the camera moves. */
+#scenery>.little{transition:opacity .13s}
+#page[data-room="blue"] .note,#page[data-room="red"] .note,#page[data-room="green"] .note{font-size:max(24px,var(--caption))!important}
+@media(max-aspect-ratio:4/5){
+ #page[data-room="blue"] .note,#page[data-room="red"] .note,#page[data-room="green"] .note{font-size:max(19px,var(--caption))!important}
+}
+
+a.byline{color:var(--purple);text-decoration:none;text-align:center;pointer-events:auto}a.byline:focus-visible{outline:3px dashed var(--purple)}
+
+button.back, .byline {min-height:52px}
+a.byline:hover {color:var(--red);rotate:2deg}
+
+.room-tag,#words .room-tag{display:flex;align-items:center;justify-content:center;width:188px;min-height:58px;padding:6px 10px;background:#ffcf49;color:#332039;font:700 22px/1 Gaegu;clip-path:polygon(1% 8%,33% 3%,98% 0,96% 17%,100% 36%,97% 68%,100% 92%,44% 96%,1% 100%,3% 82%,0 56%,3% 32%);text-decoration:none;z-index:12;rotate:-3deg}
+body .room-tag:hover,#words .room-tag:hover{background:#ffdf87;rotate:-1deg}
+body .room-tag:focus-visible,#words .room-tag:focus-visible{background:#1646c9;color:#fffcf4}
+body .room-tag:active,#words .room-tag:active{scale:.94;background:#ffa834}
+@media(max-width:600px){body .room-tag,#words .room-tag{width:164px;font-size:19px}}
+
+#words .room-tag{position:absolute;top:12px;left:4%}
+.byline:active{scale:.94;filter:saturate(1.6);color:#1646c9}
+@media(max-width:600px){#words .room-tag{top:5px}}

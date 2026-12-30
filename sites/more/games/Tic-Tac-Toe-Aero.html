@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic Tac Toe · Frutiger Aero</title>
+  <style>/* Frutiger Aero · Stylebook's Tide palette, glass edges and pearl buttons */
+:root {
+  --td-desktop:radial-gradient(ellipse at 92% 112%,var(--hill,#6cb338) 28%,transparent 28.3%),linear-gradient(var(--sky,#208acd),var(--tint,#c2f1ff) 68%,#65bddf 69%,#0c5e95);
+  --td-rim:inset 0 0 0 1px #ffffffdc,0 0 0 1px #05496fba,0 9px 28px #032d5661;
+  --td-ice:linear-gradient(#fff,#d4f2ff 48%,#a4d5ef 51%,#e9ffff);
+  --td-glass:linear-gradient(120deg,#ffffff8f 0%,#fff2 18%,#ecffff08 30%,#ffffff62 54%,#fff2 55%,#d6f5ff66),#97deff80;
+  --td-light:linear-gradient(#faffdc,#c6fb73 45%,#8cd62b 50%,#caff65);
+  --td-edge:inset 0 0 0 1px #ffffffdc,0 0 0 1px #126696cf,0 2px 4px #00254130;
+  --td-text:#123756;--td-title:#005389;
+  --td-glow:linear-gradient(#ddf7ffed,#9adffeeb 48%,#74c4eeea 51%,#cdf8ffee);
+  --td-paper:#f5fcffec;--td-glint:0 1px 1px #fff;
+}
+.night,[data-theme=dark] {
+  --sky:#0b1935;--tint:#275072;--hill:#123f44;
+  --td-desktop:radial-gradient(ellipse at 92% 112%,var(--hill,#6cb338) 28%,transparent 28.3%),linear-gradient(var(--sky,#208acd),var(--tint,#c2f1ff) 68%,#65bddf 69%,#0c5e95);
+  --td-glass:linear-gradient(120deg,#b0dcff4f,#6bb0fe16 30%,#97d2ff3b 54%,#4779b948 55%,#8ba8ed42),#04305b87;
+  --td-rim:inset 0 0 0 1px #a3dfffa3,0 0 0 1px #013954,0 9px 28px #00081f77;
+  --td-paper:#081d3bf2;--td-text:#e1eeff;--td-title:#b8eaff;--td-glint:0 1px 2px #001333;
+  --td-glow:linear-gradient(#316399ee,#18447ff3 48%,#07285cf5 51%,#25598df0);
+}
+/* Game */
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;background:var(--td-desktop) center/cover fixed;min-height:100svh;font:16px/1.4 "Segoe UI",Tahoma,Arial,sans-serif;color:var(--td-text)}
+main{width:min(94vw,clamp(410px,63svh,610px));padding:12px 0}
+.glass,.round-control{border-radius:23px;background:var(--td-glass);box-shadow:var(--td-rim);backdrop-filter:blur(12px)}
+.glass{padding:0 10px 10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--td-glow);padding:12px 16px;box-shadow:inset 0 1px 1px #ffffffde,0 1px 6px #11537544;border-radius:22px 22px 0 0}
+.glass header{margin:0 -10px}
+h1,h2{font-size:clamp(19px,3svh,28px);font-weight:600;letter-spacing:-.03em;text-shadow:var(--td-glint);margin:0}
+button,select{cursor:pointer;font:600 16px/1.2 "Segoe UI",sans-serif;color:#0c4169;border:none;padding:0 15px;min-height:38px;border-radius:99px;background:var(--td-ice);box-shadow:var(--td-edge);display:inline-flex;justify-content:center;align-items:center;gap:8px;text-shadow:0 1px #fff}
+button:disabled,select:disabled{cursor:default;filter:saturate(.57);opacity:.83}
+button:not(:disabled):hover{filter:brightness(1.07)}
+button:not(:disabled):active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible{outline:3px solid #ffbf33;outline-offset:2px}
+.tools,.modes{display:flex;gap:9px}
+.tools button,[data-close]{width:38px;padding:0;font-size:24px}
+header svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+[hidden]{display:none!important}
+.pane{background:var(--td-paper);box-shadow:inset 0 0 0 1px #fff9,0 0 0 1px #146493af;border-radius:12px;padding:0 6%}
+.scores,.info,.player{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:500}
+.scores,.info{padding:clamp(12px,2svh,22px) 0}
+.player:nth-child(2){order:3}
+.player strong{font-size:1.35em;font-weight:600}
+.player .mark{width:1.65em;height:1.65em}
+.turn{font-size:1.27em;font-weight:600}
+#summary{font-size:.87em}
+.board{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:1;gap:2.4%;padding:3%;background:linear-gradient(#6bbdeb88,#b4e7ff77);box-shadow:inset 0 2px 5px #0b558c88,0 1px 0 white;border-radius:20px}
+.board button{position:relative;padding:0;border-radius:15%;cursor:default;box-shadow:var(--td-edge),0 3px 0 #27769780,0 5px 6px #14547f55;background:linear-gradient(160deg,#fff9,transparent 42%),linear-gradient(#e8faff,#ceeeff 49%,#b3e2fc 50%,#f2fdff)}
+.night .board button{background:var(--td-glow)}
+.board [aria-disabled=false]{cursor:pointer}
+.board button.win,#round,#theme[aria-pressed=true],[data-mode][aria-pressed=true]{background:var(--td-light);color:#193d0b}
+.board .mark{position:absolute;opacity:0;width:72%;height:72%;filter:drop-shadow(0 3px 1px #064c7570)}
+.board .filled .mark{opacity:1}
+@media(hover:hover){.board [aria-disabled=false]:hover .mark{opacity:.33}}
+.round-control{display:flex;gap:6px;padding:8px;width:106%;margin:14px -3% 0;border-radius:55px}
+.round-control button{flex:1;min-height:60px;padding:6px;background:var(--td-glow);color:var(--td-text);text-shadow:var(--td-glint)}
+dialog{background:var(--td-paper);color:var(--td-text);max-height:92svh;width:min(94vw,480px);border:0;padding:0;border-radius:23px;box-shadow:var(--td-rim);backdrop-filter:blur(15px)}
+dialog::backdrop{background:#002e5c75}
+dialog section{padding:22px}
+.modes button{flex:1}
+label{display:flex;align-items:center;justify-content:space-between;margin:20px 0}
+table{border-spacing:0 10px;text-align:left;width:100%;font-size:14px}
+td,th{padding-right:6px}
+
+.round-control .td-orb {
+  --td-middle:#008ade;--td-dark:#004b99;--td-glare:#77ffff;
+  width:42px;height:42px;border-radius:50%;position:relative;display:block;flex:none;
+  background:radial-gradient(ellipse 55% 35% at 50% 97%,var(--td-glare),transparent),
+    radial-gradient(ellipse 62% 65% at 50% 80%,var(--td-middle),var(--td-dark));
+  box-shadow:0 0 0 1px #17446978,inset 0 0 0 1px #c7f8ffc9,0 2px 2px #17446955;
+}
+.round-control button:nth-child(2) .td-orb{--td-middle:#4fbd21;--td-dark:#15703d;--td-glare:#edff86}
+.round-control button:nth-child(3) .td-orb{--td-middle:#6674ed;--td-dark:#3725a4;--td-glare:#a9faff}
+.round-control .td-orb svg{display:block;width:100%;filter:drop-shadow(0 1px 1px #005e77a6)}
+.round-control .td-orb::after{
+  position:absolute;content:"";inset:4% 13% 45%;border-radius:50% 50% 44% 44%/69% 69% 32% 32%;
+  background:linear-gradient(#ffffffed,#ffffff52 64%,#ffffff07)
+}
+
+
+@media(max-width:610px),(max-height:720px) {
+  .round-control{width:100%;margin:12px 0 0;padding:6px}
+  .round-control button{font-size:14px;gap:4px;min-height:44px}
+  .round-control .td-orb{width:30px;height:30px}
+  .pane{padding-inline:4%}
+  .scores,.info{padding:10px 0;font-size:14px}
+  header{padding:9px}
+  #menu span{display:none}
+  #menu{width:38px;padding:0}
+  .tools{gap:5px}
+  main{width:min(94vw, max(300px,61svh))}
+}
+@media(max-width:400px){
+  .scores,.info{font-size:12px}
+  .round-control button{flex-direction:column;font-size:12px;border-radius:24px}
+  .round-control{border-radius:30px}
+  .player{gap:3px}
+  dialog section{padding:12px}
+  .modes button{font-size:14px}
+}
+</style>
+
+<style>@layer exits {
+  :is(button,[role=button]):is(.settings__close,[data-close],[aria-label="Close" i],[aria-label="Dismiss" i],:has([data-icon=close])) {
+    display:grid!important; place-items:center!important; box-sizing:border-box!important;
+    width:44px!important; height:44px!important; padding:0!important; min-width:44px!important;
+    border:0!important; background:none!important; box-shadow:none!important; text-shadow:none!important;
+    border-radius:0!important; filter:none!important; font:16px/1 sans-serif!important;
+    &:not(:focus-visible) { outline:0!important }
+    &:focus-visible { outline:2px solid currentColor!important; outline-offset:-4px!important }
+    &:hover { opacity:.78 }
+    & svg { width:18px!important; height:18px!important; stroke-width:2!important }
+    &::before,&::after { content:none!important }
+  }
+}
+</style></head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="sea" x2="0" y2="1">
+        <stop stop-color="#c8ffff"/><stop offset=".4" stop-color="#11baf9"/><stop offset=".51" stop-color="#0077da"/><stop offset=".85" stop-color="#0c9ff2"/><stop offset="1" stop-color="#8dfbff"/>
+      </linearGradient>
+      <linearGradient id="lime" x2="0" y2="1">
+        <stop stop-color="#f3ffb8"/><stop offset=".45" stop-color="#a0ed2a"/><stop offset=".51" stop-color="#51b609"/><stop offset=".87" stop-color="#7dd524"/><stop offset="1" stop-color="#e2ff7b"/>
+      </linearGradient>
+      <symbol id="mark-X" viewBox="0 0 80 80" stroke-linecap="round" fill="none">
+        <path d="M16 16l48 48m0-48L16 64" stroke="#005392" stroke-width="19"/>
+        <path d="M16 16l48 48m0-48L16 64" stroke="url(#sea)" stroke-width="16"/>
+        <path d="M14 13q2-2 5 0l11 11m23-1 10-10q2-1 4 0" stroke="#fffe" stroke-width="3"/>
+      </symbol>
+      <symbol id="mark-O" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="27" stroke="#367908" stroke-width="19"/>
+        <circle cx="40" cy="40" r="27" stroke="url(#lime)" stroke-width="16"/>
+        <path d="M18 19Q38 0 61 18" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main>
+    <section class="glass">
+      <header>
+        <button id="menu" aria-haspopup="dialog" aria-label="Game options"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Game</span></button>
+        <h1>Tic Tac Toe</h1>
+        <div class="tools">
+          <button id="theme" title="Night mode" aria-label="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9.3 9.3 0 1 0 11 12Z" fill="currentColor"/></svg></button>
+          <button id="sound" title="Sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path data-icon="sound" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path data-icon="quiet" d="m16 10 5 5m-5 0 5-5" hidden/></svg></button>
+        </div>
+      </header>
+      <div class="pane">
+        <div class="scores" aria-label="Scoreboard">
+          <div class="player"><svg class="mark" aria-hidden="true"><use href="#mark-X"/></svg><span>You</span><strong>0</strong></div>
+          <div class="player"><svg class="mark" aria-hidden="true"><use href="#mark-O"/></svg><span>Computer</span><strong>0</strong></div>
+          <div class="player"><span>Draws</span><strong>0</strong></div>
+        </div>
+        <div class="board" role="group" aria-label="Tic tac toe board"></div>
+        <div class="info"><div class="turn" role="status">Your turn</div><span id="summary"></span></div>
+      </div>
+    </section>
+    <div class="round-control">
+      <button id="round"><i class="td-orb" aria-hidden="true"><svg viewBox="0 0 64 64"><path fill="#fafefa" d="M11 32Q18 26 24 32T37 32Q45 26 53 32V36Q45 30 37 36T24 36Q18 30 11 36Z"/><path fill="#e2ffff" d="M11 41Q18 35 24 41T37 41Q45 35 53 41V45Q45 39 37 45T24 45Q18 39 11 45Z"/><circle cx="33" cy="21" r="7" fill="#fff9b0"/></svg></i><span>New round</span></button>
+
+
+    </div>
+  </main>
+  <dialog id="options" aria-labelledby="option-title">
+    <header><h2 id="option-title">Game options</h2><button aria-label="Close" data-close>×</button></header>
+    <section>
+      <div class="modes" role="group" aria-label="Opponent">
+        <button data-mode="cpu" aria-pressed="true">Vs computer</button>
+        <button data-mode="friend" aria-pressed="false">Two players</button>
+      </div>
+      <button id="undo">Undo</button><button id="history" aria-haspopup="dialog">History</button><label>Difficulty <select id="level"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label>
+      <p>Line up three marks across, down, or diagonally. X starts. Pick a square or use the arrow keys and Enter.</p>
+      <p>Changing the mode or difficulty starts a fresh board. Scores are separate for each mode.</p>
+      <div class="modes"><button id="restart">Restart round</button><button id="reset">Reset scores</button></div>
+    </section>
+  </dialog>
+  <dialog id="log" aria-labelledby="log-title">
+    <header><h2 id="log-title">Match history</h2><button aria-label="Close" data-close>×</button></header>
+    <section>
+      <p id="history-note">Your last 50 finished rounds on this device.</p>
+      <p id="empty">Finish a round to see your first result.</p>
+      <table><thead><tr><th>Round</th><th>Mode</th><th>Result</th><th>Moves</th></tr></thead><tbody id="results"></tbody></table>
+      <button id="clear">Clear history</button>
+    </section>
+  </dialog>
+<script>'use strict';
+
+const $ = selector => document.querySelector(selector);
+const board = $('.board');
+const players = [...document.querySelectorAll('.player')];
+const modes = [...document.querySelectorAll('[data-mode]')];
+const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const names = { cpu: ['You','Computer'], friend: ['Player 1','Player 2'] };
+const scores = { cpu: [0,0,0], friend: [0,0,0] };
+const marks = ['X','O'];
+let mode = 'cpu', turn = 0, finished = false, timer, audio;
+const squares = Array(9).fill(null);
+let sound = true;
+
+function chime(...notes) {
+  if (!sound || !window.AudioContext) return;
+  try {
+    audio ??= new AudioContext();
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+    notes.forEach((freq, i) => {
+      const start = audio.currentTime + i * .11;
+      const wave = audio.createOscillator(), env = audio.createGain();
+      wave.frequency.value = freq;
+      wave.frequency.exponentialRampToValueAtTime(freq * 1.06, start + .08);
+      env.gain.setValueAtTime(0, start);
+      env.gain.linearRampToValueAtTime(.085, start + .012);
+      env.gain.exponentialRampToValueAtTime(.0001, start + .24);
+      wave.connect(env).connect(audio.destination);
+      wave.start(start);
+      wave.stop(start + .25);
+    });
+  } catch { /* Sound is optional in restricted browsers. */ }
+}
+
+$('#sound').onclick = () => {
+  sound = !sound;
+  $('#sound').setAttribute('aria-pressed', sound);
+  $('[data-icon="sound"]').toggleAttribute('hidden', !sound);
+  $('[data-icon="quiet"]').toggleAttribute('hidden', sound);
+  chime(620, 820);
+};
+
+const cells = squares.map((_, i) => {
+  const cell = document.createElement('button');
+  cell.innerHTML = '<svg class="mark" aria-hidden="true"><use/></svg>';
+  cell.onclick = () => {
+    if (!finished && squares[i] === null && !cpuTurn()) play(i);
+  };
+  cell.onkeydown = event => {
+    const delta = {ArrowLeft:-1, ArrowRight:1, ArrowDown:3, ArrowUp:-3}[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    cells[(i + delta + 9) % 9].focus();
+  };
+  board.append(cell);
+  return cell;
+});
+
+const cpuTurn = () => mode === 'cpu' && turn === 1;
+const level = $('#level');
+const moves = [];
+const key = 'pocket-play:aero:history';
+let drawn = false, history = [];
+try {
+  const data = JSON.parse(localStorage.getItem(key));
+  if (Array.isArray(data)) history = data.filter(row => Array.isArray(row) && Number.isSafeInteger(row[0])).slice(0,50);
+} catch { /* Play normally in private browsing. */ }
+let round = (history[0]?.[0] || 0) + 1;
+const difficulty = () => level.selectedOptions[0].textContent;
+const description = () => mode === 'cpu' ? 'Vs computer · ' + difficulty() : 'Two players';
+
+function showHistory() {
+  const body = $('#results');
+  body.replaceChildren();
+    history.forEach(row => {
+    const tr = body.insertRow();
+    row.slice(0,4).forEach(value => tr.insertCell().textContent = value);
+  });
+  $('#empty').hidden = !!history.length;
+  $('table').hidden = !history.length;
+  $('#clear').disabled = !history.length;
+}
+function storeHistory() {
+  try { localStorage.setItem(key, JSON.stringify(history)); }
+  catch { $('#history-note').textContent = 'History is only available in this tab.'; }
+  showHistory();
+}
+function saveRound(result) {
+  history.unshift([round, description(), result, moves.length]);
+  history.length = Math.min(50, history.length);
+  storeHistory();
+}
+function updateScores() {
+  players.forEach((player, i) => {
+    if (i < 2) player.querySelector('span').textContent = names[mode][i];
+    player.querySelector('strong').textContent = scores[mode][i];
+  });
+}
+
+// Explore every legal reply. Quicker wins score higher for the computer.
+function evaluate(i, side, depth) {
+  squares[i] = side;
+  let value = 0;
+  if (lines.some(line => line.every(j => squares[j] === side))) {
+    value = (side ? 1 : -1) * (10 - depth);
+  } else if (squares.includes(null)) {
+    const replies = [];
+    squares.forEach((item, j) => {
+      if (item === null) replies.push(evaluate(j, 1-side, depth+1));
+    });
+    value = side ? Math.min(...replies) : Math.max(...replies);
+  }
+  squares[i] = null;
+  return value;
+}
+function render() {
+  const name = names[mode][turn];
+  $('.turn').textContent = drawn ? 'It’s a draw!' : finished ? (name === 'You' ? 'You win!' : name + ' wins!') :
+    cpuTurn() ? 'Thinking…' : name === 'You' ? 'Your turn' : name + '’s turn';
+  $('#summary').textContent = 'Round ' + round + ' · ' + description();
+  $('#undo').disabled = finished || !moves.length;
+  $('#restart').disabled = finished || !moves.length;
+  $('#round span').textContent = finished ? 'Play again' : 'New round';
+  level.disabled = mode !== 'cpu';
+
+  board.dataset.turn = marks[turn];
+  cells.forEach((cell, i) => {
+    const mark = marks[squares[i]];
+    const position = 'Row ' + (1 + Math.floor(i / 3)) + ', column ' + (1 + i % 3);
+    cell.setAttribute('aria-label', position + ', ' + (mark || 'empty'));
+    cell.setAttribute('aria-disabled', !!mark || finished || cpuTurn());
+    cell.classList.toggle('filled', !!mark);
+    cell.querySelector('use').setAttribute('href', '#mark-' + (mark || marks[turn]));
+  });
+  updateScores();
+}
+
+function play(i) {
+  squares[i] = turn;
+  moves.push(i);
+  const wins = lines.filter(line => line.every(n => squares[n] === turn));
+  if (wins.length) {
+    finished = true;
+    scores[mode][turn]++;
+    wins.flat().forEach(n => cells[n].classList.add('win'));
+    players[turn].classList.add('winner');
+    chime(523, 659, 784, 1047);
+    saveRound(names[mode][turn] + ' won');
+    render();
+  } else if (!squares.includes(null)) {
+    finished = true;
+    drawn = true;
+    chime(587, 494);
+    scores[mode][2]++;
+    saveRound('Draw');
+    render();
+  } else {
+    chime(turn ? 494 : 659);
+    turn = 1 - turn;
+    render();
+    if (cpuTurn()) timer = setTimeout(() => play(chooseMove()), 520);
+  }
+}
+
+function chooseMove() {
+  const free = cells.map((_, i) => i).filter(i => squares[i] === null);
+  if (level.value === 'easy') return free[Math.floor(Math.random() * free.length)];
+  if (level.value === 'hard') {
+    const choices = free.map(i => [i, evaluate(i, 1, 0)]);
+    return choices.sort((a,b) => b[1] - a[1])[0][0];
+  }
+  // Take a win, then block a threat. Vary opening moves so rematches feel different.
+  for (const side of [1, 0]) {
+    const move = free.find(i => lines.some(line => line.includes(i) &&
+      line.every(n => n === i || squares[n] === side)));
+    if (move !== undefined) return move;
+  }
+  if (free.includes(4) && Math.random() < .65) return 4;
+  const corners = free.filter(i => i % 2 === 0 && i !== 4);
+  const options = corners.length && Math.random() < .55 ? corners : free;
+  return options[Math.floor(Math.random() * options.length)];
+}
+
+function restart() {
+  clearTimeout(timer);
+  squares.fill(null);
+  moves.length = 0;
+  drawn = false;
+  turn = 0;
+  finished = false;
+  cells.forEach(cell => cell.classList.remove('win'));
+  players.forEach(player => player.classList.remove('winner'));
+  render();
+}
+function advance() {
+  round++;
+  restart();
+}
+modes.forEach(button => button.onclick = () => {
+  if (mode !== button.dataset.mode) {
+    mode = button.dataset.mode;
+    modes.forEach(item => item.setAttribute('aria-pressed', item === button));
+    if (finished) round++;
+    restart();
+    chime(550);
+  }
+  $('#options').close();
+});
+level.onchange = () => {
+  if (finished) advance();
+  else if (moves.length) { restart(); }
+  else render();
+  $('#options').close();
+};
+$('#round').onclick = () => {
+  advance();
+  chime(392, 523);
+  if ($('#round').matches(':focus-visible')) cells[0].focus({preventScroll:true});
+};
+$('#undo').onclick = () => {
+  clearTimeout(timer);
+  // Remove the computer's reply, if present, then the human's last move.
+  if (mode === 'cpu' && turn === 0) squares[moves.pop()] = null;
+  squares[moves.pop()] = null;
+  turn = moves.length % 2;
+  render();
+  chime(415);
+};
+$('#restart').onclick = () => { $('#options').close(); restart(); chime(494); };
+$('#reset').onclick = () => {
+  scores[mode].fill(0);
+  updateScores();
+  $('#options').close();
+  chime(523, 392);
+};
+$('#clear').onclick = () => {
+  if (!confirm('Clear the saved match history on this device?')) return;
+  history = [];
+  storeHistory();
+};
+
+$('#menu').onclick = () => $('#options').showModal();
+$('#history').onclick = () => $('#log').showModal();
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('[data-close]').onclick = () => dialog.close();
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+}
+function night(active) {
+  document.documentElement.classList.toggle('night', active);
+  $('#theme').setAttribute('aria-pressed', active);
+}
+try { night(localStorage.getItem('pocket-play:aero:theme') === 'night'); } catch {}
+$('#theme').onclick = () => {
+  const active = !document.documentElement.classList.contains('night');
+  night(active);
+  try { localStorage.setItem('pocket-play:aero:theme', active ? 'night' : 'day'); } catch {}
+};
+showHistory();
+restart();
+</script></body>
+</html>

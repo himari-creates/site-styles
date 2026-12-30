@@ -1,0 +1,100 @@
+/* parts.css: the same named parts in every style. This file sets sizes and behaviour.
+   The style's own style.css decides what each part is made of. */
+@layer basics, parts;
+@layer parts {
+  :root {
+    --ground: #fff; --ink: #1b1b1f; --soft: #4b4b55;
+    --accent: #234a8a; --accent-ink: #fff; --second: #e7e7ec; --second-ink: var(--ink);
+    --card: #f5f5f7; --card-ink: var(--ink); --field: #fff; --field-ink: var(--ink);
+    --body: system-ui, sans-serif; --display: var(--body); --display-weight: 700;
+    --round: 10px; --lift: 0 2px 0 #0002, 0 14px 30px -18px #0008;
+    --edge: clamp(18px, 5vw, 84px); --gap: clamp(16px, 2.2vw, 34px); --focus: var(--ink);
+  }
+  html { background: var(--ground); }
+  body { background: var(--ground); color: var(--ink); font: 500 clamp(19px, 1.35vw, 21px)/1.5 var(--body); }
+  main, section, header, footer, article { position: relative; }
+  .k-page { min-height: 100svh; padding: clamp(28px, 5vw, 80px) var(--edge); }
+  .k-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .k-stack { display: grid; gap: var(--gap); align-content: start; }
+
+  .k-title { margin: 0; font-family: var(--display); font-weight: var(--display-weight); line-height: .98; text-wrap: balance; }
+  h1.k-title { font-size: clamp(3.2rem, 11vw, 11rem); }
+  h2.k-title { font-size: clamp(2.3rem, 5.4vw, 5.2rem); }
+  h3.k-title { font-size: clamp(1.7rem, 2.6vw, 2.5rem); line-height: 1.08; }
+  .k-lead { font-size: 1.24em; line-height: 1.42; text-wrap: pretty; }
+  .k-title + .k-lead { margin-top: .9em; }
+  .k-lead, .k-text { max-width: 62ch; }
+  .k-text p + p { margin-top: 1em; }
+  .k-soft { color: var(--soft); }
+
+  .k-card { position: relative; isolation: isolate; padding: clamp(20px, 2.6vw, 38px); border-radius: var(--round); background: var(--card); color: var(--card-ink); box-shadow: var(--lift); }
+  .k-card > :first-child { margin-top: 0; } .k-card > :last-child { margin-bottom: 0; }
+  a.k-card { display: block; font-weight: inherit; }
+
+  .k-button, .k-home { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 56px; padding: .55em 1.5em; border: 0; border-radius: var(--round); background: var(--accent); color: var(--accent-ink); font: 700 max(18px, 1em)/1.2 var(--body); text-align: center; cursor: pointer; }
+  :is(.k-button, .k-home, .k-badge) { justify-self: start; }
+  .k-button.k-second { background: var(--second); color: var(--second-ink); }
+  .k-button.k-big { min-height: 70px; padding-inline: 2em; font-size: max(20px, 1.14em); }
+  .k-button:hover, .k-home:hover { filter: brightness(1.07); }
+  .k-button:active, .k-home:active { translate: 0 2px; filter: brightness(.95); }
+  .k-button:disabled { opacity: .5; cursor: default; translate: none; filter: none; }
+
+  .k-menu { display: flex; flex-wrap: wrap; gap: 10px; }
+  .k-menu a, .k-menu button { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: .5em 1.2em; border: 0; border-radius: var(--round); background: none; color: inherit; font: 700 max(18px, 1em)/1.2 var(--body); cursor: pointer; }
+  .k-menu [aria-current] { background: var(--accent); color: var(--accent-ink); }
+
+  .k-field { display: grid; gap: .45em; font-weight: 700; }
+  .k-field :is(input, textarea, select) { width: 100%; min-height: 60px; padding: .75em 1em; border: 0; border-radius: var(--round); background: var(--field); color: var(--field-ink); font: 500 1em/1.4 var(--body); appearance: none; -webkit-appearance: none; }
+  .k-field textarea { min-height: 7em; resize: none; field-sizing: content; }
+  .k-field ::placeholder { color: inherit; opacity: .68; }
+
+  .k-choice { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .k-choice legend { padding: 0; margin-bottom: .5em; font-weight: 700; }
+  .k-choice > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .k-choice label { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: .5em 1.2em; border-radius: var(--round); background: var(--second); color: var(--second-ink); font-weight: 700; cursor: pointer; }
+  .k-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .k-choice label:has(:checked) { background: var(--accent); color: var(--accent-ink); }
+
+  .k-check, .k-switch { display: inline-flex; align-items: center; gap: .75em; min-height: 52px; font-weight: 700; cursor: pointer; }
+  .k-check input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 36px; height: 36px; margin: 0; border-radius: calc(var(--round) * .6); background: var(--field); box-shadow: inset 0 0 0 3px var(--ink); cursor: pointer; }
+  .k-check input:checked::after { content: ""; position: absolute; inset: 3px; background: var(--tick, var(--accent)); clip-path: polygon(8% 54%, 24% 38%, 41% 56%, 76% 14%, 93% 28%, 43% 88%); }
+  .k-check input[type=radio] { border-radius: 50%; } .k-check input[type=radio]::after { inset: 9px; border-radius: 50%; clip-path: none; }
+  .k-switch input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 78px; height: 42px; margin: 0; border-radius: 21px; background: var(--second); box-shadow: inset 0 2px 5px #0005; cursor: pointer; transition: background .2s; }
+  .k-switch input::after { content: ""; position: absolute; left: 4px; top: 4px; width: 34px; height: 34px; border-radius: 50%; background: var(--card); box-shadow: 0 2px 5px #0007; transition: translate .2s; }
+  .k-switch input:checked { background: var(--accent); } .k-switch input:checked::after { translate: 36px 0; }
+
+  /* Drawn big, in the style. Never the browser's own. */
+  .k-slider { display: grid; gap: .2em; font-weight: 700; }
+  .k-slider output { font-weight: 500; }
+  .k-slider input { --track: 22px; --knob: 46px; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 60px; margin: 0; background: none; cursor: grab; }
+  .k-slider input:active { cursor: grabbing; }
+  .k-slider input::-webkit-slider-runnable-track { height: var(--track); border-radius: var(--track); background: linear-gradient(90deg, var(--accent) var(--at, 50%), var(--second) 0); box-shadow: inset 0 2px 5px #0005; }
+  .k-slider input::-moz-range-track { height: var(--track); border-radius: var(--track); background: linear-gradient(90deg, var(--accent) var(--at, 50%), var(--second) 0); box-shadow: inset 0 2px 5px #0005; }
+  .k-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-top: calc((var(--track) - var(--knob)) / 2); border: 0; border-radius: 50%; background: var(--knob-fill, var(--card)); box-shadow: 0 3px 8px #0008; }
+  .k-slider input::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: var(--knob-fill, var(--card)); box-shadow: 0 3px 8px #0008; }
+
+  .k-fold { padding: 6px clamp(18px, 2vw, 30px); }
+  .k-fold summary { display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: 60px; font-weight: 700; font-size: 1.1em; list-style: none; cursor: pointer; }
+  .k-fold summary::-webkit-details-marker { display: none; }
+  .k-fold summary::after { content: "+"; flex: none; width: 1em; font: 700 1.6em/1 var(--body); text-align: center; }
+  .k-fold[open] summary::after { content: "\2013"; }
+  .k-fold > :not(summary) { max-width: 62ch; margin: .2em 0 1em; }
+
+  .k-folded { position: relative; isolation: isolate; border-radius: var(--round); background: var(--card); color: var(--card-ink); box-shadow: var(--lift); }
+  .k-badge { display: inline-flex; align-items: center; min-height: 36px; padding: .15em .9em; border-radius: var(--round); background: var(--second); color: var(--second-ink); font-weight: 700; font-size: max(16px, .86em); }
+  .k-picture { position: relative; margin: 0; } .k-picture img { display: block; width: 100%; height: auto; }
+
+  .news:not(:empty) { margin-top: 14px; padding: .8em 1.5em; border-radius: var(--round); background: var(--card); color: var(--card-ink); font-weight: 700; box-shadow: 0 16px 40px -12px #000a; }
+  dialog.notice { padding: clamp(24px, 3vw, 42px) 64px clamp(24px, 3vw, 42px) clamp(24px, 3vw, 42px); border-radius: var(--round); background: var(--card); color: var(--card-ink); font: inherit; box-shadow: 0 30px 80px -20px #000b; }
+  :focus-visible { outline: 4px solid var(--focus); outline-offset: 4px; }
+  .k-field :focus-visible { outline-offset: 0; }
+  dialog.notice button:focus-visible { outline-offset: -7px; border-radius: 14px; }
+  .k-choice label:has(:focus-visible) { outline: 4px solid var(--focus); outline-offset: 3px; }
+  .k-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 599px) {
+    body { font-size: 19px; }
+    h1.k-title { font-size: clamp(2.7rem, 16vw, 5rem); }
+    .k-button.k-big { min-height: 62px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; } }
+}

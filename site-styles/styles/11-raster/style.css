@@ -1,0 +1,15 @@
+@import url(material.css);
+:root { --ground: #f7f6ef; --soft: #3c3b37; --accent: #ff3825; --accent-ink: #10100f; --second: #10100f; --second-ink: #f7f6ef; --card: #ff3825; --card-ink: #10100f; --field: #fff; --body: Archivo, sans-serif; --display: Archivo, sans-serif; --display-weight: 900; --round: 0px; --lift: none; }
+body { font-weight: 550; } .k-title { font-stretch: 77%; letter-spacing: -.055em; line-height: .84; } h1.k-title { rotate: -4deg; transform-origin: 0 100%; padding-top: .3em; } .k-card .k-title { letter-spacing: -.04em; line-height: 1; }
+/* A leaning slab of one ink. */
+.k-button, .k-home, .k-choice label, .k-menu [aria-current], .k-badge { clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); font-weight: 850; font-stretch: 86%; font-size: 1.1em; padding-inline: 2em; transition: translate .2s var(--snap); }
+.k-home { background: #10100f; color: #f7f6ef; } .k-choice > div { gap: 0; } .k-choice label { background: #dedcd1; color: #10100f; margin-right: -9px; } .k-choice label:has(:checked) { background: #10100f; color: #f7f6ef; }
+.k-card { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 0 100%); padding-bottom: 54px; background-image: radial-gradient(#10100f30 1.2px, #0000 1.5px); background-size: 5px 5px; background-position: 0 0; }
+.k-field :is(input, textarea, select) { box-shadow: inset 0 0 0 4px #10100f; font-weight: 700; } .k-check input { border-radius: 0; background: #fff; box-shadow: inset 0 0 0 4px #10100f; } .k-check input:checked { background: #ff3825; --tick: #10100f; } .k-switch input { border-radius: 0; background: #dedcd1; box-shadow: inset 0 0 0 4px #10100f; } .k-switch input::after { border-radius: 0; background: #10100f; box-shadow: none; } .k-folded { background: #e7e5da; }
+.k-slider input { --track: 42px; height: 88px; }
+.k-slider input::-webkit-slider-runnable-track { height: 42px; border-radius: 0; background: linear-gradient(90deg, #ff3825 var(--at), #0000 0), conic-gradient(#10100f 25%, #fff 0 50%, #10100f 0 75%, #fff 0) 0 0/28px 28px; }
+.k-slider input::-webkit-slider-thumb { width: 44px; height: 76px; border-radius: 0; margin-top: -17px; background: #10100f; box-shadow: 0 0 0 5px #f7f6ef; clip-path: polygon(34% 0, 100% 0, 66% 100%, 0 100%); }
+.k-slider input::-moz-range-track { height: 42px; border-radius: 0; background: linear-gradient(90deg, #ff3825 var(--at), #0000 0), conic-gradient(#10100f 25%, #fff 0 50%, #10100f 0 75%, #fff 0) 0 0/28px 28px; }
+.k-slider input::-moz-range-thumb { width: 44px; height: 76px; border-radius: 0; background: #10100f; box-shadow: 0 0 0 5px #f7f6ef; clip-path: polygon(34% 0, 100% 0, 66% 100%, 0 100%); }
+/* On a red slab the main ink is black and the second is paper. */
+.k-card .k-button { background: #10100f; color: #f7f6ef; } .k-card .k-button.k-second { background: #f7f6ef; color: #10100f; }

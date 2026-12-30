@@ -1,0 +1,36 @@
+:root{
+ /* Iron gall ink after a few decades. */
+ --ink:#233838;
+ /* Green ink for notes and balances. */
+ --green:#215642;
+ /* Unbleached writing stock. */
+ --cream:#fff5d8;
+ /* Faded blue ruling. */
+ --rule:#536e793e;
+ /* Red bookkeeping margin. */
+ --margin:#ae594978;
+ /* Worn bookcloth. */
+ --cloth:#214635;
+ /* Quick dip and a slow settling on paper. */
+ --settle:cubic-bezier(.2,.76,.18,1);
+}
+/* Grain pressed into the dyed linen. */
+.linen{background-color:var(--cloth);background:radial-gradient(#fff2 20%,transparent 30%) 0 0/3px 3px,radial-gradient(#0002 20%,transparent 30%) 1px 1px/3px 3px,url(pulp.webp) var(--cloth);background-blend-mode:soft-light,multiply,multiply}
+/* Mottled stock with dark handling marks around the cut edges. */
+.vellum{background:linear-gradient(90deg,#56330d60,transparent 1%,#fff7 2%,transparent 5%,transparent 95%,#935c1933),radial-gradient(ellipse at 52% 45%,#fffdf2 10%,#fff9e5 68%,#f6dfad),url(pulp.webp);background-blend-mode:multiply;box-shadow:inset 0 0 15px #72431550,2px 5px 5px #33200364,5px 1px #d6c398,7px 2px #9f875f,10px 3px #efdaad,13px 6px 9px #100b03a8}
+/* Warm patch of translucent wax. */
+.waxWash{background:radial-gradient(ellipse,#dc9c3438,transparent 72%)}
+/* Slightly translucent cellulose tape. */
+.tape{background:linear-gradient(94deg,#bea05222,#fffcda70,#c5a25b38),#dbbf7861;box-shadow:inset 1px 3px 4px #fffff680;clip-path:polygon(0 0,100% 0,99% 19%,100% 33%,99% 58%,100% 75%,99% 100%,0 100%,1% 80%,0 62%,1% 45%,0 32%,1% 18%)}
+/* Faded rubber impression. */
+.stamp{background:#edcf99;padding:.22em .42em;border-radius:5px;color:#98402c;text-shadow:1px 0 #9c462942;mix-blend-mode:multiply}
+/* Rounded, well-thumbed index stock. */
+.index{background:linear-gradient(90deg,#34210a88,transparent 33%,#fff2),url(pulp.webp),var(--dye,#e7cca0);background-blend-mode:normal,multiply;box-shadow:inset -2px 0 4px #583c1555,2px 2px 4px #110f08a1;border-radius:0 10px 10px 0}
+/* Sums in a stronger wash of green ink. */
+.sum{background:#a9b77a55;color:var(--green);font-weight:bold}
+/* Chalk dust caught in a worn slate. */
+.chalk{color:#fffbe4;background:radial-gradient(ellipse at 35% 45%,#48584c,#1b2c25),url(pulp.webp);background-blend-mode:multiply;border:6px ridge #976736;box-shadow:0 5px 10px #100b0477,inset 0 3px 14px #0008}
+/* Ring left by a cooling mug. */
+.ring{border-radius:50%;border:5px solid #9a562936;box-shadow:0 0 4px #934f213b,inset 0 1px 5px #934f2133;mask-image:conic-gradient(#000,transparent 10%,#000 18%,#000 41%,transparent 45%,#000 48%,#000 75%,#0003 86%,#000)}
+/* Polished pine with dark end grain. */
+.pine{background:linear-gradient(#c08d48,#855321),url(pulp.webp);background-blend-mode:multiply;box-shadow:inset 0 2px #ffdb88,inset 0 -4px #5a3118,0 4px 5px #411b0977}

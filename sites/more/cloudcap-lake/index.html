@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-template="pixel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cloudcap Lake</title>
+  <link rel="stylesheet" href="../../../site-styles/kit/kit.css">
+  <link rel="stylesheet" href="../../../site-styles/board/sites/19-pixel/style.css">
+  <script src="../../../site-styles/board/sites/19-pixel/script.js"></script>
+  <script src="../../../site-styles/kit/kit.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="tools">
+    <button data-action="nav" aria-expanded="false">Menu <span data-icon="chevron-down"></span></button>
+    <nav data-nav aria-label="Menu" class="window"></nav>
+    <button data-action="search" aria-label="Search"><span data-icon="search"></span></button>
+    <button data-action="settings" data-look-allow="User requested settings, search" aria-label="Settings"><span data-icon="gear"></span></button>
+  </header>
+  <main id="content" data-pages>
+    <article class="page" id="lake" data-title="Cloudcap Lake" data-group="Fishing">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <h1>Cloudcap Lake</h1>
+      <div class="fishing">
+        <output id="message" class="window" hidden></output>
+        <button id="cast" class="gold">Cast line</button>
+      </div>
+    </article>
+    <article class="page" id="log" data-title="Catch log" data-group="Fishing">
+      <h1>Catch log</h1>
+      <p>Cast your line and wait for the float to dip. Reel in when a fish bites. Each catch goes back into the lake.</p>
+      <div id="fish"></div>
+      <a class="btn btn--primary" href="#lake">Go fishing</a>
+    </article>
+    <script src="../../../site-styles/kit/elements.js"></script>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+ "how": "Everything is drawn in real pencil strokes. `Pencil.draw(canvas, (s, w, h) => { … }, ms)` draws a picture stroke by stroke when it comes into view. Inside, `s` has line, curve, ellipse, poly, hatch and dot. Give each `{ ink, w }`: ink is faint, hb, dark, blue, paint, pink or grade0 to grade6, soft last. Put a class `k-draw` on the canvas. `k-rub` and `k-write` give an element the eraser or pencil cursor. `Pencil.on(\"black\")` changes the paper to black. Use blue for the one thing that matters. Draw the subject large, with shading that follows its form and a cast shadow. A few bare outlines look unfinished.",
+ "parts": [
+  {
+   "name": "Drawing",
+   "note": "Pencil.draw(canvas, build) draws itself once when it comes into view.",
+   "wide": true,
+   "html": "<canvas class=\"k-draw\" id=\"drawing\"></canvas>"
+  }
+ ],
+ "script": "Pencil.draw(drawing,(s,w,h)=>{const g=h*.84,x=w*.5;s.line(w*.05,g,w*.95,g);const cup=[[x-150,h*.3],[x+110,h*.3],[x+80,g],[x-120,g]];s.poly(cup,{w:2});s.hatch(cup,-.9,8,{w:1.2});s.hatch([[x+20,h*.3],[x+110,h*.3],[x+80,g],[x+10,g]],.4,6,{ink:'dark',w:1.5});s.ellipse(x-20,h*.3,130,22,{w:1.8});s.curve([[x+104,h*.42],[x+190,h*.4],[x+180,h*.66],[x+90,h*.68]],{w:2.4});for(const k of [-70,-10,50])s.curve([[x+k,h*.2],[x+k+16,h*.14],[x+k-10,h*.08],[x+k+8,h*.02]],{ink:'faint'});s.hatch([[x-120,g],[x+260,g],[x+330,g+26],[x-90,g+22]],.05,5,{ink:'blue',w:1.8})},2600)"
+}

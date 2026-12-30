@@ -1,0 +1,51 @@
+:root {
+  /* Almost black blue printing ink. */
+  --ink: #182433;
+  /* Cotton stock in sunlight. */
+  --cotton: #fffaf0;
+  /* Warm white enamel. */
+  --enamel: #f7f5ed;
+  /* Deceleration of a heavy object. */
+  --settle: cubic-bezier(0.21, 0.75, 0.25, 1);
+}
+/* Fine fibres with a curl of shadow on the short edge. */
+.paper {
+  background:
+    linear-gradient(100deg, #eadfcc66, transparent 16%, #fff6 65%, #decba93b),
+    url(art/grain.png), var(--cotton);
+  box-shadow:
+    0 1px 1px #39260866,
+    1px 4px 8px #38240130;
+}
+/* The pressure of the plate leaves a warm impression in the stock. */
+.engraved {
+  background: #efdfbe55;
+  box-shadow: inset 0 2px 8px #6e4d2220;
+  color: var(--ink);
+}
+/* Clear glass contact and displaced sunlight shadow. */
+.crystal {
+  filter: drop-shadow(2px 5px 3px #331d1145)
+    drop-shadow(12px 16px 9px #40363045);
+}
+/* Cobalt ink applied with a flexible nib. */
+.pen {
+  color: #224b88;
+  font:
+    500 1em/1 "Caveat",
+    cursive;
+}
+/* Graduations cut in glass. */
+.ticks {
+  background:
+    repeating-linear-gradient(0deg, #312e29 0 1px, transparent 1px 10%),
+    repeating-linear-gradient(0deg, #312e29 0 1px, transparent 1px 2%) left/46%
+      100% no-repeat;
+}
+/* A spot of perfume on absorbent paper. */
+.spot {
+  border-radius: 52% 47% 51% 49%;
+  box-shadow: inset 0 0 5px #58360344;
+  mix-blend-mode: multiply;
+  filter: blur(0.5px);
+}

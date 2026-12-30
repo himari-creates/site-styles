@@ -1,0 +1,28 @@
+@font-face{font-family:Mono;src:url(fonts/mono.ttf)}
+@font-face{font-family:Pixel;src:url(fonts/pixel.ttf)}
+@font-face{font-family:Pen;src:url(fonts/pen.ttf)}
+
+/* Green phosphor, half-exposed lines and unlit glass. */
+:root{--beam:#89ffae;--hot:#c6ffcb;--trace:#5ddf8b;--dim:#41895d;--glass:#02100b;--flare:rgba(57,255,126,.48)}
+/* A cathode face retaining a little charge at the centre. */
+.tube{background:radial-gradient(ellipse at 49% 44%,#062515 0%,#03170e 52%,#010905 89%)}
+/* Horizontal gaps between passes of the gun. */
+.raster{background:repeating-linear-gradient(0deg,rgba(0,8,3,.24) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+/* A curved edge catching a copper-coloured room light. */
+.glass{background:radial-gradient(ellipse at center,transparent 60%,#0006 105%),radial-gradient(ellipse 40% 8% at 21% -2%,#ffdfac22,transparent),radial-gradient(ellipse 9% 63% at 102% 34%,#ffcc9120,transparent),radial-gradient(ellipse 38% 50% at 3% 0%,#ffd4a51c,transparent 75%),radial-gradient(ellipse 14% 58% at 100% 30%,#ffbd7214,transparent 85%),linear-gradient(118deg,transparent 69%,#ffdaba04 70% 76%,transparent 77%)}
+/* Bloom on characters left by the electron beam. */
+.burn{color:var(--beam);text-shadow:0 0 4px var(--flare),0 0 16px #28ff6838}
+/* Defocused light around fine plotter strokes. */
+.halo{filter:drop-shadow(0 0 3px var(--flare))}
+/* Reverse video for a lit switch or selected value. */
+.reverse{background:var(--beam);color:var(--glass);box-shadow:0 0 14px #39ff7844;text-shadow:none}
+/* A ruled measuring surface. */
+.graticule{background-image:linear-gradient(#67fe9b12 1px,transparent 1px),linear-gradient(90deg,#67fe9b12 1px,transparent 1px);background-size:var(--division,64px) var(--division,64px)}
+/* Alternating ridges in a continuous roll of computer stationery. */
+.folds{background:repeating-linear-gradient(177deg,#031a0d00 0%,#74ffa609 15%,#a4ffc32e 16%,#00100777 16.2%,#00100706 21%,#00100744 32%,#9effba19 32.3%,transparent 33%)}
+/* Punched tractor holes in the paper stock. */
+.feed{background:radial-gradient(circle,#010a06 5px,#72ff9e91 6px,transparent 7px) center top/100% 29px repeat-y;border-inline:1px dashed #82ffa655}
+/* Green wax pencil left by the watchkeeper. */
+.writing{font:600 1.36em/1 Pen,cursive;color:var(--hot);text-shadow:0 0 5px #78ff9659}
+/* Annular persistence around a travelling contact. */
+.sonar{background:repeating-radial-gradient(closest-side,transparent 0 8%,#98ffbcaa 8.3%,transparent 8.8%);mask-image:radial-gradient(closest-side,black,transparent)}

@@ -1,0 +1,20 @@
+@import url(material.css);
+:root { --ground: #cfcdc5; --ink: var(--paint); --soft: #4b4943; --accent: #2b2a25; --accent-ink: #ffda91; --second: #dedbd2; --second-ink: #242420; --card: #1a120d; --card-ink: #ffda91; --body: Barlow, sans-serif; --display: Barlow, sans-serif; --round: 8px; }
+body { background: var(--hairline), linear-gradient(101deg, #aba9a2, #e2e0d7 23%, #c4c1b9 54%, #e2e0d8 83%, #bcb9b2) fixed; }
+h1.k-title { font-family: Yellowtail; font-weight: 400; } .k-title { text-shadow: 0 1px 1px #fff9, 0 -1px .5px #0003; }
+/* Smoked glass over a tungsten lamp. */
+.k-card { background: radial-gradient(ellipse at 50% 110%, #6b3a16, #2b180e 58%, #140e0b); box-shadow: 0 0 0 4px #16130e, 0 0 0 6px #8f8b80, 0 2px 1px 6px #fff9; --ink: #ffda91; } .k-card .k-title { text-shadow: 0 0 14px #ff961c80; }
+/* Piano keys on a receiver. */
+.k-button, .k-choice label, .k-home { border-radius: 5px; background: linear-gradient(#f6f3ea, #d5d1c4 60%, #b9b4a5); color: #242420; box-shadow: inset 0 2px 1px #fff, inset 0 -5px 2px #7d786b88, 0 0 0 3px #2a2822, 0 6px 6px #0006; }
+.k-button:not(.k-second), .k-menu [aria-current] { background: linear-gradient(#e0532d, #b8371a 62%, #8c260f); color: #fff; box-shadow: inset 0 2px 1px #ffb08c, inset 0 -5px 2px #5a150688, 0 0 0 3px #2a2822, 0 6px 6px #0006; }
+.k-choice > div { gap: 3px; } .k-choice label:has(:checked) { background: linear-gradient(#a9a495, #cfcabb); box-shadow: inset 0 5px 6px #0006, 0 0 0 3px #2a2822; color: #242420; }
+.k-choice label::before { content: ""; width: 13px; height: 13px; margin-right: .6em; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff9, #0000 34%), #6b2412; box-shadow: 0 0 0 2px #38352c; } .k-choice label:has(:checked)::before { background: radial-gradient(circle at 35% 28%, #fff, #0000 34%), #ff7a22; box-shadow: 0 0 0 2px #38352c, 0 0 12px 3px #ff6b12; }
+.k-field :is(input, textarea, select) { background: linear-gradient(#efe2bf, #fff4d3); color: #242420; box-shadow: inset 0 4px 7px #4a341466, 0 0 0 4px #2a2822, 0 2px 1px 5px #fff9; }
+.k-switch input { border-radius: 7px; background: #1b1914; box-shadow: 0 0 0 3px #a7a396, 0 2px 1px 3px #fff; } .k-switch input::after { border-radius: 5px; background: linear-gradient(90deg, #ddd9ce, #fff 40%, #98948a); } .k-switch input:checked { background: #c9401d; }
+.k-check input { background: linear-gradient(#f6f3ea, #c9c4b4); box-shadow: 0 0 0 3px #2a2822, inset 0 -3px #0002; }
+.k-folded { background: #e8e5dc; color: #242420; } .k-badge { background: #1a120d; color: #ffda91; }
+.k-slider input { --track: 54px; height: 78px; }
+.k-slider input::-webkit-slider-runnable-track { height: 54px; border-radius: 7px; background: repeating-linear-gradient(90deg, #ffda9190 0 2px, #0000 2px 5%) 0 100%/100% 45% no-repeat, radial-gradient(ellipse at 50% 120%, #7a4218, #1b110b 75%); box-shadow: 0 0 0 4px #16130e, 0 2px 1px 5px #fff9; }
+.k-slider input::-webkit-slider-thumb { width: 8px; height: 66px; border-radius: 3px; margin-top: -6px; background: linear-gradient(90deg, #ff451a, #ff7a4d 40%, #b82a0c); box-shadow: 0 0 9px 1px #ff3102, 0 0 0 1px #3006; }
+.k-slider input::-moz-range-track { height: 54px; border-radius: 7px; background: repeating-linear-gradient(90deg, #ffda9190 0 2px, #0000 2px 5%) 0 100%/100% 45% no-repeat, radial-gradient(ellipse at 50% 120%, #7a4218, #1b110b 75%); box-shadow: 0 0 0 4px #16130e, 0 2px 1px 5px #fff9; }
+.k-slider input::-moz-range-thumb { width: 8px; height: 66px; border-radius: 3px; background: linear-gradient(90deg, #ff451a, #ff7a4d 40%, #b82a0c); box-shadow: 0 0 9px 1px #ff3102, 0 0 0 1px #3006; }

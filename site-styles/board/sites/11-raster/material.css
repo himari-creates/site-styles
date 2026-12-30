@@ -1,0 +1,20 @@
+:root {
+  --stock:#f7f6ef; /* Warm white uncoated stock. */
+  --ink:#10100f; /* Nearly solid black press ink. */
+  --red:#ff3825; /* Signal vermilion for the second pass. */
+  --snap:cubic-bezier(.18,.78,.18,1); /* Fast pull and soft stop. */
+}
+/* Broad single-colour ink coverage. */
+.signal{background-color:var(--red);color:var(--ink)}
+/* Reversed type knocked out of black. */
+.reverse{background-color:var(--ink);color:var(--stock)}
+/* Alternating squares of a racing flag. */
+.check{background:conic-gradient(currentColor 25%,transparent 0 50%,currentColor 0 75%,transparent 0) 0 0/50% 66.66667%}
+/* Compressed, closely fitted wood type. */
+.block{font-weight:900;font-stretch:77%;letter-spacing:-.065em;line-height:.8;text-transform:uppercase}
+/* Fine screen for a printed tint. */
+.screen{background-image:radial-gradient(currentColor 1px,transparent 1.2px);background-size:4px 4px}
+/* A second pull of solid ink cuts a race number out of the paper. */
+.bibInk{background:var(--ink);color:var(--stock);padding:.28em .55em;font-weight:850;transform:skew(-7deg)}
+/* Repeating oblique hatch in solid ink. */
+.hatch{background:repeating-linear-gradient(115deg,currentColor 0 5px,transparent 5px 10px)}

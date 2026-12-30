@@ -1,0 +1,20 @@
+@font-face { font-family: "Cherry Bomb One"; src: url(fonts/cherry-bomb-one.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Zen Maru Gothic"; src: url(fonts/zen-maru-gothic-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Zen Maru Gothic"; src: url(fonts/zen-maru-gothic-900.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+:root {
+  --cocoa: #4a1a0c; --milk: #fff6ee; --butter: #ffdb70; --choc: #4f240f; --ramune: #b9e6f7; --check: #ff9db4; --jelly: #dc2b52;
+  --ground: var(--milk); --ink: var(--cocoa); --soft: #7a4433; --focus: var(--cocoa); --card: #fffaf4; --card-ink: var(--cocoa); --accent: var(--jelly); --accent-ink: var(--btn-ink, #fff);
+  --body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", sans-serif; --display: "Cherry Bomb One", "Arial Rounded MT Bold", sans-serif; --display-weight: 400; --round: 40px;
+  --bounce: cubic-bezier(.3, 2.2, .5, .75);
+}
+[data-flavour="melon"] { --check: #7fd6a4; --jelly: #0f8455; }
+[data-flavour="ramune"] { --check: #7cc4f0; --jelly: #1670b8; }
+[data-flavour="grape"] { --check: #bd9bf0; --jelly: #7a3fc4; }
+[data-flavour="yuzu"] { --check: #ffd23f; --jelly: #b85a00; }
+[data-flavour="peach"] { --check: #ffb27d; --jelly: #cf4320; }
+/* The cloth, and what gets poured over it. data-edge on a section gives it a soft baked lip. */
+.cloth { background: var(--cloth, var(--check)) center top / 96px 96px; }
+.milk { background: var(--milk); } .butter-bg { background: var(--butter); } .ramune { background: var(--ramune); }
+.choc { background: var(--choc); --ink: #fff1dc; color: #fff1dc; }
+.rim { position: absolute; left: 0; width: 100%; z-index: 1; pointer-events: none; }
+.skin { position: absolute; pointer-events: none; }

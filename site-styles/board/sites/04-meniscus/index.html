@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Meniscus — A perfumery of ordinary places</title>
+    <link rel="stylesheet" href="fonts/font.css" />
+    <link rel="stylesheet" href="material.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="bench" aria-hidden="true"></canvas>
+    <main id="stage" data-place="home">
+      <div id="light" aria-hidden="true"></div>
+      <header>
+        <h1>Meniscus</h1>
+        <p>Perfumes of ordinary places.</p>
+        <div class="hint">
+          Lift a bottle to blend
+          
+        </div>
+      </header>
+      <section id="collection" aria-label="Perfumes"></section>
+      <button class="strip paper" id="recipe"></button>
+      <button id="back" data-home>All bottles</button>
+      <section id="notes"></section>
+      <div id="receiver"></div>
+      <div id="drop"></div>
+      <section id="formula"></section>
+      <section id="print"></section>
+      <div role="status" id="status"></div>
+    </main>
+    <script src="art/glass.js"></script>
+    <script src="light.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

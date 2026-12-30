@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Phantom Islands — An atlas of imaginary shores</title>
+    <link rel="stylesheet" href="material.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="geography.js"></script>
+    <script defer src="material.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main id="book" class="leaves">
+      <div id="pages"></div>
+      <button class="corner" aria-label="Turn the page"></button>
+      <button id="tag" data-home>
+        <span class="silk">Contents</span>
+      </button>
+    </main>
+    <span class="sr" aria-live="polite" id="announce"></span>
+    <dialog class="rag loose">
+      <h2 class="press">A note on the plates</h2>
+      <p>
+        The views are imaginary. No artist could have stood on these shores. The
+        charts are sketches of the claims, drawn out of scale. Two equally
+        imaginary readers have left their objections in the margins.
+      </p>
+      <p>
+        The accounts draw on real voyages. The courses are illustrative, the
+        logs paraphrased. Coastlines follow Natural Earth, with approximate
+        modern depths from GMT Earth Relief in metres. Phantom islands are
+        enlarged.
+      </p>
+      <div id="sources"></div>
+      <a
+        href="https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/integracion/especiales/BoletinSNEIG/2010/Bsnieg14_a.pdf#page=200"
+        target="_blank"
+        rel="noopener"
+        >Early charts of Bermeja · INEGI</a
+      >
+      <a
+        href="https://academic.oup.com/edited-volume/43514/chapter/364250654"
+        target="_blank"
+        rel="noopener"
+        >William Worcester’s account · Oxford</a
+      >
+      <a
+        href="https://www.biographi.ca/en/bio/frobisher_martin_1E.html"
+        target="_blank"
+        rel="noopener"
+        >Frobisher · Dictionary of Canadian Biography</a
+      >
+    </dialog>
+    <section hidden id="chart" class="rag" aria-label="Sea chart">
+      <canvas id="sea"></canvas>
+      <div id="map"></div>
+      <div class="fold"></div>
+      <button id="back">Fold chart</button>
+      <div id="cartouche"></div>
+      <div id="guide"></div>
+      <button
+        id="vessel"
+        aria-label="Steer the ship. Drag along the course or press Enter to advance."
+      ></button>
+      <div id="journal" aria-live="polite"></div>
+      <div id="log" hidden class="loose rag"></div>
+    </section>
+  </body>
+</html>

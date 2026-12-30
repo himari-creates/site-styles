@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-lights="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Violet is late</title>
+  <meta name="description" content="A website about glass, made of glass. Every panel, button and letter bends the light behind it.">
+  <meta name="theme-color" content="#c3c7cf">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="stage" aria-hidden="true"><canvas id="glass"></canvas></div>
+
+  <nav class="bar" id="nav" aria-label="Sections">
+    <canvas id="nav-glass" aria-hidden="true"></canvas>
+    <div class="track" id="track" data-lens="nav">
+      <a href="#late">Violet</a>
+      <a href="#race">Race</a>
+      <a href="#bench">Bench</a>
+      <a href="#materials">Materials</a>
+      <a href="#workshop">Workshop</a>
+      <a href="#colour">Colour</a>
+      <a href="#play">Play</a>
+      <a href="#questions">Questions</a>
+      <a href="#fog">Fog</a>
+    </div>
+    <button type="button" id="lights" role="switch" aria-checked="true" aria-label="Room lights"><span>Lights</span><i data-g="switch" data-nav></i></button>
+  </nav>
+
+  <main>
+    <section class="hero" id="late">
+      <h1><span class="l">Violet</span> <span class="l">is late</span></h1>
+      <div class="hero-row">
+        <div class="panel" data-g="panel">
+          <p class="lead">Light slows down inside glass, and violet slows down more than red. That small difference is every rainbow you've ever seen.</p>
+          <p>This page is made of the stuff. Your pointer is the lamp.</p>
+        </div>
+        <div class="keys">
+          <a class="key big" data-g="key" href="#race">Watch the race</a>
+          <a class="key big" data-g="key" href="#workshop">Recut this page</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pair" id="race">
+      <h2><span class="l">A race</span> <span class="l">through</span> <span class="l">glass</span></h2>
+      <div class="panel" data-g="panel">
+        <canvas class="screen" data-g="screen" id="lanes" role="img" aria-label="Seven colours of light crossing a block of glass. Red comes out first and violet last."></canvas>
+        <div class="row">
+          <label class="field">Thickness of the glass: <output id="thick-out">10 cm</output>
+            <input type="range" id="thick" min="1" max="100" value="10"></label>
+          <button type="button" class="key" data-g="key" id="rerun">Run it again</button>
+        </div>
+        <p id="race-says" role="status"></p>
+      </div>
+    </section>
+
+    <section class="pair flip" id="bench">
+      <h2><span class="l">Bend it</span> <span class="l">yourself</span></h2>
+      <div class="panel" data-g="panel">
+        <canvas class="screen" data-g="screen" id="table" role="img" aria-label="A beam of white light entering a prism and leaving as a spectrum"></canvas>
+        <div class="row">
+          <label class="field">Beam angle: <output id="angle-out"></output><input type="range" id="angle" min="5" max="85" value="56"></label>
+          <label class="field">Point of the prism: <output id="apex-out"></output><input type="range" id="apex" min="20" max="75" value="60"></label>
+        </div>
+        <dl class="figures">
+          <div><dt>Red bends</dt><dd id="bend-red"></dd></div>
+          <div><dt>Violet bends</dt><dd id="bend-violet"></dd></div>
+          <div><dt>Gap between them</dt><dd id="bend-gap"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="materials">
+      <h2><span class="l">Swap the glass</span></h2>
+      <div class="tabs" data-g="rail" data-lens="tab" role="tablist" aria-label="Material" id="material-tabs"></div>
+      <div class="tiles" role="tabpanel" id="material-panel" tabindex="0">
+        <div class="panel wide-tile" data-g="panel"><p class="lead" id="material-text"></p><p>The whole page is now cut from it.</p></div>
+        <dl class="panel" data-g="panel"><dt>Refractive index</dt><dd id="m-index"></dd></dl>
+        <dl class="panel" data-g="panel"><dt>Km per second inside</dt><dd id="m-speed"></dd></dl>
+        <dl class="panel" data-g="panel"><dt>Colour spread</dt><dd id="m-spread"></dd></dl>
+        <dl class="panel" data-g="panel"><dt>Traps light beyond</dt><dd id="m-critical"></dd></dl>
+      </div>
+    </section>
+
+    <section id="workshop">
+      <h2><span class="l">Recut this page</span></h2>
+      <div class="shop">
+        <div class="panel" data-g="panel">
+          <label class="field">Bevel: <output id="bevel-out"></output><input type="range" id="bevel" min=".3" max="1.8" step=".05" value="1"></label>
+          <label class="field">Frosting: <output id="frost-out"></output><input type="range" id="frost" min="0" max="2" step=".05" value="1"></label>
+          <label class="field">Rainbow coating: <output id="coat-out"></output><input type="range" id="coat" min="0" max="1.5" step=".05" value=".6"></label>
+          <label class="field">Colour spread: <output id="boost-out"></output><input type="range" id="boost" min="1" max="8" step=".5" value="4"></label>
+          <p class="note">Real glass is ×1. I turned it up to ×4 so you can see it at this size. The race and the bench always use ×1.</p>
+        </div>
+        <div class="stack">
+          <div class="panel" data-g="panel">
+            <fieldset><legend>Finish</legend>
+              <div class="seg two" data-g="rail" data-lens="seg">
+                <label><input type="radio" name="preset" value="showroom" checked>Showroom</label>
+                <label><input type="radio" name="preset" value="bathroom">Bathroom window</label>
+                <label><input type="radio" name="preset" value="oil">Oil on water</label>
+                <label><input type="radio" name="preset" value="chandelier">Chandelier</label>
+              </div>
+            </fieldset>
+            <fieldset><legend>Edges</legend>
+              <div class="seg" data-g="rail" data-lens="seg">
+                <label><input type="radio" name="edge" value="0" checked>Emerald cut</label>
+                <label><input type="radio" name="edge" value="1">Pebble</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="panel" data-g="panel">
+            <label for="word">Cast a word in glass</label>
+            <input type="text" id="word" data-g="well" maxlength="10" placeholder="Anything" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+      </div>
+      <p class="engraved"><span class="l" id="engraved">Anything</span></p>
+    </section>
+
+    <section class="pair" id="colour">
+      <h2><span class="l">One</span> <span class="l">colour</span> <span class="l">at a time</span></h2>
+      <div class="panel" data-g="panel">
+        <p>Light the room with a single wavelength and the glass has nothing left to split. Every rainbow on the page goes out.</p>
+        <label class="check"><input type="checkbox" id="single" role="switch" data-g="switch"> Single colour</label>
+        <label class="field">Wavelength: <output id="nm-out"></output><input type="range" data-spectrum id="nm" min="400" max="690" value="589"></label>
+        <div class="keys" id="lamps"></div>
+        <dl class="figures">
+          <div><dt>Trillion waves a second</dt><dd id="nm-freq"></dd></div>
+          <div><dt>Electronvolts a photon</dt><dd id="nm-ev"></dd></div>
+          <div><dt>Index in this glass</dt><dd id="nm-index"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="play">
+      <h2><span class="l">Play it</span></h2>
+      <div class="bars" id="bars"></div>
+      <div class="panel note-panel" data-g="panel"><p id="note" role="status">Press a bar, drag across them, or use A to K. Each note is the real frequency of its colour, brought down forty octaves.</p></div>
+    </section>
+
+    <section id="questions">
+      <h2><span class="l">Fair questions</span></h2>
+      <div class="faq">
+        <details name="q" data-g="panel" open><summary>Why does slowing down bend it?</summary><p>One side of the beam reaches the glass first and slows first, so the whole beam swings round, like a trolley with one wheel in the mud.</p></details>
+        <details name="q" data-g="panel"><summary>Why is violet slower?</summary><p>Glass is full of electrons that respond most strongly to ultraviolet. Violet is closest to that, so it gets held up the most.</p></details>
+        <details name="q" data-g="panel"><summary>Can you put the colours back together?</summary><p>Yes. Newton did it with a lens and a second prism, which is how he showed the colours were in the light all along and not added by the glass.</p></details>
+        <details name="q" data-g="panel"><summary>Why is some glass covered in rainbows?</summary><p>That's a coating, thinner than a wavelength of light. Light bounces off its top and its bottom, and the two reflections cancel some colours and boost others. Soap bubbles do the same.</p></details>
+        <details name="q" data-g="panel"><summary>Is this page real glass?</summary><p>No, but the bending is worked out properly. Every edge you see is traced with Snell's law, one wavelength at a time. The shadows and the rainbows around them are drawn by eye.</p></details>
+      </div>
+    </section>
+
+    <section id="fog">
+      <h2><span class="l">Wipe here</span></h2>
+      <div class="pane" id="pane" data-g="pane"><p class="ink" id="secret">There you are, violet.</p></div>
+      <div class="keys">
+        <button type="button" class="key big" data-g="key" id="breathe">Breathe on it</button>
+        <a class="key big" data-g="key" href="#late">Back to the top</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/optics.js"></script>
+  <script src="js/shaders.js"></script>
+  <script src="js/glass.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

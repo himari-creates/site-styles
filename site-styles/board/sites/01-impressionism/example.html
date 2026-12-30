@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-palette="Regatta" data-light="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slow Boats: rowing boats by the hour</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/wet-paint.css">
+</head>
+<body>
+  <!-- An example of the template used for something. The business is made up. -->
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top">Slow Boats</a>
+    <ul><li><a href="#boats">Boats</a></li><li><a href="#hours">Hours</a></li><li><a href="#book">Book</a></li></ul>
+    <button type="button" class="nav-toggle" aria-expanded="false">Menu</button>
+  </nav>
+  <main>
+    <header class="block hero" id="top">
+      <div class="painting" data-scene="sunrise" data-seed="40" data-bleed="top left right" data-bare="bottom:.36" data-bare-narrow="bottom:.5"></div>
+      <div class="stack">
+        <h1 style="font-size:clamp(3.6rem,11vw,10.500rem)">Slow boats</h1>
+        <p class="lead" style="max-width:34rem">Rowing boats by the hour. Nobody has ever been late for anything in one.</p>
+        <a class="btn large" href="#book">Book a boat</a>
+      </div>
+    </header>
+    <section class="block" id="boats">
+      <div class="split">
+        <div class="stack"><h2>Six boats, all named after aunts</h2><p class="lead">Doreen is the fastest. Pam seats four and leaks slightly, but only when it's funny.</p><ul class="ticks"><li>Life jackets in every size</li><li>Dogs welcome, geese not</li><li>A map with one mistake on it</li></ul></div>
+        <div class="painting" data-scene="water" data-seed="62" style="--shape:5/5"></div>
+      </div>
+    </section>
+    <section class="block" id="hours">
+      <div class="head"><h2>When we're on the river</h2></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Hours"><table>
+        <thead><tr><th scope="col">Season</th><th scope="col">First boat</th><th scope="col">Last boat</th><th scope="col">An hour</th></tr></thead>
+        <tbody><tr><th scope="row">Spring</th><td>10:00</td><td>17:00</td><td>$14</td></tr><tr><th scope="row">Summer</th><td>08:00</td><td>20:30</td><td>$18</td></tr><tr><th scope="row">Winter</th><td colspan="3">We're asleep</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="block banner" id="book">
+      <div class="painting" data-scene="willow" data-seed="71" data-bleed="left right"></div>
+      <form class="panel" data-thanks="This is only an example, so there's no boat. Sorry."><h2>Book a boat</h2>
+        <label class="field">Name<input type="text" name="name" autocomplete="name" required></label>
+        <label class="field">Day<input type="date" name="day" required></label>
+        <div><p id="crew"><b>How many of you</b></p><div class="count" data-count><button type="button" class="btn quiet small" aria-label="Fewer">−</button><input type="number" name="crew" min="1" max="4" value="2" aria-labelledby="crew"><button type="button" class="btn quiet small" aria-label="More">+</button></div></div>
+        <button class="btn">Book it</button></form>
+    </section>
+    <footer class="block footer"><hr class="rule"><p class="soft" style="margin-top:1.5rem">Slow Boats, by the bridge. If you reach the weir, you've gone too far.</p></footer>
+  </main>
+  <script src="js/colour.js"></script>
+  <script src="js/painter.js"></script>
+  <script src="js/wet-paint.js"></script>
+</body>
+</html>

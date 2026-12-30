@@ -1,0 +1,28 @@
+/* Civic enamel, stationery and stamp inks. */
+:root{--ink:#082f34;--lemon:#ffdf51;--ivory:#fff9de;--jade:#14756e;--red:#d83c25;--gold:#e8a637;--rule:3px solid var(--ink)}
+/* Painted lettering on enamel. */
+@font-face{font-family:Anton;src:url(anton.ttf)}
+/* Condensed legends for small fittings. */
+@font-face{font-family:Legend;src:url(bold.ttf)}
+/* Everyday correspondence. */
+@font-face{font-family:Barlow;src:url(barlow.ttf)}
+/* Yellow plaster with a soft fall of light. */
+.plaster{background:linear-gradient(116deg,#ffe96b,#ffdc48 70%,#fbc33f)}
+/* Glazed square wall tiles. */
+.tile{background-color:#ffdf68;background-image:linear-gradient(#a778292f 2px,#fff6aa88 3px,transparent 4px),linear-gradient(90deg,#a778292f 2px,#fff6aa88 3px,transparent 4px);background-size:84px 84px}
+/* Folded and painted steel with a rolled rim. */
+.steel{background:linear-gradient(155deg,#3e9a87,#16776e 62%,#105a59);border:var(--rule);box-shadow:inset 0 3px #83c8a8,inset 0 -5px #0b4948,0 5px var(--ink);border-radius:9px}
+/* Bevelled brass label holder. */
+.brass{background:linear-gradient(155deg,#ffe793,#e89f34 32%,#ffdc76 75%,#bf7323);border:var(--rule);box-shadow:inset 0 2px #fff4bb,0 3px #072f34;border-radius:5px}
+/* Uncoated buff stock with a cut edge. */
+.stock{background:#fff8d9;border:var(--rule);box-shadow:2px 4px #d5b877,3px 6px var(--ink);color:var(--ink)}
+/* Buff index stock with a dyed corner. */
+.buff{background:linear-gradient(135deg,#eeb24d 1.6em,transparent 1.65em),#fff9e3}
+/* Red rubber impression. */
+.stamp{background:#eed3af;padding:.22em .42em;color:#ad301f;font:1.4em Legend;text-transform:uppercase;letter-spacing:.05em}
+/* Dark counter joinery. */
+.joinery{background:repeating-linear-gradient(90deg,#073c3e 0 4px,#1a6560 4px 8px,#10524f 8px 48px)}
+/* Golden oak with broad planks and narrow seams. */
+.wood{background:repeating-linear-gradient(7deg,#ad632d 0 3px,#f6bb63 4px 8px,#e9a24d 9px 125px,#da8939 125px 130px,#86451f 130px 133px)}
+/* Tightly packed cut edges of index stock. */
+.cutEdges{background:repeating-linear-gradient(#906635 0 2px,#f1d28d 2px 6px,#fff4bd 6px 9px,#c29254 10px 11px)}

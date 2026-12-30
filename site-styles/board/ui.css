@@ -1,0 +1,10 @@
+/* The page around the layouts. Not part of any kit. */
+.ui-top { display: grid; gap: 20px; padding: clamp(28px, 5vw, 80px) var(--edge) 0; } .ui-top p { margin: 0; } .ui-pick { width: min(100%, 360px); }
+.ui-kind { padding: 90px var(--edge) 10px; }
+.ui-one { padding: 34px 0 60px; scroll-margin-top: 10px; }
+.ui-say { width: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 30px; margin: 0 var(--edge) 34px; } .ui-say > * { margin: 0; } .ui-say p { max-width: 70ch; } .ui-say .k-button { grid-area: 1 / 2 / 3; }
+/* Fixed and sticky parts stay inside their own example, and a window's height is this tall. */
+.ui-stage { position: relative; contain: layout; min-height: 120px; }
+.ui-stage :is(.u-corners, .u-low, .u-mast, .u-edge, .u-work, .u-index, .u-railed, .u-last, .u-question, .u-now) { min-height: 760px; } .ui-stage .u-signs > .u-art { height: 700px; } .ui-stage .u-tabletop { grid-auto-rows: 220px; } .ui-stage .u-rail { height: 760px; }
+.ui-stage:has(.u-tabs) { min-height: 260px; } .ui-stage:has(.u-corner) { min-height: 440px; } .ui-stage:has(.u-dock) { min-height: 300px; } .ui-stage:has(.u-drawer) { min-height: 460px; } .ui-stage .u-corner { position: absolute; }
+@media (max-width: 860px) { .ui-stage .u-rail { height: auto; } .ui-say { grid-template-columns: 1fr; } .ui-say .k-button { grid-area: auto; justify-self: start; } }

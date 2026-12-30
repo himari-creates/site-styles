@@ -1,0 +1,298 @@
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:20px/1.45 Crimson,serif;background:var(--fog)}
+button{font:inherit;border:0;padding:0;background:none;color:inherit;cursor:pointer;transition:color .25s,transform .35s var(--settle)}
+button:hover{color:#893826}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{isolation:isolate;position:relative;height:100svh;min-height:650px;overflow:hidden;background:linear-gradient(150deg,#e1eee8,#faf9ea 38%,#cadfd4 70%)}
+.land,.land canvas,.land:after,#path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.land{z-index:-1}
+.land:after{content:'';background:url(art/grain.webp);opacity:.58}
+.shore,.bank,.water,.mist{position:absolute;pointer-events:none}
+.water{inset:49% 0 0;mask-image:linear-gradient(transparent,#000 20%)}
+.shore{width:105%;height:60%;right:-5%;bottom:32%;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);animation:breathe 1.6s var(--settle)}
+.mist{inset:0;background:radial-gradient(ellipse 53% 21% at 20% 48%,#f2f7e6dd,transparent),linear-gradient(#eef6ebda,transparent 22%)}
+.bank{width:33%;bottom:-6%;left:-8%}
+.right{left:auto;right:-6%;width:29%;transform:scaleX(-1);bottom:-8%}
+nav{display:flex;align-items:center;gap:3vw;padding:3vh 5vw;font-size:clamp(18px,1.5vw,24px);position:relative}
+nav button{display:flex;gap:.45em;align-items:center;min-height:44px}
+nav button:first-child{margin-right:auto}
+nav [data-open="tea"]{position:absolute;right:9%;top:calc(100% - 2vh);text-shadow:0 0 5px var(--fog),0 0 10px var(--fog)}
+nav svg{width:1.45em}
+header{position:absolute;top:18%;left:7%;font-size:min(8.3vw,13vh);animation:arrive 1.1s var(--settle)}
+h1,h2{font:normal 1em/.87 Forum,serif;margin:0;text-transform:uppercase;letter-spacing:.035em}
+h1 span{margin-left:.33em}
+#ink{position:absolute;z-index:-1;width:2.9em;top:-.51em;left:-.53em;opacity:.33}
+.seal{position:absolute;top:.52em;left:2.86em;width:.28em;height:.36em;transform:rotate(5deg)}
+.seal svg{width:100%;display:block}
+.seal:hover{color:white;transform:rotate(-5deg)}
+header p{font-size:clamp(20px,1.63vw,29px);line-height:1.35;margin:1.2em 0 0 1.85em}
+header p button{color:#275e51}
+.stone{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);aspect-ratio:2;translate:-50% -50%;pointer-events:auto;color:white;display:grid;place-items:center;font:clamp(23px,2vw,38px) Forum;isolation:isolate;animation:arrive 1s var(--settle) backwards;animation-delay:calc(var(--i)*55ms)}
+.rock{position:absolute;inset:0;width:100%;height:100%;z-index:-1;transition:transform .4s var(--settle)}
+.stone:before,.stone:after{content:'';position:absolute;inset:31% -10% -9%;border:1px solid #f9ffebbb;border-radius:50%;z-index:-2;transform:rotate(-2deg)}
+.stone:after{inset:39% -18% -18%;border-color:#ecfff77a;transform:rotate(2deg)}
+.stone:hover{color:#fffad0}
+.stone:hover .rock{transform:translateY(-5%) rotate(-2deg)}
+.stone:hover:after{animation:spread 1.7s ease-out infinite}
+.stone .token span{transform:translateY(-12%);text-shadow:0 1px 5px #001914,0 0 12px #002a25}
+ .stone.seen .token span{color:#ffe193}
+#start{position:absolute;top:65%;left:7%;font-size:clamp(21px,1.95vw,36px);transform:rotate(-6deg)}
+@keyframes spread{to{transform:scale(1.35);opacity:0}}
+@keyframes breathe{from{opacity:.25;transform:scale(1.025)}}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}}
+@media(max-aspect-ratio:11/10){
+main{min-height:730px}
+nav{font-size:17px;gap:4vw;padding:2vh 4vw}
+nav svg{width:1.25em}
+nav button{gap:5px}
+header{top:12%;font-size:min(13vw,9vh);left:6%}
+header p{margin:1.25em 0 0 .45em;font-size:18px;width:9em}
+.shore{width:157%;right:-14%;height:35%;bottom:45%}
+.water{top:43%}
+.mist{background:radial-gradient(ellipse 52% 18% at 5% 36%,#f4f7ed 20%,transparent)}
+.bank{width:55%;left:-20%;bottom:-1%}
+.right{right:-20%;left:auto;bottom:-3%}
+.stone{left:calc(var(--a)*1%);top:calc(var(--b)*1%);width:min(calc(var(--w)*1.88%),14vh);font-size:23px}
+#start{top:89%;left:43%;color:#fffef0;font-size:20px;text-shadow:0 1px 4px #104b40}
+}
+@media(max-width:375px){nav{gap:3vw;font-size:16px}nav button:not(:first-child) svg{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*){animation:none!important;transition:none!important}}
+h2:focus{outline:none}
+.shore{mask-image:linear-gradient(transparent,#000 15%,#000 79%,transparent 97%)}
+@media(min-aspect-ratio:11/10){
+.shore{bottom:34%}
+.mist{background:radial-gradient(ellipse 45% 28% at 20% 40%,#f2f7e6de,transparent),linear-gradient(#eef6ebda,transparent 22%)}
+.left{bottom:-4%;left:-10%;width:34%}
+.right{bottom:-7%;right:-9%;width:34%}
+}
+@media(max-aspect-ratio:11/10){
+#start{top:89.5%;left:46%}
+.mist{background:radial-gradient(ellipse 55% 18% at 19% 30%,#f4f7eded 15%,transparent)}
+.stone{min-height:44px}
+.rock{height:auto;top:50%;translate:0 -50%}
+}
+.mist{animation:drift 13s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(4%) scale(1.1);opacity:.79}}
+button.seal:focus-visible{box-shadow:inset 0 0 0 3px #002e23}
+.stone .token span{text-shadow:0 1px 3px #001b17,0 0 6px #001a19,0 0 9px #001a19}
+@media(max-aspect-ratio:11/10){
+#start{text-shadow:0 1px 4px #00382f,0 0 8px #00382f}
+}
+@media(prefers-reduced-motion:reduce){#ink,.mist{animation:none}}
+.stone .token{display:grid;place-items:center;position:absolute;inset:0;isolation:isolate}
+.house{position:absolute;inset:27% 6% 55% 73%;border-radius:50%}
+.house:hover,.house:focus-visible{background:radial-gradient(ellipse at 60% 70%,#ffdd8180,transparent 52%)}
+@media(max-aspect-ratio:11/10){.house{inset:31% 1% 55% 59%}}
+/* The walk */
+button:focus-visible{outline:none;text-shadow:0 0 3px white,0 0 7px white;color:#882917;filter:drop-shadow(0 0 3px #ffd66b)}
+button:is(.ahead,.stone,.dish,.cup,.door):focus-visible img,.house:focus-visible{filter:drop-shadow(0 0 2px white) drop-shadow(0 0 6px #ffda68) drop-shadow(0 0 5px #103c36)}
+button:is(.ahead,.stone):focus-visible span{color:white}
+.house:focus-visible{box-shadow:0 0 30px #ffdf86,inset 0 0 25px #fff6c9}
+.scene{height:100svh;min-height:690px;position:relative;overflow:hidden;isolation:isolate;font-size:clamp(19px,1.48vw,22px)}
+.scene img,.rain,.scene .water{position:absolute;pointer-events:none}
+.rain{inset:0;width:100%;height:100%}
+.pond{background:#d5e7de}
+.pond .water,.window .water{inset:0;mask:none}
+#back{position:absolute;top:4%;left:5%;min-height:44px;font-size:21px;z-index:3}
+h2{font-size:clamp(44px,4.4vw,78px);line-height:1;letter-spacing:.005em}
+article{position:absolute;width:min(36%,530px)}
+article p{margin:1em 0}
+article .hand{font-size:1.08em;line-height:1.44}
+.ground{width:126%;height:113%;left:-13%;top:18%}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 48% 48% at 70% 65%,#0a2024ef 20%,#12292ac7 55%,transparent 82%)}
+.subject{width:43%;height:73%;object-fit:contain;left:5%;bottom:10%;filter:drop-shadow(0 15px 16px #00191166)}
+.stop article{top:61%;translate:0 -50%;left:53%;color:#fffef0;text-shadow:0 2px 9px #001d1c}
+.stop .hand{color:#e0efc0}
+.ahead{position:absolute;top:4%;left:69%;width:clamp(140px,14vw,280px);aspect-ratio:2;color:white;font:38px Forum}
+.ahead img{inset:0;width:100%;height:100%;transition:transform .4s var(--settle)}
+.ahead span{position:relative;top:-6%;text-shadow:0 1px 6px black}
+.ahead:before{content:'';position:absolute;inset:25% -15% -10%;border:2px solid #f8ffec9e;border-radius:50%;box-shadow:0 0 0 9px #dffdeb35}
+.ahead .hand,.door .hand{position:absolute;right:108%;white-space:nowrap;top:28%;color:var(--ink);font-size:clamp(21px,1.7vw,28px);transform:rotate(-6deg)}
+.ahead:hover img{transform:translateY(-5px)}
+.ahead:hover{color:#fff5b2}
+.reverse .subject{left:52%}
+.reverse article{left:12%;top:60%}
+.reverse .shade{transform:scaleX(-1)}
+.reverse .ahead{left:33%}
+.s2 .subject,.s5 .subject{left:-3%;bottom:-3%;width:54%;height:91%}
+.s2 article,.s5 article{top:58%}
+.s3 .subject{top:-4%;left:55%;height:86%;width:48%}
+.s4 .subject{left:2%;bottom:1%;width:47%;height:82%}
+.s6 .subject{bottom:2%;height:94%}
+.s7 article{left:50%;top:63%}
+.s8 .subject{left:-2%;top:-1%;height:101%;width:49%;object-position:left top;mask-image:linear-gradient(#000 75%,transparent)}
+.s8 #back{color:white;text-shadow:0 1px 5px black}
+.door{position:absolute;right:0;top:0;width:38%;height:30%}
+.door img{width:176%;height:124%;right:-7%;top:-20%;mask-image:linear-gradient(#000 76%,transparent)}
+.door .hand{right:99%;top:23%}
+.today .distance{width:103%;left:-2%;top:4%;height:58%;mask-image:linear-gradient(transparent,#000 20%,#000 83%,transparent)}
+.today .water,.window .water{top:44%;mask-image:linear-gradient(transparent,#000 25%)}
+.today article{left:8%;bottom:5%;width:min(48%,605px);color:white;text-shadow:0 1px 6px #003429}
+.today .hand{color:white}
+.today .ahead{top:71%;left:72%}
+.today:before{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#103f3cf2 60%);z-index:0}
+.today .water{z-index:-1}
+.today #back{background:radial-gradient(ellipse,#eff8ec 14%,transparent 71%);width:12em;left:0}
+/* Looking out through the tea window */
+.window{position:absolute;inset:3% 29% 25% 5%;background:linear-gradient(#edf4e7,#c8e5db);overflow:hidden;box-shadow:0 0 0 12px #301809,0 0 0 15px #975c32}
+.window img{width:116%;height:70%;top:0;right:-5%;mask-image:linear-gradient(#000 78%,transparent)}
+.jamb{position:absolute;inset:0 auto 0 -2%;width:12%;border-right:18px solid #452814;box-shadow:7px 0 12px #29190852}
+.sill{position:absolute;inset:72% 0 0;border-top:6px solid #4b2712;box-shadow:inset 0 8px 2px #bc8953}
+.tea aside{position:absolute;right:0;inset-block:0;width:31%;border-left:1.5vw solid #482715;box-shadow:-9px 0 25px #3018085c}
+.tea aside:after{content:'';position:absolute;inset:66% 0 0;background:url(art/fern.webp) left bottom/cover no-repeat;opacity:.18;mask-image:linear-gradient(transparent,#000)}
+.tea article{top:26%;left:12%;width:76%;z-index:1}
+.tea #back{left:12%}
+.tea h2{font-size:clamp(42px,4vw,68px)}
+.cup{position:absolute;bottom:15%;width:min(17vw,30vh);aspect-ratio:1;transition:transform .6s var(--settle)}
+.c0{left:16%;rotate:-3deg}
+.c1{left:43%;bottom:11%}
+.cup img{inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 9px #150b08ad)}
+.cup .hand{position:absolute;top:102%;left:0;width:100%;font-size:1.24em;color:#fff7dd;text-shadow:0 2px 5px #241409}
+.cup:hover{transform:translateY(-5%)}
+.cup[aria-pressed=true]{transform:translateY(-26%) scale(1.14)}
+.cup[aria-pressed=true] img{filter:drop-shadow(0 38px 13px #150b086b)}
+/* A botanical work surface */
+.care{--landscape:url(art/shore.webp)}
+.care.ghost-print{background-size:cover,110% 40%,auto;background-repeat:no-repeat,no-repeat,repeat;background-position:center,center bottom,center;background-image:linear-gradient(#fafbf0ad,#f3f8e5e0 65%,#e7f2e2bf),var(--landscape),url(art/grain.webp)}
+.frond{width:33%;height:49%;right:-3%;top:-8%;transform:rotate(185deg);object-fit:contain}
+.care article{left:8%;top:33%;width:33%}
+.dish{position:absolute;right:5%;width:50%;height:52%;top:26%}
+.dish img{inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 23px 12px #223b2b4a)}
+.dish .hand{position:absolute;inset:103% 0 auto;font-size:1.35em;transform:rotate(-4deg)}
+.dish:hover img{transform:translateY(-4px)}
+.undo{color:var(--pine);font-size:.95em;min-height:44px}
+@media(max-aspect-ratio:11/10){
+.scene{min-height:790px;font-size:18px}
+#back{top:2%;left:6%;font-size:18px}
+.ground{top:23%;left:-64%;width:228%;height:110%}
+.stop article,.reverse article{top:48%;left:8%;width:84%;translate:none}
+.stop article p{margin:.78em 0}
+h2,.tea h2{font-size:clamp(36px,9.7vw,55px)}
+.shade,.reverse .shade{transform:none;background:linear-gradient(transparent 31%,#102827ea 51%,#172d2df5 92%,#152e2eab)}
+.stop .subject{width:80%;height:36%;top:9%;left:1%;object-position:center bottom}
+.reverse .subject{left:19%}
+.stop.s3 .subject{top:6%;left:16%;height:39%;width:86%}
+.stop.s8 .subject{top:1%;height:44%;width:66%;left:-1%;mask-image:linear-gradient(#000 80%,transparent)}
+.ahead,.reverse .ahead{width:24%;left:69%;top:3%;font-size:26px}
+.ahead .hand{font-size:17px;right:115%;top:19%}
+.door{width:50%;height:18%}
+.door .hand{font-size:16px;right:8%;top:92%}
+.today .distance{width:185%;left:-65%;top:12%;height:35%}
+.today article{top:48%;left:8%;width:84%}
+.today .ahead{top:87%;left:61%}
+.today .ahead .hand{color:white}
+.today .water{top:30%}
+.today #back{left:6%;width:auto;background:none}
+.tea aside{inset:63% 0 0;width:auto;border:0;border-top:10px solid #482715}
+.tea article{top:9%;left:7%;width:86%}
+.tea article p{margin:.55em 0}
+.tea #back{position:fixed;top:2%;left:4%;color:#fff9df;text-shadow:0 1px 5px #301907}
+.window{inset:9% 0 45% 0}
+.window img{width:167%;right:-14%}
+.jamb{top:8%;width:10%;border-width:8px}
+.sill{top:46%}
+.cup{width:min(31vw,17vh);bottom:45%}
+.cup .hand{font-size:20px}
+.c0{left:12%}
+.c1{left:57%}
+.care article{left:8%;width:84%;top:18%}
+.dish{top:49%;width:90%;right:5%;height:32%}
+.frond{width:49%;height:28%;top:-8%}
+.dish .hand{font-size:22px;top:108%;text-shadow:0 0 4px white}
+}
+.falling{position:absolute;width:clamp(23px,3.4vw,57px);translate:-50% -50%;filter:drop-shadow(2px 5px 2px #143d3759);transform:scaleY(.52)}
+.falling svg{display:block;width:100%}
+.stop .shade{mask-image:linear-gradient(transparent 22%,#000 43%)}
+.shade:after{content:'';position:absolute;inset:0;background:url(art/grain.webp);opacity:.57}
+.s8 #back{background:radial-gradient(ellipse,#1027269c,transparent 75%)}
+@media(min-aspect-ratio:11/10){
+ .today .ahead .hand{color:white}
+ .s3 article{top:65%}
+ .s1 article{top:62%}
+ .s5 .subject{left:-5%}
+ .s6 article{top:56%}
+ .s8 .door .hand{right:96%}
+}
+@media(max-aspect-ratio:11/10){
+ .stop.s3 .subject{top:10%;height:35%}
+ .stop.s8 #back{color:var(--ink);background:none;text-shadow:0 0 6px white}
+ .stop article .hand{margin:1.5em 0 0 8%;transform:rotate(-2deg)}
+ .stop.reverse article{left:12%;width:80%}
+ .stop.reverse article .hand{margin-left:-4%;margin-right:8%;transform:rotate(2deg)}
+ .stop.s2 article,.stop.s5 article{top:50%}
+ .stop.s4 .subject{left:12%;height:40%;top:8%}
+ .stop.s4 article{top:51%}
+ .stop.s7 article{left:10%;width:80%;top:49%}
+ .stop.s8 article{top:46%}
+ .stop.s6 .subject{height:38%;top:8%;left:12%}
+ .today:before{background:linear-gradient(transparent,#103f3cf2 29%)}
+}
+/* Marginal notes follow the available patch of slate. */
+@media(min-aspect-ratio:11/10){
+ .s0 article,.s4 article{left:54%;top:64%;width:34%}
+ .s1 article{left:9%;width:39%}
+ .s3 article{left:15%;width:32%}
+ .s6 article{left:9%;width:38%;top:61%}
+ .s7 article{left:53%;width:37%}
+ .stop .hand:not(em){transform:rotate(-2deg);margin-left:7%}
+ .reverse article .hand{margin-left:-5%;margin-right:9%;transform:rotate(2deg)}
+ .s2 article,.s5 article{left:54%;top:62%}
+ .s8 article{width:37%}
+ .s8 .door .hand{margin:0;transform:rotate(-4deg)}
+}
+@media(max-aspect-ratio:11/10){
+ .stop .ground{height:97%;top:26%;left:-51%;width:202%}
+ .stop .shade{background:linear-gradient(transparent 35%,#102827e3 49%,#122628e6 78%,#1028272b 98%)}
+ .stop article p{font-size:clamp(18px,2.25svh,21px)}
+ .stop article .hand{font-size:clamp(19px,2.4svh,24px)}
+ .s8 .door .hand{color:#0d312e;text-shadow:0 0 4px white,0 0 7px white}
+ .stop.s8 .subject{object-position:left top;top:12%;height:34%}
+ .stop.s8 article{top:48%}
+ .stop.s3 .subject{top:12%;height:34%}
+ .tea article p{font-size:18px}
+ .care article{top:17%}
+ .care article p{margin:.8em 0}
+}
+@media(max-width:355px){
+ .scene{min-height:840px}
+ .stop article p,.stop article .hand{font-size:17px}
+ .dish{top:53%}
+}
+.cup:before,.cup:after{content:'';position:absolute;width:10%;height:60%;bottom:70%;left:43%;border-radius:50%;border-left:5px solid #fff;filter:blur(4px);transform-origin:bottom;animation:vapour 4s ease-in-out infinite;pointer-events:none}
+.cup:after{left:58%;animation-delay:-2.5s}
+@keyframes vapour{0%{opacity:0;transform:scaleY(.35)}45%{opacity:.65}100%{opacity:0;transform:translate(8%,-55%) rotate(-12deg)}}
+.house:focus-visible{box-shadow:none;filter:none;background:radial-gradient(ellipse at 60% 70%,#ffea86d9,transparent 55%)}
+.house:focus-visible:after{content:'';position:absolute;inset:42% 23% 5% 43%;box-shadow:0 0 12px 4px #ffe898,0 0 24px #fff6ac,inset 0 0 12px #fff1ad}
+@media(prefers-reduced-motion:reduce){.cup:before,.cup:after{display:none}}
+.spray{position:absolute;width:4px;height:8px;background:white;border-radius:60%;box-shadow:0 0 6px #ebffff;pointer-events:none}
+
+#back,#start,.undo,nav button{min-height:52px}
+#back,.undo{font-weight:600}
+#start:hover,#start:focus-visible{transform:rotate(-3deg) scale(1.05)}
+main:has(#start:is(:hover,:focus-visible)) .stone:first-child .rock{transform:translateY(-8%);filter:drop-shadow(0 2px 8px #ffe08a)}
+@media(min-aspect-ratio:11/10){#start{left:12%;top:76%}}
+@media(max-aspect-ratio:11/10){.ahead .hand{font-size:18px}}
+
+nav button,#back,.undo{font-weight:600;font-size:max(20px,1em)}
+header p{font-size:clamp(20px,1.63vw,29px)}
+.scene article p,.stop article p,.tea article p,.care article p {font-size:max(20px,1em);-webkit-text-stroke:.012em}
+header p strong,.stone .token span{font-weight:600}
+.seen .token span{transition:none}
+main:has(~ #page:not([hidden])) .mist{animation-play-state:paused}
+@media(max-aspect-ratio:11/10){
+ nav{padding:1.6vh 4vw}
+ nav button{gap:.25em}
+ nav svg{width:1.25em}
+ header p,.scene article p,.stop article p,.tea article p,.care article p{font-size:20px;line-height:1.3}
+}
+main.returned :is(header,.stone,.shore){animation:none}
+h1,h2,.stone .token span,.ahead span{-webkit-text-stroke:.028em}
+.today .ahead .hand{background:#113f3a;color:#fffce3;padding:.2em .45em}
+.ahead span{font-weight:600}
+
+#page .scene #back{position:absolute;inset:3% auto auto 4%;z-index:6;width:auto;min-height:57px;padding:10px 22px 10px 39px;font:600 21px Crimson;color:#eff6ed;text-shadow:none;background:radial-gradient(ellipse 5px 9px at 20px 45%,#b7d6c8 90%,transparent),radial-gradient(ellipse 4px 7px at 27px 54%,#b7d6c8 90%,transparent),repeating-linear-gradient(165deg,#ffffff06 0 2px,transparent 2px 6px),#103f3c;border-radius:19px 9px 26px 12px/12px 23px 12px 21px;box-shadow:inset 0 3px #ffffff33,0 4px #082a29,0 8px 10px #07252244}
+#page .scene #back:hover{background-color:#235e55}
+body button:hover{filter:saturate(1.25) brightness(1.06)}
+body button:focus-visible{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #103f3c)}
+body button:active{filter:brightness(.81) saturate(1.4);translate:0 3px}
+body .house:active{background:radial-gradient(ellipse,#ffcd58aa,transparent 70%)}

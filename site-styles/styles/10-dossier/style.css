@@ -1,0 +1,16 @@
+@import url(material.css);
+:root { --ground: #4a2a1c; --ink: #fff0d2; --soft: #e8cda6; --accent: #a1261b; --accent-ink: #fff2cf; --second: #e2aa57; --second-ink: #261e18; --card: #fff2cf; --card-ink: #261e18; --field: #fff2cf; --field-ink: #173852; --body: 'Courier Prime', monospace; --display: 'Special Elite', monospace; --display-weight: 400; --round: 2px; --lift: var(--leaf); --focus: #ffd45c; }
+body { background: radial-gradient(ellipse at 24% 0, #ffcf8052, #0000 48%), radial-gradient(ellipse at 50% 30%, #0000 40%, #160803b0), repeating-linear-gradient(2deg, #2b130a30 0 2px, #0000 2px 9px, #7a462a26 9px 11px, #0000 11px 23px), #512e1e; background-attachment: fixed; }
+h1.k-title { font-family: 'Alfa Slab One'; } .k-card { rotate: -.7deg; background-image: linear-gradient(110deg, #fff9df, #0000 55%, #99530826); --ink: #261e18; }
+/* A strip of labelling tape, punched white. */
+.k-button:not(.k-second), .k-choice label:has(:checked), .k-menu [aria-current] { border-radius: 3px; background: linear-gradient(#c13a2d, #a1261b 40%, #8a1c13); text-shadow: 0 1px 1px #4b0a05, 0 0 1px #fff; box-shadow: inset 0 1px #ff9a8c88, var(--leaf); }
+/* The tab of a manila folder. */
+.k-button.k-second, .k-home, .k-choice label { background: linear-gradient(#f0c277, #dca04b); color: #261e18; border-radius: 14px 14px 2px 2px; box-shadow: inset 0 2px #ffe2a8, 2px 4px 7px #210d0488; } .k-choice label:has(:checked) { border-radius: 14px 14px 2px 2px; color: #fff2cf; }
+.k-home { font-family: 'Special Elite'; }
+.k-field :is(input, textarea, select) { font: 700 1.5em/1 Caveat; box-shadow: var(--leaf); } .k-check input { border-radius: 2px; background: #fff2cf; box-shadow: var(--leaf); color: #a1261b; } .k-check input:checked { background: #fff2cf; }
+.k-switch input { background: #1f110a; box-shadow: inset 0 3px 5px #000, 0 1px #8b5a3c; } .k-switch input::after { background: radial-gradient(circle at 35% 28%, #ffe9b8, #c98f3c 50%, #6f431a); } .k-badge { background: #fff2cf; color: #a1261b; font-family: 'Special Elite'; }
+.k-slider input { --track: 42px; height: 78px; }
+.k-slider input::-webkit-slider-runnable-track { height: 42px; border-radius: 3px; background: repeating-linear-gradient(90deg, #261e18 0 2px, #0000 2px 5%) 0 0/100% 40% no-repeat, linear-gradient(#f3cf82, #dca75a); box-shadow: var(--leaf); }
+.k-slider input::-webkit-slider-thumb { width: 30px; height: 66px; border-radius: 6px; margin-top: -12px; background: linear-gradient(100deg, #6b747a, #f4f6f5 30%, #8d969b 52%, #dfe4e4 78%, #5e676c); box-shadow: inset 0 0 0 2px #3d4448, 3px 8px 9px #150703aa; }
+.k-slider input::-moz-range-track { height: 42px; border-radius: 3px; background: repeating-linear-gradient(90deg, #261e18 0 2px, #0000 2px 5%) 0 0/100% 40% no-repeat, linear-gradient(#f3cf82, #dca75a); box-shadow: var(--leaf); }
+.k-slider input::-moz-range-thumb { width: 30px; height: 66px; border-radius: 6px; background: linear-gradient(100deg, #6b747a, #f4f6f5 30%, #8d969b 52%, #dfe4e4 78%, #5e676c); box-shadow: inset 0 0 0 2px #3d4448, 3px 8px 9px #150703aa; }

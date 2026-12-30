@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mochi Toy Hospital</title>
+<link rel="stylesheet" href="material.css">
+<link rel="stylesheet" href="style.css">
+<svg class="defs" aria-hidden="true"><defs>
+<filter id="puff" x="-30%" y="-40%" width="160%" height="190%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+<feSpecularLighting in="blur" surfaceScale="13" specularConstant=".8" specularExponent="13" lighting-color="#fffadf" result="light"><feDistantLight azimuth="228" elevation="51"/></feSpecularLighting>
+<feComposite in="light" in2="SourceAlpha" operator="in" result="shine"/>
+<feComposite in="SourceGraphic" in2="shine" operator="arithmetic" k2="1" k3="1"/>
+</filter>
+<symbol id="heart" viewBox="0 0 80 76"><path d="M40 70C33 70 3 49 3 26C3 4 27 -3 40 14C53 -3 77 4 77 26C77 49 47 70 40 70Z"/></symbol>
+</defs></svg>
+<main>
+<section id="lobby" aria-label="Waiting room">
+<div class="bench"></div><div class="lip"></div>
+<div class="decor"></div>
+<h1><span>Mochi</span> <b class="icing">Toy hospital</b></h1>
+<div class="hint">Pick a patient!</div>
+<div id="patients"></div>
+</section>
+<section id="room" hidden></section>
+</main>
+<script src="script.js"></script>
+</html>

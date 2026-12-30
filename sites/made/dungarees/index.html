@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dungarees · Saturday drawing club</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="routes.js"></script>
+<script defer src="controls.js"></script>
+<script defer src="parts.js"></script>
+<script defer src="site.js"></script>
+<body class="paper">
+<header><a class="brand k-title pressed wax" data-home href="#home">Dungarees</a>
+<nav class="k-menu" aria-label="Club"><a href="#saturday">Saturdays</a><a href="#gallery">Gallery</a><a href="#game">Drawing game</a><a href="#prices">Prices</a></nav>
+<a class="k-button join" href="#visit">Come along</a></header>
+<main>
+<section id="home">
+<div class="garden" aria-hidden="true"></div>
+<div class="intro">
+<h1 class="k-title" aria-label="Dungarees"><canvas data-art="name"></canvas></h1>
+<p class="k-lead">A Saturday drawing club for grown-ups<br> who stopped drawing when they were nine.</p>
+<a class="k-button play" href="#game">Have a go</a>
+</div></section>
+<section id="saturday" class="spread">
+<div><h2 class="k-title">On a Saturday</h2><canvas data-art="mug" aria-hidden="true"></canvas></div>
+<div class="morning">
+<p><b>10 am</b>Find a seat and pour a brew. We put paper, pencils and a big tin of crayons on every table.</p>
+<p><b>10.15 am</b>Draw your mug without looking down. Swap the drawing with a neighbour and give their mug a face.</p>
+<p><b>10.30 am</b>Pick something from the middle of the table. Draw it three ways, including once with your other hand.</p>
+<p><b>11.45 am</b>Show the table a favourite bit if you like. We pack up at noon and you take every sheet home.</p>
+</div></section>
+<section id="gallery"><h2 class="k-title">From the club table</h2><p>Pick a drawing to see what started it.</p><div class="wall"></div></section>
+<section id="game" class="spread">
+<div><h2 class="k-title">Finish the squiggle</h2><p>What do you see in the line? Pick a colour and draw the rest.</p>
+<fieldset class="k-choice"><legend>Crayons</legend><div id="colours"></div></fieldset>
+<p id="storage">Your drawing stays in this browser.</p></div>
+<div><div class="sheet"><canvas id="pad" width="1000" height="740" tabindex="0" aria-label="Drawing paper. Move with arrow keys. Press space to start or stop drawing."></canvas><i hidden></i></div>
+<div class="k-row"><button class="k-button k-second" id="undo">Undo</button><button class="k-button k-second" id="next">New squiggle</button><button class="k-button" id="save">Save picture</button></div></div></section>
+<section id="prices"><h2 class="k-title">What it costs</h2>
+<div class="rates"><p><strong>£8</strong>for the morning</p><p><strong>£4</strong>if money’s tight</p></div>
+<p>Choose your rate at the door. Both cover materials, tea and biscuits.</p></section>
+<section id="visit"><canvas data-art="flower" aria-hidden="true"></canvas><div><h2 class="k-title">Come along</h2><p>Every Saturday, 10 am to noon<br>The Garden Room, 14 Fern Lane<br>Bristol BS3 1AA</p><p>Come on your own or bring a friend. Just walk in and pay by cash or card.</p><button id="calendar" class="k-button">Add Saturday to calendar</button></div><canvas data-art="bird" aria-hidden="true"></canvas></section>
+</main></body></html>

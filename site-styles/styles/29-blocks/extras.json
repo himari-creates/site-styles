@@ -1,0 +1,156 @@
+{
+ "how": "Everything stands on a floor of real 3D blocks with real shadows. style.js builds it behind the page. Loose `h1.k-title` and `h2.k-title` are built from blocks and fall into place; press one and it gets knocked over, then tidies itself up. Keep those headings to one, two or three short words. Longer ones go in a card, or get `data-plain` and a slab of their own. Set how one arrives with `data-move`: drop, rain, flip, slide, spin or pop. The floor keeps still by default. Set `data-floor` on a section only where there's room around the parts: swell, city, ripple, flip, pieces, stairs, maze. Nothing is ever printed straight on the floor: words go on a slab, and loose ones are given one. So plan a few good slabs and put a heading, its reading and its button on the same one, not three little slabs in a pile. The floor itself is for block words, pictures and scenes. `data-piece=\"1\"` to `6` colours any button, card, badge or heading. On html: `data-palette` is Toybox, Rumpus, Lido, Arcade, Lolly, Console, Allotment or Biscuit, `data-night=\"true\"` turns the lights out, `data-face` is smooth, cut, dimple or 8-bit, `data-size` is the size of a floor block in pixels, `data-nav` is munch, tower or cube. Never ship the Toybox yellow by habit. Mix this site's own colours from its subject: `Blocks.palette(\"Harbour\", \"#floor\", [six hex colours])`, then `data-palette=\"Harbour\"` on the section inside main, and the whole window changes with it. Pages can differ. Give the front page or one inner page a word built from blocks. `Blocks.set({ palette, night, face, size, nav })` changes any of them live. `Blocks.cluster(element).set(\"New words\")` rebuilds a heading, picture or chart from the blocks already there. `.play(\"rain\")` drops it in again and `.knock(x, y)` topples it. `news(\"Saved.\")` drops a brick with the words on it. `Blocks.wipe(action, \"stack\")` covers the window in falling blocks, runs action, then clears; kinds are stack, flip, spiral and shutter. Save that for winning, losing or starting something, never for ordinary links. Draw this site’s own things as pictures with digits and dots, at least 9 by 9, and make one of them enormous with `style=\"--cell:44\"`. The samples below show what blocks can do. They are not content. Don't ship the sample words or pictures, the munching menu, or the arcade games unless somebody asks for them by name. Invent this site's own: its menu made of blocks that mean something here, its own objects, and if it has a game, a new one about the subject, built with `Blocks.scene`. Never remake a famous game.",
+ "root": "data-palette=\"Toybox\"",
+ "parts": [
+  {
+   "name": "Colours",
+   "note": "Eight sets, or mix your own from seven colours. Labels stay readable by themselves.",
+   "html": "<script>Blocks.palette('Harbour', '#9fc7c1', ['#17324d', '#e4572e', '#f3eee2', '#f2b134', '#3f7d6e', '#8c3b4a']); Blocks.set({ palette: 'Harbour' })</script>",
+   "show": "<div id=\"sets\"></div>"
+  },
+  {
+   "name": "Menus",
+   "note": "Three to look at: a creature that eats its way to the page you’re on, a tower up the side, and a cube that drops a big menu. Set data-nav to munch, tower or cube. Better still, build one from this site’s own blocks.",
+   "html": "<nav class=\"k-nav\" aria-label=\"Main\"><a data-brand href=\"#\">Blocks</a><a href=\"#one\">Shop</a><a href=\"#two\">Build</a><a href=\"#three\">Play</a><a href=\"#four\">Find us</a></nav>",
+   "show": "<div class=\"k-choice\" id=\"navs\"><div><label><input type=\"radio\" name=\"nav\" value=\"munch\" checked>Creature</label><label><input type=\"radio\" name=\"nav\" value=\"tower\">Tower</label><label><input type=\"radio\" name=\"nav\" value=\"cube\">Cube</label></div></div>"
+  },
+  {
+   "name": "Pictures",
+   "note": "Draw anything on squares. Digits are colours, dots are gaps, slashes start a row. Several drawings, split by commas, shuffle from one to the next.",
+   "wide": true,
+   "html": "<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px\"><div data-picture=\"heart,star,bolt\" data-move=\"rain\"></div><div data-picture=\"head,grump,cat\" data-move=\"flip\"></div><div data-picture=\"house,boat,cup,key\" data-move=\"drop\"></div></div>"
+  },
+  {
+   "name": "Chart",
+   "note": "One block is one thing. The bars fall into place.",
+   "html": "<article class=\"k-card\"><div data-chart=\"3,5,2,8,6\" data-rows=\"8\" style=\"--cell:26\" role=\"img\" aria-label=\"Sold each day\"></div><div class=\"chart-days\" style=\"--bars:5;--cell:26\"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div></article>"
+  },
+  {
+   "name": "Your own scene",
+   "note": "Real blocks, placed by you: middle, then size, then colour. Add corner: true for a view from above, and point(event) to find where somebody pressed. This is how to build an object or a new game.",
+   "html": "<div id=\"mill\" role=\"img\" aria-label=\"A windmill\"></div>\n<script>\nconst mill = Blocks.scene(document.querySelector('#mill'), { width: 420, height: 400, draw(block, t) {\n  for (let i = 0; i < 6; i++) block(210, 370 - i * 36, 22, 128 - i * 11, 34, 44, i % 2 ? 'slab' : 2);\n  block(210, 150, 26, 84, 40, 60, 1);\n  for (let k = 0; k < 4; k++) for (let n = 1; n < 5; n++) {\n    const a = t * .7 + k * Math.PI / 2 + .4, r = 12 + n * 30;\n    block(210 + Math.cos(a) * r, 150 + Math.sin(a) * r, 78, 27, 27, 16, n % 2 ? 'slab' : 4, { turn: [0, 0, a] });\n  }\n  block(210, 150, 84, 34, 34, 30, 6);\n} });\n</script>",
+   "show": "<div id=\"mill\" role=\"img\" aria-label=\"A windmill\" style=\"width:100%;max-width:460px;margin:auto\"></div>"
+  },
+  {
+   "name": "Cube",
+   "note": "Four sides to drag round. Each child is a side.",
+   "html": "<div class=\"k-cube\" aria-label=\"Four steps\"><article><b>1</b><h3>Pick a colour</h3><p>Any six will do.</p></article><article><b>2</b><h3>Tip them out</h3><p>Carpet is best.</p></article><article><b>3</b><h3>Build upwards</h3><p>Wide at the bottom.</p></article><article><b>4</b><h3>Knock it down</h3><p>This is the good bit.</p></article></div>"
+  },
+  {
+   "name": "Meter, rating and counter",
+   "note": "element.fill(70) moves the meter. A full one clears.",
+   "html": "<article class=\"k-card k-stack\"><div data-meter=\"60\" aria-label=\"Packed\"></div><div class=\"stars\" role=\"radiogroup\" aria-label=\"How was it?\"><label><input type=\"radio\" name=\"r\" aria-label=\"5\"></label><label><input type=\"radio\" name=\"r\" aria-label=\"4\"></label><label><input type=\"radio\" name=\"r\" aria-label=\"3\" checked></label><label><input type=\"radio\" name=\"r\" aria-label=\"2\"></label><label><input type=\"radio\" name=\"r\" aria-label=\"1\"></label></div><div class=\"count\" data-count><button type=\"button\" class=\"k-button k-second\" aria-label=\"Fewer\">&minus;</button><input type=\"number\" value=\"4\" min=\"1\" max=\"20\" aria-label=\"How many\"><button type=\"button\" class=\"k-button k-second\" aria-label=\"More\">+</button></div></article>"
+  },
+  {
+   "name": "Faces and loaders",
+   "note": "Every name gets its own face.",
+   "html": "<article class=\"k-card k-stack\"><div class=\"k-row\"><span data-avatar=\"Ada\"></span><span data-avatar=\"Boris\"></span><span data-avatar=\"Chidi\"></span><span data-avatar=\"Dot\"></span></div><div class=\"k-row\" style=\"gap:28px 44px\"><div class=\"loader load-roll\" role=\"img\" aria-label=\"Loading\"><i></i></div><div class=\"loader load-stack\" role=\"img\" aria-label=\"Loading\"><i></i><i></i><i></i><i></i></div><div class=\"loader load-munch\" role=\"img\" aria-label=\"Loading\"><i></i><i></i></div><div class=\"loader load-swap\" role=\"img\" aria-label=\"Loading\"><i></i><i></i><i></i></div></div></article>"
+  },
+  {
+   "name": "Arcade",
+   "note": "Samples of what a scene can do. A site should invent its own.",
+   "wide": true,
+   "html": "<div class=\"k-card\"><div data-arcade=\"stack,munch,wobble\"></div></div>"
+  }
+ ],
+ "script": "const sets = document.querySelector('#sets'); sets.className = 'sheet-sets';\nfor (const n of Blocks.palettes) { const b = document.createElement('button'); b.type = 'button'; b.className = 'sheet-set'; b.setAttribute('aria-pressed', n === 'Toybox'); const v = Blocks.colours(n); b.innerHTML = '<span>' + v.map((c) => '<i style=\"background:' + c + '\"></i>').join('') + '</span>' + n; b.onclick = () => { Blocks.set({ palette: n }); for (const o of sets.children) o.setAttribute('aria-pressed', o === b); }; sets.append(b); }\ndocument.querySelector('#navs').onchange = (e) => Blocks.set({ nav: e.target.value });\nconst mill = Blocks.scene(document.querySelector('#mill'), { width: 420, height: 400, draw(block, t) {\n  for (let i = 0; i < 6; i++) block(210, 370 - i * 36, 22, 128 - i * 11, 34, 44, i % 2 ? 'slab' : 2);\n  block(210, 150, 26, 84, 40, 60, 1);\n  for (let k = 0; k < 4; k++) for (let n = 1; n < 5; n++) {\n    const a = t * .7 + k * Math.PI / 2 + .4, r = 12 + n * 30;\n    block(210 + Math.cos(a) * r, 150 + Math.sin(a) * r, 78, 27, 27, 16, n % 2 ? 'slab' : 4, { turn: [0, 0, a] });\n  }\n  block(210, 150, 84, 34, 34, 30, 6);\n} });",
+ "groups": [
+  {
+   "title": "Look",
+   "id": "look",
+   "move": "slide",
+   "parts": [
+    [
+     "Colours",
+     7
+    ],
+    [
+     "Menus",
+     5
+    ]
+   ]
+  },
+  {
+   "title": "Parts",
+   "id": "parts",
+   "move": "drop",
+   "parts": [
+    [
+     "Actions",
+     4
+    ],
+    [
+     "Way home",
+     4
+    ],
+    [
+     "Switch and tick",
+     4
+    ],
+    [
+     "Field",
+     6
+    ],
+    [
+     "Choice",
+     6
+    ],
+    [
+     "Slider",
+     4
+    ],
+    [
+     "Card",
+     4
+    ],
+    [
+     "Fold",
+     4
+    ]
+   ]
+  },
+  {
+   "title": "Pictures",
+   "id": "pictures",
+   "move": "flip",
+   "parts": [
+    [
+     "Pictures",
+     12
+    ],
+    [
+     "Chart",
+     6
+    ],
+    [
+     "Cube",
+     6
+    ],
+    [
+     "Your own scene",
+     6
+    ],
+    [
+     "Faces and loaders",
+     6
+    ],
+    [
+     "Meter, rating and counter",
+     12
+    ]
+   ]
+  },
+  {
+   "title": "Play",
+   "id": "play",
+   "move": "rain",
+   "parts": [
+    [
+     "Arcade",
+     12
+    ]
+   ]
+  }
+ ],
+ "nav": "<nav class=\"k-nav\" aria-label=\"Kit\"><a data-brand href=\"#top\">Blocks</a><a href=\"#look\">Look</a><a href=\"#parts\">Parts</a><a href=\"#pictures\">Pictures</a><a href=\"#play\">Play</a></nav>"
+}

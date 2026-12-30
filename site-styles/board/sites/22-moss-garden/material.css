@@ -1,0 +1,33 @@
+/* Rain-washed pigments and the vermilion of a maker's seal. */
+:root{--ink:#103f3c;--pine:#235e55;--fog:#eff6ed;--celadon:#b7d6c8;--seal:#a83e29;--settle:cubic-bezier(.22,.74,.21,1)}
+/* Inscription cut with a fine nib. */
+@font-face{font-family:Forum;src:url(art/forum.ttf)}
+/* Soft book face for field observations. */
+@font-face{font-family:Crimson;src:url(art/crimsonpro.ttf)}
+/* Pencil marks in the margin. */
+@font-face{font-family:Kalam;src:url(art/kalam.ttf)}
+/* Watercolour paper with uneven sizing. */
+.paper{background:radial-gradient(ellipse at 20% 80%,#cce2d488,transparent 52%),url(art/grain.webp),#f6f8ed;color:var(--ink)}
+/* Glazed pond with submerged bands of reflected sky. */
+.water{background:url(art/pond.webp) center/cover,linear-gradient(#d3e7dd,#73aca1 58%,#24665f)}
+/* Pencil lettering darkened by damp. */
+.hand{font-family:Kalam,cursive;color:var(--ink)}
+/* Chipped cinnabar stamp. */
+.seal{background:var(--seal);color:#fff5dc;clip-path:polygon(1% 2%,45% 0,49% 3%,98% 1%,100% 60%,97% 66%,99% 98%,72% 100%,69% 97%,1% 99%,3% 78%,0 72%)}
+/* Small wet highlights and a pool of shadow under slate. */
+.slate{filter:drop-shadow(0 3px 1px #123e38a8) drop-shadow(0 8px 6px #163c3540)}
+/* Sweep the bristle canvas from its first mark to its last. */
+@property --angle{syntax:'<angle>';inherits:false;initial-value:360deg}
+.brush-ring{mask-image:conic-gradient(#000 var(--angle),transparent var(--angle));animation:brush 1.35s var(--settle)}
+@keyframes brush{from{--angle:0deg}}
+/* Supply --landscape with a transparent painting to bleed through the paper. */
+.ghost-print{background-image:linear-gradient(#f7f9eeef,#e8f2e4c9),var(--landscape),url(art/grain.webp);background-size:cover,cover,auto;background-position:center}
+/* Slate made dark enough to take chalk, with a wet edge. */
+.wet-slate{filter:brightness(.62) saturate(.83) drop-shadow(0 12px 10px #002c2db0)}
+/* Small highlights follow the silhouette of a keyboard-selected object. */
+.lit-edge{filter:drop-shadow(0 0 2px white) drop-shadow(0 0 5px #fff8bc) drop-shadow(0 0 8px #173a32)}
+/* Quarter-sawn timber in the shade. */
+.cedar{background-color:#603b27;background-image:linear-gradient(#241307bf,transparent 30%,#2c120a55),url(art/wood.webp);background-size:100% 100%,cover}
+/* Oiled paper between dark timber muntins. */
+.shoji{background:repeating-linear-gradient(90deg,#422516 0 5px,transparent 5px 58px),repeating-linear-gradient(#56321b 0 5px,transparent 5px 82px),url(art/grain.webp),linear-gradient(105deg,#a47543,#ffedbb,#dfb97f);box-shadow:inset 0 0 44px #47201399}
+@media(prefers-reduced-motion:reduce){.brush-ring{animation:none}}

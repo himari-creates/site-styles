@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- A plain page to start from. Every setting is on the next line: open Settings in index.html, copy yours and paste them here. -->
+<html lang="en" data-palette="Lido" data-nav="munch" data-floor="mixed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your name here</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/blockhead.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main" data-flat>
+    <a class="brand brick" data-piece="1" href="#top">Your name</a>
+    <ul>
+      <li><a href="#what">What</a></li>
+      <li><a href="#numbers">Numbers</a></li>
+      <li><a href="#break">Break</a></li>
+      <li><a href="#hello">Hello</a></li>
+    </ul>
+  </nav>
+  <main>
+    <header class="hero" id="top" data-floor="swell">
+      <h1 data-blocks data-fit data-move="drop">Hi there</h1>
+      <div class="row between">
+        <div class="panel" style="max-width:32rem"><p class="lead">Say what you do in one sentence. Two if it's complicated.</p></div>
+        <a class="btn big" data-piece="1" href="#hello">Get in touch</a>
+      </div>
+    </header>
+    <section id="what" data-floor="city">
+      <h2 data-blocks data-move="slide">What we do</h2>
+      <div class="grid">
+        <article class="panel stack"><div data-picture="house" data-move="rain"></div><h3>The first thing</h3><p>A sentence about it.</p></article>
+        <article class="panel stack"><div data-picture="cup" data-move="flip"></div><h3>The second thing</h3><p>A sentence about it.</p></article>
+        <article class="panel stack"><div data-picture="star" data-move="spin"></div><h3>The third thing</h3><p>A sentence about it.</p></article>
+      </div>
+    </section>
+    <section id="numbers" data-floor="stairs">
+      <h2 data-blocks data-move="drop">Numbers</h2>
+      <div class="panel stack"><p class="lead">What this chart shows, in words.</p><div data-chart="2,3,3,5,6,8" data-rows="8" role="img" aria-label="Describe the chart here"></div></div>
+    </section>
+    <section id="break" data-floor="maze">
+      <h2 data-blocks data-move="rain">Tea break</h2>
+      <div class="panel"><div data-arcade="wobble"></div></div>
+    </section>
+    <footer id="hello" data-floor="ripple">
+      <h2 data-blocks data-move="pop">Say hello</h2>
+      <form class="panel stack" style="max-width:34rem;justify-items:stretch" data-thanks="Connect this form first: remove data-thanks and add an action.">
+        <label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
+        <label class="field">Message<textarea name="message"></textarea></label>
+        <button class="btn" data-piece="1">Send it</button>
+      </form>
+    </footer>
+  </main>
+  <script src="js/colour.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/blockhead.js"></script>
+  <script src="js/arcade.js"></script>
+</body>
+</html>

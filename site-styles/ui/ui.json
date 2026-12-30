@@ -1,0 +1,320 @@
+{
+ "shapes": [
+  [
+   "One long page",
+   "Everything on one page in stretches of different kinds. The menu jumps to them and stays in view."
+  ],
+  [
+   "A front page and rooms",
+   "A front page and a few real pages. The same menu is on all of them."
+  ],
+  [
+   "One window",
+   "It all happens on one screen, like an app. Panels change, the page doesn’t."
+  ],
+  [
+   "A page with things that open",
+   "One page of entries. Each opens over it and closes back to the same place."
+  ],
+  [
+   "Two panes",
+   "A list or a tool on one side that never leaves, and whatever is open on the other."
+  ]
+ ],
+ "examples": [
+  {
+   "name": "Bar across the top",
+   "kind": "Ways round",
+   "use": "Several places people hop between. Stays put while the page moves. The name goes home.",
+   "html": "<nav class=\"u-bar k-card\" aria-label=\"Main\"><a class=\"u-name\" href=\"#\">Harbour Street</a><div class=\"k-menu\"><a href=\"#\" aria-current=page>Today</a><a href=\"#\">Boats</a><a href=\"#\">Tides</a><a href=\"#\">Visit</a></div><button class=\"k-button\">Book</button></nav>",
+   "source": "wet-paint, violet-is-late"
+  },
+  {
+   "name": "Shelf in the middle",
+   "kind": "Ways round",
+   "use": "A long page with chapters. Only as wide as its places, so the scene shows on both sides.",
+   "html": "<nav class=\"u-shelf k-card\" aria-label=\"Main\"><div class=\"k-menu\"><a href=\"#\" aria-current=page>Door</a><a href=\"#\">Hour</a><a href=\"#\">Letter</a><a href=\"#\">Organ</a><a href=\"#\">Leave</a></div></nav>",
+   "source": "linger"
+  },
+  {
+   "name": "Tabs along the foot",
+   "kind": "Ways round",
+   "use": "Things people switch between all day. Tabs share the width and the open one stands taller.",
+   "html": "<nav class=\"u-tabs\" aria-label=\"Main\"><a class=\"k-card\" href=\"#\">Start</a><a class=\"k-card\" href=\"#\" aria-current=page>Sketches</a><a class=\"k-card\" href=\"#\">Postcards</a><a class=\"k-card\" href=\"#\">Game</a><a class=\"k-card\" href=\"#\">Questions</a></nav>",
+   "source": "one-pencil"
+  },
+  {
+   "name": "Rail down the side",
+   "kind": "Ways round",
+   "use": "A tool or a big collection. Places stack up one side and the main action sits at the bottom of it.",
+   "html": "<div class=\"u-railed\"><nav class=\"u-rail k-card\" aria-label=\"Main\"><a class=\"u-name\" href=\"#\">Seed room</a><div class=\"k-menu\"><a href=\"#\" aria-current=page>Beds</a><a href=\"#\">Seeds</a><a href=\"#\">Weather</a><a href=\"#\">People</a></div><button class=\"k-button\">Add a packet</button></nav><div class=\"u-pane\"><h2 class=\"k-title\">Beds</h2><p class=\"k-lead\">Eleven planted, four resting.</p><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></div></div>",
+   "source": "blockhead tower"
+  },
+  {
+   "name": "One corner button",
+   "kind": "Ways round",
+   "use": "The scene is the point. One big object in a corner opens every place at once.",
+   "html": "<details class=\"u-corner\" open><summary class=\"k-button\">Menu</summary><nav class=\"k-card\" aria-label=\"Main\"><a href=\"#\">Breakfast</a><a href=\"#\">Lunch</a><a href=\"#\">Pudding</a><a href=\"#\">Find us</a></nav></details>",
+   "source": "dont-eat-the-menu"
+  },
+  {
+   "name": "The front page is the menu",
+   "kind": "Ways round",
+   "use": "Few places, each worth a big entrance. Names in enormous type, each with a few words of what is behind it.",
+   "html": "<nav class=\"u-index\" aria-label=\"Main\"><a href=\"#\"><b class=\"k-title\">Rooms</b><span>Nine, all with a bath</span></a><a href=\"#\"><b class=\"k-title\">Supper</b><span>Tonight it’s mussels</span></a><a href=\"#\"><b class=\"k-title\">River</b><span>Boats from seven</span></a><a href=\"#\"><b class=\"k-title\">Stay</b><span>From two nights</span></a></nav>",
+   "source": "stained-glass"
+  },
+  {
+   "name": "Dock along the foot",
+   "kind": "Ways round",
+   "use": "A place people play with for a while. Small tiles float at the bottom of the window, each with a drawing and a name, and the name of the place is in the scene.",
+   "html": "<nav class=\"u-dock k-card\" aria-label=\"Main\"><a href=\"#\" aria-current=page><i><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></i>Pool</a><a href=\"#\"><i><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></i>Animals</a><a href=\"#\"><i><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></i>Tides</a><a href=\"#\"><i><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></i>Visit</a></nav>",
+   "source": "lovely-out"
+  },
+  {
+   "name": "Name in the middle",
+   "kind": "Ways round",
+   "use": "A name worth looking at, with a couple of places on each side of it. Nothing else up there.",
+   "html": "<nav class=\"u-middle\" aria-label=\"Main\"><div><a href=\"#\" aria-current=\"page\">Baths</a><a href=\"#\">First time</a></div><a class=\"u-name\" href=\"#\">Stillwater</a><div><a href=\"#\">Hours</a><a href=\"#\">Reserve</a></div></nav>",
+   "source": "linger"
+  },
+  {
+   "name": "Signs in the scene",
+   "kind": "Ways round",
+   "use": "The picture is a place. Each part of it is labelled where it stands, and pressing it goes there. Inside, the same signs line up small along one edge.",
+   "html": "<nav class=\"u-signs\" aria-label=\"Main\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><a class=\"k-button\" href=\"#\" style=\"--x:12%;--y:58%\">The mill</a><a class=\"k-button k-second\" href=\"#\" style=\"--x:44%;--y:30%\">Upstream</a><a class=\"k-button k-second\" href=\"#\" style=\"--x:68%;--y:66%\">Flour shop</a></nav>",
+   "source": "one-pencil, wet-paint"
+  },
+  {
+   "name": "Drawer at the edge",
+   "kind": "Ways round",
+   "use": "Reading or looking matters more than moving about. A slim handle on one side opens the whole list over the page.",
+   "html": "<details class=\"u-drawer\" open><summary class=\"k-button\">All the days</summary><nav class=\"k-card\" aria-label=\"Main\"><a href=\"#\"><b>Monday</b><span>Up to the first hut</span></a><a href=\"#\" aria-current=page><b>Tuesday</b><span>The long ridge</span></a><a href=\"#\"><b>Wednesday</b><span>Rain, usually</span></a><a href=\"#\"><b>Thursday</b><span>Down to the lake</span></a></nav></details>",
+   "source": "dont-eat-the-menu"
+  },
+  {
+   "name": "Words in one corner, jobs in the other",
+   "kind": "Openings",
+   "use": "A big scene with two things to do in it.",
+   "html": "<header class=\"u-corners\"><h1 class=\"k-title\">Out by noon</h1><div class=\"k-card u-note\"><p class=\"k-lead\">A walking club for people who don’t like mornings.</p></div><div class=\"k-row\"><button class=\"k-button k-big\">See the walks</button><button class=\"k-button k-second k-big\">Bring a dog</button></div></header>",
+   "source": "blockhead, lovely-out"
+  },
+  {
+   "name": "Low words",
+   "kind": "Openings",
+   "use": "A picture or scene with sky in it. The words stand on the floor of the window.",
+   "html": "<header class=\"u-low\"><h1 class=\"k-title\">Linger</h1><p class=\"k-lead\">The candles are lit and nobody is expecting you back.</p><div class=\"k-row\"><button class=\"k-button\">Come in</button><button class=\"k-button k-second\">Ask the rose</button></div></header>",
+   "source": "linger"
+  },
+  {
+   "name": "Wordmark and columns",
+   "kind": "Openings",
+   "use": "The name is the picture. Two or three short notes stand under it like a newspaper.",
+   "html": "<header class=\"u-mast\"><h1 class=\"k-title\">35 miles</h1><div class=\"u-cols\"><p class=\"k-lead\">That’s how much line people say is in one pencil.</p><p>I drew this page with mine. It gets shorter as you go down, and going back won’t help.</p><div><button class=\"k-button\">Start drawing</button></div></div></header>",
+   "source": "one-pencil"
+  },
+  {
+   "name": "Picture off the edge",
+   "kind": "Openings",
+   "use": "One picture carries it. It runs off three sides and the words keep to a narrow column.",
+   "html": "<header class=\"u-edge\"><div class=\"k-stack\"><h1 class=\"k-title\">Wet paint</h1><p class=\"k-lead\">Six rooms of loose landscapes, open until the light goes.</p><div class=\"k-row\"><button class=\"k-button\">Plan a visit</button><a class=\"k-link\" href=\"#\">See what’s on</a></div></div><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></header>",
+   "source": "wet-paint"
+  },
+  {
+   "name": "A piece on the wall",
+   "kind": "Openings",
+   "use": "Something made. It gets the full width first, then a line about it on the left and what to do on the right.",
+   "html": "<header class=\"u-piece\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><div class=\"u-under\"><p class=\"k-lead\">Leaded windows, made to fit your front door.</p><button class=\"k-button\">Measure up</button></div></header>",
+   "source": "stained-glass"
+  },
+  {
+   "name": "Straight to work",
+   "kind": "Openings",
+   "use": "People came to do one thing. No welcome. The tool is the first screen and the name is small.",
+   "html": "<header class=\"u-work\"><div class=\"u-under\"><h2 class=\"k-title\">Which bin is it?</h2><div class=\"k-choice\" role=\"radiogroup\" aria-label=\"Street\"><div><label><input type=\"radio\" name=\"street\" checked>Mill Lane</label><label><input type=\"radio\" name=\"street\">Church Road</label><label><input type=\"radio\" name=\"street\">The Green</label></div></div></div><div class=\"k-card u-answer\"><b class=\"k-title\">Brown</b><p class=\"k-lead\">Out by seven on Thursday. Food and garden only.</p></div></header>",
+   "source": "stained-glass, blockhead"
+  },
+  {
+   "name": "Ask first",
+   "kind": "Openings",
+   "use": "People arrive with something particular in mind. One big question, and the answers are the way in.",
+   "html": "<header class=\"u-question\"><h1 class=\"k-title\">What’s it doing?</h1><div class=\"u-answers\"><a class=\"k-card\" href=\"#\"><b class=\"k-title\">Humming</b><span>It’s warm but nothing plays</span></a><a class=\"k-card\" href=\"#\"><b class=\"k-title\">Chewing</b><span>It eats tapes</span></a><a class=\"k-card\" href=\"#\"><b class=\"k-title\">Nothing</b><span>Not even a light</span></a><a class=\"k-card\" href=\"#\"><b class=\"k-title\">Smelling</b><span>Turn it off, please</span></a></div></header>",
+   "source": "stained-glass"
+  },
+  {
+   "name": "Everything on the table",
+   "kind": "Openings",
+   "use": "A collection people came to look through. It starts at once, edge to edge, and the name is one of the things in it.",
+   "html": "<header class=\"u-tabletop\"><div><h1 class=\"k-title\">Bad dogs</h1><p>Forty drawings, all of them wrong.</p></div><figure style=\"--w:1;--t:1\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></figure><figure style=\"--w:2;--t:2\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></figure><figure style=\"--w:1;--t:1\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></figure><figure style=\"--w:1;--t:2\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></figure><figure style=\"--w:1;--t:1\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></figure><figure style=\"--w:1;--t:1\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></figure><figure style=\"--w:2;--t:1\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></figure></header>",
+   "source": "wet-paint"
+  },
+  {
+   "name": "Live now",
+   "kind": "Openings",
+   "use": "Something is happening this minute. What it is, how long is left and one way to join in.",
+   "html": "<header class=\"u-now\"><p class=\"k-lead\">On the line since 3.04 am</p><h1 class=\"k-title\">Mara, who can see one lit window</h1><div class=\"u-meter\" style=\"--v:62%\" role=\"progressbar\" aria-label=\"Of this call\" aria-valuenow=\"62\"></div><div class=\"u-under\"><p>She has about ten minutes left.</p><button class=\"k-button k-big\">Listen in</button></div></header>",
+   "source": "violet-is-late"
+  },
+  {
+   "name": "Panel on the scene",
+   "kind": "Stretches",
+   "use": "Reading or settings over a living background. It holds one side and leaves the other open. Swap sides as the page goes down.",
+   "html": "<section class=\"u-panel\" data-side=\"right\"><article class=\"k-card k-stack\"><h2 class=\"k-title\">Weather, to order</h2><p>Pick a day and the sky behind this does it.</p><div class=\"k-choice\" role=\"radiogroup\" aria-label=\"Day\"><div><label><input type=\"radio\" name=\"day\" checked>Clear</label><label><input type=\"radio\" name=\"day\">Breezy</label><label><input type=\"radio\" name=\"day\">Golden</label></div></div><button class=\"k-button\">Surprise me</button></article></section>",
+   "source": "lovely-out, linger"
+  },
+  {
+   "name": "A thing and its handles",
+   "kind": "Stretches",
+   "use": "One object people act on. Its state is written large and the buttons that change it sit under that.",
+   "html": "<section class=\"u-handles\"><div><h2 class=\"k-title\">Ask the rose</h2><p class=\"k-lead\">Think of someone. Pull a petal.</p><p class=\"u-state\">Thirty petals left</p><div class=\"k-row\"><button class=\"k-button\">Pull a petal</button><button class=\"k-button k-second\">Grow it back</button></div></div><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div></section>",
+   "source": "linger"
+  },
+  {
+   "name": "Maker",
+   "kind": "Stretches",
+   "use": "Choosing how something looks. The result stays in view while the options scroll past it in small groups.",
+   "html": "<section class=\"u-maker\"><div class=\"u-stay\"><h2 class=\"k-title\">Make a window</h2><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><button class=\"k-button\">Order this one</button></div><div class=\"k-stack\"><div><h3 class=\"k-title\">Pattern</h3><div class=\"u-swatches\"><button class=\"u-swatch\" aria-pressed=\"true\" style=\"--n:0\">Diamonds</button><button class=\"u-swatch\" aria-pressed=\"false\" style=\"--n:1\">Bricks</button><button class=\"u-swatch\" aria-pressed=\"false\" style=\"--n:2\">Waves</button><button class=\"u-swatch\" aria-pressed=\"false\" style=\"--n:3\">Sunrise</button><button class=\"u-swatch\" aria-pressed=\"false\" style=\"--n:4\">Plain</button></div></div><div><h3 class=\"k-title\">Glass</h3><div class=\"u-swatches\"><button class=\"u-swatch\" aria-pressed=\"true\" style=\"--n:0\">Blue</button><button class=\"u-swatch\" aria-pressed=\"false\" style=\"--n:1\">Ruby</button><button class=\"u-swatch\" aria-pressed=\"false\" style=\"--n:2\">Amber</button><button class=\"u-swatch\" aria-pressed=\"false\" style=\"--n:3\">Moss</button></div></div><div><h3 class=\"k-title\">Shape</h3><div class=\"u-swatches\"><button class=\"u-swatch\" aria-pressed=\"true\" style=\"--n:0\">Square</button><button class=\"u-swatch\" aria-pressed=\"false\" style=\"--n:1\">Arch</button><button class=\"u-swatch\" aria-pressed=\"false\" style=\"--n:2\">Round</button></div></div></div></section>",
+   "source": "stained-glass"
+  },
+  {
+   "name": "Instrument across the window",
+   "kind": "Stretches",
+   "use": "Something with many equal parts to play, press or compare. It uses every bit of the width.",
+   "html": "<section class=\"u-wide\"><h2 class=\"k-title\">Wake the organ</h2><div class=\"u-keys\"><button class=\"u-key\" style=\"--h:92\" aria-label=\"Pipe 1\"></button><button class=\"u-key\" style=\"--h:80\" aria-label=\"Pipe 2\"></button><button class=\"u-key\" style=\"--h:70\" aria-label=\"Pipe 3\"></button><button class=\"u-key\" style=\"--h:58\" aria-label=\"Pipe 4\"></button><button class=\"u-key\" style=\"--h:46\" aria-label=\"Pipe 5\"></button><button class=\"u-key\" style=\"--h:38\" aria-label=\"Pipe 6\"></button><button class=\"u-key\" style=\"--h:46\" aria-label=\"Pipe 7\"></button><button class=\"u-key\" style=\"--h:58\" aria-label=\"Pipe 8\"></button><button class=\"u-key\" style=\"--h:70\" aria-label=\"Pipe 9\"></button><button class=\"u-key\" style=\"--h:80\" aria-label=\"Pipe 10\"></button><button class=\"u-key\" style=\"--h:92\" aria-label=\"Pipe 11\"></button></div></section>",
+   "source": "linger"
+  },
+  {
+   "name": "Big facts",
+   "kind": "Stretches",
+   "use": "Numbers worth remembering. No boxes, no icons, one short line under each.",
+   "html": "<section class=\"u-facts\"><p><b class=\"k-title\">173,000</b>kilometres a second inside glass</p><p><b class=\"k-title\">35°</b>where the light turns back</p><p><b class=\"k-title\">6</b>wallpapers so far</p></section>",
+   "source": "violet-is-late, wet-paint"
+  },
+  {
+   "name": "Three side by side",
+   "kind": "Stretches",
+   "use": "A few equals to choose between. The whole card is the link, so there is no button on it.",
+   "html": "<section class=\"u-three\"><a class=\"k-card\" href=\"#\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><h3 class=\"k-title\">Meadow</h3><p>Long grass and one hedge.</p></a><a class=\"k-card\" href=\"#\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><h3 class=\"k-title\">Harbour</h3><p>Boats that need work.</p></a><a class=\"k-card\" href=\"#\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><h3 class=\"k-title\">Willow</h3><p>Shade until about three.</p></a></section>",
+   "source": "wet-paint"
+  },
+  {
+   "name": "Uneven gallery",
+   "kind": "Stretches",
+   "use": "Lots of pictures with different shapes. They pack together and the caption is a few words.",
+   "html": "<section class=\"u-gallery\"><figure style=\"--r:3/4\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><figcaption>Before rain</figcaption></figure><figure style=\"--r:4/3\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><figcaption>The long field</figcaption></figure><figure style=\"--r:1/1\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><figcaption>Gate</figcaption></figure><figure style=\"--r:3/5\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><figcaption>Poplars</figcaption></figure><figure style=\"--r:4/3\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><figcaption>Low tide</figcaption></figure><figure style=\"--r:1/1\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><figcaption>Sunday</figcaption></figure></section>",
+   "source": "wet-paint"
+  },
+  {
+   "name": "Chart and its ranges",
+   "kind": "Stretches",
+   "use": "Numbers over time. The question is the heading, the range sits level with it and the answer is a sentence under the chart.",
+   "html": "<section class=\"k-card u-chart\"><div class=\"u-under\"><h2 class=\"k-title\">Biscuits eaten</h2><div class=\"k-choice\" role=\"radiogroup\" aria-label=\"Range\"><div><label><input type=\"radio\" name=\"range\" checked>Last week</label><label><input type=\"radio\" name=\"range\">This week</label><label><input type=\"radio\" name=\"range\">The plan</label></div></div></div><div class=\"u-bars\" role=\"img\" aria-label=\"Biscuits by day\"><i style=\"--v:40\"><b>Mon</b></i><i style=\"--v:55\"><b>Tue</b></i><i style=\"--v:30\"><b>Wed</b></i><i style=\"--v:92\"><b>Thu</b></i><i style=\"--v:70\"><b>Fri</b></i><i style=\"--v:20\"><b>Sat</b></i></div><p class=\"k-lead\">Thursday was somebody’s birthday.</p></section>",
+   "source": "blockhead"
+  },
+  {
+   "name": "List to tick",
+   "kind": "Stretches",
+   "use": "A short list people finish. Progress sits on top and there is no save button.",
+   "html": "<section class=\"u-panel\"><article class=\"k-card k-stack\"><h2 class=\"k-title\">Things to do out there</h2><div class=\"u-meter\" style=\"--v:33%\" role=\"progressbar\" aria-label=\"Done\" aria-valuenow=\"33\"></div><label class=\"k-check\"><input type=\"checkbox\" checked>Take the long way round</label><label class=\"k-check\"><input type=\"checkbox\" checked>Say hello to a dog</label><label class=\"k-check\"><input type=\"checkbox\">Sit on something that isn’t a chair</label><label class=\"k-check\"><input type=\"checkbox\">Come back with grass on you</label></article></section>",
+   "source": "lovely-out"
+  },
+  {
+   "name": "Player",
+   "kind": "Stretches",
+   "use": "Sound, film or a tour. A screen, one main control in the middle of its two smaller ones, and the list under it.",
+   "html": "<section class=\"u-panel\"><article class=\"k-card k-stack\"><h2 class=\"k-title\">Sounds of outside</h2><div class=\"u-screen\">Top of the hill</div><div class=\"u-transport\"><button class=\"k-button k-second\">Back a bit</button><button class=\"k-button k-big\">Play</button><button class=\"k-button k-second\">Skip</button></div><div class=\"u-list\"><button aria-current=true><b>Top of the hill</b><span>Wind and larks</span></button><button><b>Edge of the lake</b><span>Reeds, a coot</span></button><button><b>After dark</b><span>An owl, twice</span></button></div></article></section>",
+   "source": "lovely-out"
+  },
+  {
+   "name": "Form beside what it makes",
+   "kind": "Stretches",
+   "use": "Writing something. The thing itself fills in as people type, and the send button belongs to it.",
+   "html": "<section class=\"u-makes\"><form class=\"k-stack\"><h2 class=\"k-title\">Send someone a line</h2><label class=\"k-field\">Who’s it to?<input value=\"Grandma\"></label><label class=\"k-field\">What do you want to say?<textarea>The cat was not planned.</textarea></label></form><div class=\"k-card u-result\"><p class=\"k-lead\">Dear Grandma, the cat was not planned.</p><button class=\"k-button\">Post it</button></div></section>",
+   "source": "one-pencil, linger"
+  },
+  {
+   "name": "Questions",
+   "kind": "Stretches",
+   "use": "Answers people look up. The heading keeps still on one side while the questions open on the other.",
+   "html": "<section class=\"u-ask\"><h2 class=\"k-title\">Fair questions</h2><div class=\"k-stack\"><details class=\"k-fold\" open><summary>Is that a photo?</summary><p>No. Every blade of grass is drawn while you watch.</p></details><details class=\"k-fold\"><summary>Can I change it?</summary><p>All of it, from the colours down.</p></details><details class=\"k-fold\"><summary>Who made this?</summary><p>Two people and a pencil.</p></details></div></section>",
+   "source": "violet-is-late, one-pencil"
+  },
+  {
+   "name": "Loose things with notes",
+   "kind": "Stretches",
+   "use": "Small odd things that each need a sentence. No cards. The choice that covers them all sits up beside the heading.",
+   "html": "<section class=\"u-loose\"><div class=\"u-under\"><h2 class=\"k-title\">We use cookies</h2><div class=\"k-row\"><button class=\"k-button\">Accept all</button><button class=\"k-button k-second\">Reject all</button></div></div><div class=\"u-things\"><div><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><p><b>Necessary</b>Holds the others together.</p></div><div><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><p><b>Preferences</b>Remembers you like jam.</p></div><div><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><p><b>Statistics</b>Fourteen raisins. Counted twice.</p></div><div><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><p><b>Marketing</b>Follows you about.</p></div><div><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><p><b>Session</b>Gone by teatime.</p></div><div><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><p><b>Fortune</b>Knows something.</p></div></div></section>",
+   "source": "dont-eat-the-menu"
+  },
+  {
+   "name": "A quiet interruption",
+   "kind": "Stretches",
+   "use": "A breath between two busy stretches. One small picture, two lines and a lot of room.",
+   "html": "<section class=\"u-quiet\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><div><h2 class=\"k-title\">The cat was not planned</h2><p class=\"k-lead\">It sat down where the vase was going to be. You may stroke it.</p></div></section>",
+   "source": "one-pencil"
+  },
+  {
+   "name": "Bento",
+   "kind": "Stretches",
+   "use": "Many small jobs on one screen. Sizes follow importance, and each block does its one job where it is.",
+   "html": "<section class=\"u-bento\"><article class=\"k-card\" style=\"--w:2;--t:2\"><h3 class=\"k-title\">Tonight</h3><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><button class=\"k-button\">Get a seat</button></article><article class=\"k-card\"><h3 class=\"k-title\">Lights</h3><label class=\"k-switch\"><input type=\"checkbox\" role=\"switch\" checked>Porch</label></article><article class=\"k-card\"><b class=\"k-title\">18°</b><p>Warm for March</p></article><article class=\"k-card\" style=\"--w:2\"><h3 class=\"k-title\">Leave a note</h3><div class=\"u-inline\"><label class=\"k-field\"><input aria-label=\"Your note\" placeholder=\"Something short\"></label><button class=\"k-button\">Stick it up</button></div></article></section>",
+   "source": "blockhead"
+  },
+  {
+   "name": "A day in order",
+   "kind": "Stretches",
+   "use": "Things that happen one after another. Times keep one edge and what happens keeps the other.",
+   "html": "<section class=\"u-day\"><div><b class=\"k-title\">7 am</b><div><h3 class=\"k-title\">Boats go out</h3><p>Bring a coat. They don’t wait.</p></div></div><div><b class=\"k-title\">Noon</b><div><h3 class=\"k-title\">Lunch on the wall</h3><p>Whatever came back.</p></div></div><div><b class=\"k-title\">6 pm</b><div><h3 class=\"k-title\">Lamps</h3><p>The best hour, and the coldest.</p></div></div></section>",
+   "source": "wet-paint"
+  },
+  {
+   "name": "What it costs",
+   "kind": "Stretches",
+   "use": "Two or three prices. Same button in the same place, along the bottom of each. The one most people want is bigger.",
+   "html": "<section class=\"u-prices\"><article class=\"k-card\"><h3 class=\"k-title\">Sketch</h3><b class=\"k-title u-sum\">Free</b><p>Look round as long as you like.</p><button class=\"k-button k-second\">Start here</button></article><article class=\"k-card\" data-big><h3 class=\"k-title\">Study</h3><b class=\"k-title u-sum\">£12</b><p>A month. Every room, and a chair.</p><button class=\"k-button\">Take a chair</button></article><article class=\"k-card\"><h3 class=\"k-title\">Salon</h3><b class=\"k-title u-sum\">£40</b><p>A month, for you and five friends.</p><button class=\"k-button k-second\">Bring them</button></article></section>",
+   "source": "wet-paint"
+  },
+  {
+   "name": "A list that adds up",
+   "kind": "Stretches",
+   "use": "Picking several things. The running total stays beside the list, and the only big button is on it.",
+   "html": "<section class=\"u-adds\"><div class=\"u-list\"><div><span><b>Pork dumplings</b><span>Six, with vinegar. £8</span></span><button class=\"k-button k-second\">Add</button></div><div><span><b>Smashed cucumber</b><span>Cold and loud. £4</span></span><button class=\"k-button k-second\">Add</button></div><div><span><b>Sesame ball</b><span>One is never enough. £3</span></span><button class=\"k-button k-second\">Add</button></div><div><span><b>Plum soda</b><span>Not too sweet. £3</span></span><button class=\"k-button k-second\">Add</button></div></div><aside class=\"k-card k-stack u-stay\"><h3 class=\"k-title\">Your supper</h3><p>Dumplings, cucumber</p><b class=\"k-title\">£12</b><button class=\"k-button\">Send it to the kitchen</button></aside></section>",
+   "source": "dont-eat-the-menu"
+  },
+  {
+   "name": "List beside what’s open",
+   "kind": "Stretches",
+   "use": "Letters, records, recipes. The list never goes away, so nobody has to go back.",
+   "html": "<section class=\"u-split\"><nav class=\"u-list\" aria-label=\"Letters\"><button><b>Ines</b><span>The roof again</span></button><button aria-current=true><b>Marlow</b><span>About the boat</span></button><button><b>Post office</b><span>A parcel</span></button><button><b>Tove</b><span>Friday?</span></button></nav><article class=\"k-card k-stack\"><h2 class=\"k-title\">About the boat</h2><p class=\"k-lead\">She floats. That’s the good news. Come on Sunday and bring the long screwdriver.</p><div class=\"k-row\"><button class=\"k-button\">Write back</button><a class=\"k-link\" href=\"#\">Put it away</a></div></article></section>",
+   "source": "stained-glass, linger"
+  },
+  {
+   "name": "Compare in a table",
+   "kind": "Stretches",
+   "use": "Same facts about many things. Rows are tall, the first column is bold and nothing is boxed.",
+   "html": "<section class=\"u-table\"><table><thead><tr><th>Pitch</th><th>Ground</th><th>Shade</th><th>A night</th></tr></thead><tbody><tr><td>Lakeside</td><td>Short grass</td><td>None</td><td>£32</td></tr><tr><td>Willow row</td><td>Soft</td><td>All day</td><td>£28</td></tr><tr><td>Orchard</td><td>Bumpy</td><td>Until noon</td><td>£26</td></tr></tbody></table></section>",
+   "source": "wet-paint"
+  },
+  {
+   "name": "Last words",
+   "kind": "Endings",
+   "use": "Goodbye, said as big as hello. One line and two ways on.",
+   "html": "<footer class=\"u-last\"><h2 class=\"k-title\">That’s the lot</h2><p class=\"k-lead\">There’s a bigger version through the nearest door.</p><div class=\"k-row\"><button class=\"k-button k-big\">Go outside</button><button class=\"k-button k-second k-big\">Stay a bit</button></div></footer>",
+   "source": "lovely-out, linger"
+  },
+  {
+   "name": "Band with an invitation",
+   "kind": "Endings",
+   "use": "One thing to ask before people leave. The field and its button are one line on a picture.",
+   "html": "<footer class=\"u-band\"><div class=\"u-art\" role=\"img\" aria-label=\"Your drawing\"></div><div class=\"k-card k-stack\"><h2 class=\"k-title\">Letters, now and then</h2><form class=\"u-inline\"><label class=\"k-field\"><input type=\"email\" aria-label=\"Email\" placeholder=\"you@home.com\"></label><button class=\"k-button\">Sign up</button></form></div></footer>",
+   "source": "wet-paint"
+  },
+  {
+   "name": "The small print",
+   "kind": "Endings",
+   "use": "Where to find you and what else there is. Short lists in plain words, no boxes.",
+   "html": "<footer class=\"u-small\"><div><b class=\"k-title\">Harbour Street</b><p>Open when the lamp is lit. Ring if it isn’t.</p></div><div><b>Look</b><a href=\"#\">Boats</a><a href=\"#\">Tides</a></div><div><b>Talk</b><a href=\"#\">Say hello</a><a href=\"#\">Find us</a></div></footer>",
+   "source": "wet-paint"
+  }
+ ]
+}

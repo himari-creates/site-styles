@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-template="gothic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Midnight letters</title>
+  <link rel="stylesheet" href="../../../site-styles/kit/kit.css">
+  <link rel="stylesheet" href="../../../site-styles/board/sites/18-gothic/style.css">
+  <script src="../../../site-styles/board/sites/18-gothic/script.js"></script>
+  <script src="../../../site-styles/kit/kit.js"></script>
+  <style>
+    #midnight { align-items:start; text-align:left; padding-inline:7vw; justify-content:start; padding-top:18svh }
+    #midnight p { margin:4vh 0 7vh min(12vw,190px); max-width:30ch }
+    #midnight .invitation { margin-left:min(35vw,470px); transform:rotate(-5deg) }
+    @media(max-width:700px){#midnight p {margin-left:0}#midnight .invitation{margin-left:12vw}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="night" aria-hidden="true"><canvas></canvas></div>
+<header class="tools">
+  <button class="btn" data-action="nav" aria-expanded="false">Contents <span data-icon="chevron-down"></span></button>
+  <nav data-nav aria-label="Letters"></nav>
+  <span class="handoff" data-slot="page-title"></span>
+  <button class="btn btn--icon" data-action="search" aria-label="Search"><span data-icon="search"></span></button>
+  <button class="btn btn--icon" data-action="settings" data-look-allow="User requested settings, search" aria-label="Settings"><span data-icon="gear"></span></button>
+</header>
+<main id="content" data-pages>
+  <article class="page" id="midnight" data-group="Correspondence">
+    <h1 class="kindle">Midnight letters</h1>
+    <p>Three summers after he vanished, a letter<br class="wide"> arrived in his handwriting.</p>
+    <a class="btn btn--lg invitation" href="#letter"><span data-icon="mail"></span> Open the letter</a>
+  </article>
+  <article class="page" id="letter" data-group="Correspondence" data-title="The invitation">
+    <h1 class="kindle">Dear June,</h1>
+    <p>I’ve been trying to think of a way to tell you where I’ve been. This morning I bought a whole book of stamps. By supper I had used them all, and this is the only letter I could bring myself to send.</p>
+    <p>At midnight the lake will freeze for eleven minutes. I’ll be on the far bank, under the willow. If you still have the skates I gave you, bring them.</p>
+    <p>If you’d like me to come alone, leave a light in your window.</p>
+    <p class="signature">Elias</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#ice">Take the skates</a><a class="btn" href="#lamp">Light the lamp</a></div>
+  </article>
+  <article class="page" id="ice" data-group="Replies" data-title="On the ice">
+    <h1 class="kindle">On the ice</h1>
+    <p>My dear Elias,</p>
+    <p>You might have mentioned that I’d meet myself halfway across. She was seventeen again and furious with you. We sat on the ice for ten of those eleven minutes and had a good long talk.</p>
+    <p>I gave her the skates. She’ll need them where you’re going. I’m quite happy here, with the summer ahead of me.</p>
+    <p class="signature">June</p>
+    <a class="btn" href="#letter">Read the invitation again</a>
+  </article>
+  <article class="page" id="lamp" data-group="Replies" data-title="By lamplight">
+    <h1 class="kindle">By lamplight</h1>
+    <p>My dear Elias,</p>
+    <p>For three years I kept that lamp burning. Tonight, just as your boots touched the gravel, the wick gave out.</p>
+    <p>You were still standing there when I found the matches. I think that was the moment I believed you’d come home.</p>
+    <p>Leave your boots outside. I’ve just done the floors.</p>
+    <p class="signature">June</p>
+    <a class="btn" href="#letter">Read the invitation again</a>
+  </article>
+<script src="../../../site-styles/kit/elements.js"></script>
+</main>
+</body>
+</html>

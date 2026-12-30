@@ -1,0 +1,66 @@
+.farm{position:relative;height:100svh;min-height:660px;overflow:hidden}
+#farm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.farm .k-words{position:absolute;left:6%;top:8%;gap:clamp(15px,2.4vh,30px)}
+.farm h1.k-title{font-size:min(10.2vw,16vh)}
+.farm p{font-size:clamp(23px,2.25vw,36px);line-height:1.16}
+.farm .k-words a{font-size:23px;min-height:64px}
+.mix.k-button{position:absolute;right:3%;top:28px;--fill:var(--ground);padding:8px 24px;font-size:19px;min-height:50px;gap:12px}
+.mix i{display:block;background:var(--accent);width:17px;height:21px;rotate:22deg;border-radius:60% 40%;box-shadow:-9px 4px var(--wash),8px -4px var(--light);margin-right:6px}
+.sign{position:absolute;transform:translateX(-50%) rotate(-3deg);white-space:nowrap}
+.sign:before{content:'';position:absolute;left:48%;top:60%;width:18px;height:clamp(78px,14vh,160px);background:linear-gradient(90deg,#694121,#ecbb73 15%,#b87637 38%,#8c5123 50%,#b37238 65%,#533a24 77%);clip-path:polygon(4% 0,100% 0,89% 97%,36% 100%,0 96%)}
+.sign a.k-button{--fill:var(--ground);font:400 clamp(24px,2.3vw,42px)/1.2 var(--display);padding:16px 1.15em;filter:drop-shadow(1px 5px 2px #291c2244)}
+.s0{left:18%;top:68%}.s1{left:49%;top:75%;rotate:5deg}.s2{left:80%;top:62%}
+@media(max-width:700px){
+.farm{min-height:740px}.farm .k-words{top:11%;left:6%;gap:15px}.farm h1.k-title{font-size:17vw}.farm p{font-size:clamp(19px,5.45vw,26px)}.mix.k-button{top:14px;right:15px;min-height:40px;font-size:16px}.farm .k-words a{min-height:49px;font-size:19px}.sign a.k-button{font-size:23px;padding:10px 22px;min-height:49px}.s0{top:59%;left:30%}.s1{top:72%;left:72%}.s2{top:82%;left:26%}.sign:before{height:90px;width:13px}
+}
+.k-home{margin:28px 0 0 4vw}
+.inside{padding:32px 5vw 55px;max-width:1600px;margin:auto}
+.inside h1.k-title{font-size:clamp(52px,6.8vw,112px);margin:0 0 20px;line-height:1}
+.inside p{font-size:21px;line-height:1.33;max-width:56ch;margin:10px 0}
+.inside .k-choice label{padding-inline:clamp(12px,1.35vw,24px);min-height:45px;font-size:19px}
+.inside .k-stack{align-content:center;justify-items:start;gap:18px}
+.study,.arrange,.booking form{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3vw}
+.portrait{display:block;width:100%;aspect-ratio:1;max-height:65vh;min-height:320px}
+.winter{height:40vh}.guide #display{margin-top:25px}.guide h2.k-title{font-size:clamp(45px,5vw,85px);margin:0}
+.wrap{text-align:center}.wrap p{margin:0 auto 18px}
+.arrange h1.k-title{font-size:clamp(51px,5.8vw,94px);margin:0}
+.atlas{position:relative;height:55vh;min-height:400px}
+#plan{width:100%;height:100%}
+.atlas button.k-button{position:absolute;transform:translate(-50%,-50%);--fill:var(--ground);padding:8px 22px;min-height:48px}
+.atlas button[aria-pressed=true]{--fill:var(--button);color:var(--button-ink)}
+#detail{margin:18px auto}
+.visit{position:relative;isolation:isolate;min-height:25vh;display:grid;align-items:center;padding:3vw;margin:0 -5vw 24px}
+.visit h2.k-title{font-size:clamp(36px,5vw,76px)}
+.booking form{align-items:start}.booking>p{margin-top:25px}
+@media(max-width:800px){
+.inside{padding:26px 5vw}.k-home{margin:14px 0 0 12px;font-size:16px;padding:6px 14px;min-height:42px}
+.inside .k-choice label{padding:7px 12px;font-size:17px;min-height:42px}
+.study,.arrange,.booking form{grid-template-columns:minmax(0,1fr);gap:16px}
+.portrait{max-height:345px;min-height:0;width:min(100%,345px);margin:auto}
+.arrange{display:flex;flex-direction:column;align-items:stretch}
+.arrange .tools{display:contents}.arrange .wrap{order:1}.arrange .tools p,.arrange .tools a{order:2}
+.atlas{margin-inline:-4vw}.atlas button.k-button{padding:5px 11px;font-size:16px;max-width:32%;line-height:1.1}
+.visit{padding:6vw}.inside p{font-size:19px}
+}
+@media(max-width:360px){.mix.k-button{padding:6px 12px;gap:7px;right:8px}.mix i{width:12px;height:15px}.k-home{padding:6px 9px;margin-left:7px}}
+@media(min-width:701px) and (max-height:740px){.farm .k-words{top:5%;gap:13px}.farm .k-words a{min-height:50px}}
+@media(prefers-reduced-motion:no-preference){#farm,.portrait,#plan{transition:filter .35s}}
+.k-home{font-size:18px;min-height:52px}
+#saved{min-height:180px;padding-top:4px}
+.k-mixbox .k-shut{font:400 42px/1 Arial,sans-serif;padding:0}
+.k-mixbox .k-shut:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
+dialog.k-mixbox{padding-top:34px}
+@media(max-width:420px){.mix.k-button{padding-inline:14px;top:19px}.k-home{padding-inline:12px}}
+@media(max-width:350px){.mix.k-button{padding-inline:10px;font-size:16px}.mix i{display:none}.k-home{padding-inline:8px}}
+@media(max-width:700px){
+.inside .k-choice>div:has(input[name=month]){display:grid;width:100%;grid-template-columns:repeat(4,1fr)}
+.arrange .k-choice>div:has(input[name=month]){grid-template-columns:repeat(7,1fr)}
+.inside .k-choice>div:has(input[name=month]) label{padding-inline:2px;font-size:16px}
+.inside .k-choice>div:has(input[name=flower]){display:grid;width:100%;grid-template-columns:repeat(3,1fr)}
+.inside .k-choice>div:has(input[name=flower]) label{padding:5px 3px;line-height:1.1;text-align:center}
+.inside .k-choice{width:100%}
+}
+#saved .k-button{padding-inline:20px;margin:6px 16px 6px 0;font-size:18px;min-height:48px}
+#saved .k-row{gap:4px}
+@media(max-width:510px){#saved{min-height:235px}}
+body .news:not(:empty){position:fixed;top:10px;left:0;right:0;bottom:auto}

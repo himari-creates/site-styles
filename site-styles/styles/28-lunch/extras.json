@@ -1,0 +1,33 @@
+{
+ "how": "Every part is soft food, drawn in code and lit from the upper left. Headings bounce: letters drop in one by one, hop under the pointer and pass a poke along the word. `Lunch.bounce(heading)` sets it off. Use the food menus instead of rows of buttons: `k-burger` for the main menu on every page, `k-pie` or a bento when a choice deserves the middle of the page, kebab and meatballs for actions on one thing. Put `cloth` on body for gingham. `milk`, `butter-bg`, `ramune` and `choc` pour another ground over a section, and `data-edge` of lace, milk, butter, choc or cream on a section gives it a soft lip. `Lunch.set({ flavour, texture })` recooks the whole table: flavours are strawberry, melon, ramune, grape, yuzu and peach. `Lunch.flavours` and `Lunch.textures` list them. `Lunch.friend(canvas, \"pudding\")` puts a soft character in a canvas. It returns `poke()`, `feel(mood)` and `change(dish)`. Pass a function instead of a name to cook your own food: `(w, { Kitchen, Pantry, shape, COL }) => Kitchen.dish(w, h, layers)`. Give the site its own dish. `Lunch.squeak(true)` turns sound on after a press.",
+ "parts": [
+  {
+   "name": "Burger menu",
+   "note": "The main menu. Two to nine links become the layers of a real burger in the corner of the window. aria-current makes that layer stick out.",
+   "html": "<nav class=\"k-burger\" aria-label=\"Main\"><a href=\"#today\" aria-current=\"page\">Today</a><a href=\"#prices\">Prices</a><a href=\"#find-us\">Find us</a><a href=\"#people\">People</a><a href=\"#questions\">Questions</a></nav>"
+  },
+  {
+   "name": "Kebab, meatballs and bento",
+   "note": "Smaller menus for one thing on the page. Press one to open it. Kebab and meatballs take two to four links, bento up to nine.",
+   "wide": true,
+   "html": "<div class=\"k-row\"><nav class=\"k-plate\" data-menu=\"kebab\" aria-label=\"Change it\"><button>Edit</button><button>Share</button><button>Delete</button></nav><nav class=\"k-plate\" data-menu=\"meatballs\" aria-label=\"Answer it\"><button>Reply</button><button>Mute</button><button>Report</button></nav><nav class=\"k-plate\" data-menu=\"bento\" aria-label=\"Everything\"><button>Mon</button><button>Tue</button><button>Wed</button><button>Thu</button><button>Fri</button><button>Sat</button><button>Sun</button><button>Bank hols</button><button>Ask</button></nav></div>"
+  },
+  {
+   "name": "Pie menu",
+   "note": "Three to eight places as slices. aria-current or aria-pressed pulls a slice out. data-colour sets a slice's colour.",
+   "html": "<nav class=\"k-pie\" aria-label=\"Kinds\"><button aria-pressed=\"true\">Sweet</button><button>Sharp</button><button>Salty</button><button>Warm</button><button>Cold</button></nav>"
+  },
+  {
+   "name": "Toaster",
+   "note": "news() pops a slice of toast from the corner with the words on it. Lunch.toast(words, { done: .9 }) burns it a little.",
+   "html": "<button class=\"k-button\" id=\"pop\">Make some news</button>"
+  },
+  {
+   "name": "Friend",
+   "note": "Lunch.friend(canvas, 'pudding') looks at the pointer and wobbles when poked. Also burger, toast, mochi, melon, cookie, bird, cherry, meatball.",
+   "wide": true,
+   "html": "<div class=\"k-row sheet-friends\"><canvas class=\"k-friend\" data-friend=\"pudding\"></canvas><canvas class=\"k-friend\" data-friend=\"burger\"></canvas><canvas class=\"k-friend\" data-friend=\"toast\"></canvas><canvas class=\"k-friend\" data-friend=\"cookie\"></canvas></div>"
+  }
+ ],
+ "script": "document.body.className='cloth';for(const c of document.querySelectorAll('[data-friend]')){c.style.width='220px';Lunch.friend(c,c.dataset.friend)};document.querySelector('#pop').onclick=()=>news('Your table is ready.')"
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-template="broadsheet">
+<head><link rel="stylesheet" href="../../exits.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Daily Press</title>
+  <meta name="description" content="Solve a five-letter mystery in five guesses with a clue from the editor.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+<script defer src="words.js"></script><script defer src="play.js"></script></head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- FOLD BAR: after the masthead scrolls away, a one-line nameplate keeps the section and the tools in reach -->
+  <div class="foldbar">
+    <button class="foldbar__btn foldbar__menu" type="button" data-action="nav" aria-expanded="false">Index</button>
+    <a class="foldbar__name" href="#front" data-action="top">The Daily Press</a>
+    <p class="foldbar__where"><span data-slot="page-group"></span>, page <span data-slot="page-num"></span></p>
+    <button class="foldbar__btn" type="button" data-action="search">Search</button>
+    <button class="foldbar__btn foldbar__gear" type="button" data-action="settings" aria-expanded="false"><span data-icon="gear"></span>Set type</button>
+  </div>
+
+  <div class="sheet">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="edition">Vol. I &nbsp; • &nbsp; No. <span id="issue"></span></div>
+      <a class="nameplate" href="#front">The Daily Press</a>
+      <div class="tools">
+        <button id="help" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3v.1"/></svg></button>
+        <button id="stats" aria-label="Statistics" title="Statistics"><svg viewBox="0 0 24 24"><path d="M2 21V11h6v10zm6 0V3h7v18zm7 0V8h6v13z"/></svg></button>
+        <button data-action="settings" aria-label="Settings" title="Settings"><span data-icon="gear"></span></button>
+      </div>
+      <div class="dateline-rule"><span>Puzzle Section</span><time></time><span>Daily Edition</span></div>
+    </header>
+    <div class="spread">
+      <aside class="index" data-nav-keep><nav data-nav aria-label="Index"></nav></aside>
+      <main id="content" data-pages>
+        <article class="page" id="front" data-title="Missing Ink" data-group="Puzzles">
+          <div class="columns">
+            <section class="rail instructions">
+              <h2>How to Play</h2>
+              <p>Find the hidden five-letter word in <b>five guesses.</b></p>
+              <p>Press Enter to submit a word. The ink tells you how close you are.</p>
+              <h3>Reading the ink</h3>
+              <div class="sample"><b class="hit">P</b>RESS</div>
+              <p><b>P</b> is in the right spot.</p>
+              <div class="sample">T<b class="near">Y</b>PE<b>S</b></div>
+              <p><b>Y</b> belongs elsewhere.</p>
+              <div class="sample">IN<b class="miss">K</b>ED</div>
+              <p><b>K</b> is absent.</p>
+            </section>
+            <section class="game">
+              <div class="rubric" id="mode">Daily Puzzle</div>
+              <h1>Missing Ink</h1>
+              <div id="board" aria-label="Guess history"></div>
+              <div id="notice" role="status"></div>
+              <div id="keys"></div>
+              <button class="mobileHint">Editor’s hint</button>
+            </section>
+            <section class="rail editor">
+              <h2>Editor’s Hint</h2>
+              <img src="ink.svg" alt="" width="166" height="132">
+              <p id="clue">Need a little help? Unseal a clue from the editor.</p>
+              <button class="boxed" id="reveal">Reveal hint</button>
+              <h3>Extra edition</h3>
+              <p id="extra">Play a practice puzzle without affecting your daily stats.</p>
+              <button id="practice">Play practice →</button>
+            </section>
+          </div>
+        </article>
+        <div data-pager></div>
+        <footer class="colophon">The Daily Press &nbsp; ✦ &nbsp; A new puzzle every midnight</footer>
+      </main>
+    </div>
+  </div>
+  <dialog><button id="close" aria-label="Close">×</button><div id="details"></div></dialog>
+</body></html>

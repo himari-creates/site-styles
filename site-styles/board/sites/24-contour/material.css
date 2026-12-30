@@ -1,0 +1,18 @@
+/* Cotton stock, warm in low light. */
+:root{--stock:#f8f1dc}
+/* Sepia for the key plate. */
+:root{--umber:#382416}
+/* Lake blue for water and marginalia. */
+:root{--lake:#225574}
+/* Vermilion for route and corrections. */
+:root{--red:#c02c17}
+/* Fibres and uneven sizing over any printed surface. */
+.rag{background-color:var(--stock);color:var(--umber);background-image:url(art/grain.png)}
+/* Unprinted reserve around small labels. */
+.reserve{paint-order:stroke fill;-webkit-text-stroke:.22em var(--stock);text-shadow:0 0 5px var(--stock)}
+/* Unprinted cotton stock. */
+.cotton{background:radial-gradient(ellipse at 60% 16%,#fffdf3,#f7edcf)}
+/* Dense diagonal pen shadows. */
+.burin{background-image:repeating-linear-gradient(117deg,transparent 0 3px,currentColor 3px 4px)}
+/* Red elevation ink. */
+.elevation{color:#92361e;font-weight:700}

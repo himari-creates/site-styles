@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35 miles: the life of one pencil</title>
+  <meta name="description" content="A website drawn by a single pencil. Scrolling uses it up.">
+  <meta name="theme-color" content="#eff1f0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <filter id="graphite" x="-2%" y="-10%" width="104%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3" result="bent"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.5" result="tooth"/>
+      <feComposite in="bent" in2="tooth" operator="in"/>
+    </filter>
+  </svg>
+
+  <aside class="gauge" aria-hidden="true">
+    <canvas id="gauge"></canvas>
+    <p><b id="miles">35.0</b> miles left</p>
+  </aside>
+
+  <nav class="ruler" aria-label="Sections">
+    <div class="tabs" id="tabs">
+      <a href="#top">Start</a>
+      <a href="#street">Street</a>
+      <a href="#light">Sun</a>
+      <a href="#grades">Grades</a>
+      <a href="#cat-spot">Cat</a>
+      <a href="#flip">Flip book</a>
+      <a href="#mistake">Mistake</a>
+      <a href="#game">Game</a>
+      <a href="#questions">Questions</a>
+      <a href="#post">Postcard</a>
+      <a href="#last">Last mile</a>
+      <button type="button" id="paper" aria-pressed="false">Black paper</button>
+      <canvas id="edge" aria-hidden="true"></canvas>
+      <canvas id="marker" aria-hidden="true"></canvas>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero" id="top">
+      <h1><span class="sr">35 miles</span><canvas id="title" aria-hidden="true"></canvas></h1>
+      <canvas id="tip" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <p class="hand">That's how much line people say is in me.</p>
+        <p>I'm a pencil. I drew this page, and scrolling it uses me up. Going back won't help: pencils don't grow.</p>
+      </div>
+    </header>
+
+    <canvas class="thread" data-thread="hills" aria-hidden="true"></canvas>
+
+    <section class="street" id="street" aria-labelledby="h-street">
+      <div class="copy">
+        <h2 id="h-street">First, somewhere to live</h2>
+        <p>Press any house you don't like. I'll rub it out and draw you another.</p>
+      </div>
+      <div class="houses" id="houses"></div>
+    </section>
+
+    <canvas class="thread" data-thread="coil" aria-hidden="true"></canvas>
+
+    <section class="light" id="light" aria-labelledby="h-light">
+      <div class="copy">
+        <h2 id="h-light">Then, the sun</h2>
+        <p>Three solids and one light: every drawing class starts here. Move the sun and I'll do all the shading again.</p>
+        <label for="sun">Push the sun across the sky</label>
+        <input type="range" id="sun" min="0" max="100" value="22">
+      </div>
+      <canvas id="solids" role="img" aria-label="A cone, a ball and a cylinder, cross-hatched to match the position of the sun"></canvas>
+    </section>
+
+    <section class="grades" id="grades" aria-labelledby="h-grades">
+      <div class="copy">
+        <h2 id="h-grades">I have sisters</h2>
+        <p>Same graphite, different amounts of clay. More clay is hard and pale, less is soft and black. Pick one and she'll draw you a pear.</p>
+      </div>
+      <div class="grade-tabs" role="tablist" aria-label="Pencil grades" id="grade-tabs"></div>
+      <div class="grade-panel" role="tabpanel" id="grade-panel" tabindex="0">
+        <canvas id="pear" aria-hidden="true"></canvas>
+        <div>
+          <h3 id="grade-name"></h3>
+          <p id="grade-text"></p>
+          <dl><dt>Good for</dt><dd id="grade-good"></dd><dt>Bad for</dt><dd id="grade-bad"></dd></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat" id="cat-spot" aria-labelledby="h-cat">
+      <button type="button" id="cat" aria-label="Stroke the cat"><canvas></canvas></button>
+      <div class="copy">
+        <h2 id="h-cat">The cat was not planned</h2>
+        <p>I was doing a vase. It sat down where the vase was going, and now it watches you. You may stroke it.</p>
+      </div>
+    </section>
+
+    <canvas class="thread" data-thread="fish" aria-hidden="true"></canvas>
+
+    <section class="flip" id="flip" aria-labelledby="h-flip">
+      <div class="copy">
+        <h2 id="h-flip">Drawn in the corner of a maths book</h2>
+        <p>Thirty pages. Play it, or drag to thumb through them yourself.</p>
+      </div>
+      <div class="book"><canvas id="book" role="img" aria-label="A flip book: a stick figure runs and jumps over a sleeping cat"></canvas></div>
+      <div class="flip-tools">
+        <button type="button" class="btn" id="play">Play</button>
+        <label>Page <output id="page-no">1</output> of 30 <input type="range" id="page" min="0" max="29" value="0"></label>
+        <label>Thumb speed
+          <select id="speed"><option value="8">Lazy</option><option value="14" selected>Normal</option><option value="26">Teacher's coming</option></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="mistake" id="mistake" aria-labelledby="h-mistake">
+      <div class="copy">
+        <h2 id="h-mistake">This one went badly</h2>
+        <p>So I scribbled over it. If you must look, use my other end and rub.</p>
+      </div>
+      <div class="rub" id="rub">
+        <canvas id="horse" role="img" aria-label="A very bad drawing of a horse"></canvas>
+        <p class="hand">It was meant to be a horse.</p>
+        <canvas id="scribble" aria-hidden="true"></canvas>
+        <canvas id="crumbs" aria-hidden="true"></canvas>
+      </div>
+      <button type="button" class="btn" id="rub-all">Rub it all out</button>
+    </section>
+
+    <section class="game" id="game" aria-labelledby="h-game">
+      <div class="copy">
+        <h2 id="h-game">Bored? Noughts and crosses</h2>
+        <p>You're crosses. I'm good at this, but I do lose concentration.</p>
+        <p class="hand" id="game-says" role="status">Your go.</p>
+        <button type="button" class="btn" id="rematch">New game</button>
+        <div class="tally">
+          <p>You <span class="sr" id="you-n">0</span><canvas id="you" aria-hidden="true"></canvas></p>
+          <p>Me <span class="sr" id="me-n">0</span><canvas id="me" aria-hidden="true"></canvas></p>
+        </div>
+      </div>
+      <div class="board" id="board"><canvas id="grid" aria-hidden="true"></canvas><canvas id="strike" aria-hidden="true"></canvas></div>
+    </section>
+
+    <section class="questions" id="questions" aria-labelledby="h-q">
+      <h2 id="h-q">Things people ask a pencil</h2>
+      <div class="faq">
+        <details name="faq" open><summary>Is there lead in you?</summary><p>None. It's graphite and clay, baked. People once took graphite for a kind of lead, and the name stuck.</p></details>
+        <details name="faq"><summary>Is it really 35 miles?</summary><p>That's the number everyone repeats. It depends on how hard you press and how often you sharpen, and very few people have checked.</p></details>
+        <details name="faq"><summary>What does HB stand for?</summary><p>Hard and black. I'm the one in the middle, so I'm a bit of both and get sent to all the exams.</p></details>
+        <details name="faq"><summary>Can you write upside down?</summary><p>Yes, and under water. A ballpoint needs gravity to feed it. I only need something to rub against.</p></details>
+        <details name="faq"><summary>Why do rubbers work?</summary><p>I don't soak in. I sit on the bumps of the paper, and rubber is stickier than paper is, so it picks me up and rolls me into crumbs.</p></details>
+      </div>
+    </section>
+
+    <section class="post" id="post" aria-labelledby="h-post">
+      <div class="copy">
+        <h2 id="h-post">Send someone a line</h2>
+        <form id="card-form">
+          <label for="to">Who's it to?</label>
+          <input type="text" id="to" maxlength="28" placeholder="Grandma" autocomplete="off" required>
+          <label for="message">What do you want to say? <small><span id="left">120</span> letters left</small></label>
+          <textarea id="message" rows="3" maxlength="120" placeholder="The cat was not planned." required></textarea>
+          <fieldset>
+            <legend>Stamp</legend>
+            <label class="pick"><input type="radio" name="stamp" value="cat" checked> Cat</label>
+            <label class="pick"><input type="radio" name="stamp" value="house"> House</label>
+            <label class="pick"><input type="radio" name="stamp" value="pear"> Pear</label>
+          </fieldset>
+          <label class="pick"><input type="checkbox" id="kiss"> Add a kiss</label>
+          <button class="btn">Fold it and throw it</button>
+        </form>
+      </div>
+      <div class="card-wrap">
+        <div class="card" id="card" aria-hidden="true">
+          <p class="card-msg" id="card-msg"></p>
+          <canvas id="stamp"></canvas>
+          <p class="card-to" id="card-to"></p>
+        </div>
+        <canvas id="plane" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <section class="last" id="last" aria-labelledby="h-last">
+      <div class="copy">
+        <h2 id="h-last">The last mile is yours</h2>
+        <p>Try <span id="prompt">a bicycle, from memory</span>. <button type="button" class="link" id="another">Something else?</button></p>
+      </div>
+      <div class="sheet"><canvas id="pad" role="img" aria-label="Blank drawing paper. Draw with a mouse, finger or stylus."></canvas></div>
+      <div class="tools">
+        <div role="group" aria-label="Drawing tool">
+          <button type="button" class="btn" data-tool="2H" aria-pressed="false">2H, faint</button>
+          <button type="button" class="btn" data-tool="HB" aria-pressed="true">HB</button>
+          <button type="button" class="btn" data-tool="6B" aria-pressed="false">6B, dark</button>
+          <button type="button" class="btn" data-tool="rubber" aria-pressed="false">Eraser</button>
+        </div>
+        <div>
+          <button type="button" class="btn" id="tear">Clear the page</button>
+          <button type="button" class="btn" id="save">Save drawing</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="end">
+      <canvas id="stub" aria-hidden="true"></canvas>
+      <div>
+        <h2 id="end-title">You left me a mile</h2>
+        <p id="end-copy">Nobody ever does that. Put me behind your ear and we'll call it even.</p>
+        <button type="button" class="btn" id="again">Take a new pencil</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/pencil.js"></script>
+  <script src="js/drawings.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+</html>

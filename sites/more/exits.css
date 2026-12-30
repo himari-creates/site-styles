@@ -1,0 +1,13 @@
+@layer exits {
+  :is(button,[role=button]):is(.settings__close,[data-close],[aria-label="Close" i],[aria-label="Dismiss" i],:has([data-icon=close])) {
+    display:grid!important; place-items:center!important; box-sizing:border-box!important;
+    width:44px!important; height:44px!important; padding:0!important; min-width:44px!important;
+    border:0!important; background:none!important; box-shadow:none!important; text-shadow:none!important;
+    border-radius:0!important; filter:none!important; font:16px/1 sans-serif!important;
+    &:not(:focus-visible) { outline:0!important }
+    &:focus-visible { outline:2px solid currentColor!important; outline-offset:-4px!important }
+    &:hover { opacity:.78 }
+    & svg { width:18px!important; height:18px!important; stroke-width:2!important }
+    &::before,&::after { content:none!important }
+  }
+}

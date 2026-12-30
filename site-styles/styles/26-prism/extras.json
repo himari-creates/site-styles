@@ -1,0 +1,16 @@
+{
+ "how": "Every part is a solid piece of glass that bends the wall behind it. The wall starts with fine rings and one beam. Replace them with this site’s own large drawing: `Prism.wall((pen, w, h) => { … })` gives you a 2D canvas pen in page pixels. Draw the subject there, big and dark, with stripes, type and solid shapes. Page text over it isn’t bent, only the wall and `k-title` letters are. Call `Prism.wall` again to change the drawing. `Prism.set({ dark: true })` puts the room lights out and the glass keeps glowing. `Prism.set({ material: \"diamond\" })` changes the glass to water, crown, flint, diamond or titanate, each with a stronger rainbow. `Prism.strike(element)` flashes light through one of the parts. `k-pane` is one great clear sheet. Let people drag it over the drawing. `Prism.say(heading, words)` changes a title.",
+ "parts": [
+  {
+   "name": "Room lights",
+   "note": "Prism.set({dark:true}) puts the lights out. material: water, crown, flint, diamond, titanate.",
+   "html": "<label class=\"k-switch\"><input type=\"checkbox\" role=\"switch\" checked id=\"lights\">Lights</label>"
+  },
+  {
+   "name": "Pane",
+   "note": "One big clear sheet to look through.",
+   "html": "<div class=\"k-pane\"><p>Look through me</p></div>"
+  }
+ ],
+ "script": "lights.onchange=()=>Prism.set({dark:!lights.checked})"
+}

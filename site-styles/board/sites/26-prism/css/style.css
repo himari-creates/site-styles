@@ -1,0 +1,143 @@
+@font-face { font-family: "Dela Gothic One"; font-display: block; src: url("../assets/fonts/dela-gothic-one.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/schibsted-grotesk.woff2") format("woff2"); }
+
+/* The glass itself is drawn in js/glass.js. This file only handles layout and lettering:
+   anything with data-g gets a piece of glass behind it. */
+:root {
+  color-scheme: light;
+  --wall: #cfd2d8;
+  --ink: #14111b;
+  --soft: #3d3946;
+  --edge: clamp(1rem, 4.5vw, 5rem);
+}
+:root[data-lights="off"] { color-scheme: dark; --wall: #08080c; --ink: #f1f2f7; --soft: #c0c0cf; }
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--wall); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { position: relative; color: var(--ink); font: 400 clamp(1rem, .96rem + .2vw, 1.125rem)/1.5 "Schibsted Grotesk", system-ui, sans-serif; overflow-x: clip; }
+canvas { display: block; }
+.stage { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+#glass { position: absolute; left: 0; top: 0; }
+main { position: relative; }
+
+h1, h2, .engraved { font: 400 clamp(2.9rem, 7.6vw, 8rem)/1.04 "Dela Gothic One", sans-serif; }
+h1 { font-size: clamp(4rem, 19.500vw, 23rem); line-height: .94; }
+.l { display: block; word-spacing: .16em; width: max-content; max-width: none; }
+.gl .l, .gl .ink { color: transparent; }
+.gl .l::selection { color: transparent; background: rgb(120 140 255 / .3); }
+
+/* ---------- navigation ---------- */
+.bar { position: fixed; z-index: 10; left: var(--edge); right: var(--edge); top: 14px; height: 64px; display: flex; align-items: center; gap: .8rem; padding: 0 1.3rem 0 .6rem; }
+#nav-glass { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.track { position: relative; flex: 1; min-width: 0; display: flex; height: 100%; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.track a { flex: 0 0 auto; padding: .55rem 1.05rem; color: var(--ink); text-decoration: none; font-weight: 600; }
+#lights { position: relative; flex: none; display: flex; align-items: center; gap: .7rem; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+#lights i { width: 62px; height: 32px; }
+
+/* ---------- layout ---------- */
+section { padding: 8rem var(--edge) 5rem; display: grid; gap: clamp(1.8rem, 4vw, 3rem); align-content: center; }
+.hero { min-height: 100svh; padding-bottom: 3rem; align-content: space-between; }
+.hero-row { display: flex; flex-wrap: wrap; gap: 1.6rem 2.5rem; align-items: flex-end; justify-content: space-between; }
+.hero .panel { flex: 0 1 32rem; }
+.pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; min-height: 96svh; }
+.flip > .panel { order: -1; }
+.panel { min-width: 0; padding: 2.4rem 2.5rem; display: grid; gap: 1.3rem; align-content: start; }
+.lead { font-size: 1.24em; line-height: 1.38; font-weight: 500; text-wrap: pretty; }
+.note { color: var(--soft); font-size: .92em; }
+.row { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.8rem; }
+.row .field { flex: 1 1 12rem; }
+.keys { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.screen { width: 100%; }
+#lanes { height: 230px; }
+#table { height: clamp(240px, 38vh, 350px); touch-action: pan-x; cursor: ns-resize; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.wide-tile { grid-column: 1 / -1; }
+.wide-tile p { max-width: 44rem; }
+.tiles dl { gap: .3rem; }
+.tiles dd { font: 400 clamp(1.5rem, 2.7vw, 2.8rem)/1.1 "Dela Gothic One", sans-serif; }
+.shop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
+.stack { display: grid; gap: 1.6rem; align-content: space-between; }
+.stack .panel { gap: 1.1rem; }
+.engraved { font-size: clamp(3.2rem, 14vw, 16rem); overflow: visible; }
+
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .8rem 1.4rem; }
+dt { color: var(--soft); font-size: .92em; line-height: 1.3; }
+dd { margin: 0; font-size: 1.4em; font-weight: 600; line-height: 1.25; }
+output { font-weight: 700; }
+
+/* ---------- controls: hit areas and labels only ---------- */
+.key, .keys button { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: .5rem 1.6rem; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
+.key.big { min-height: 72px; padding-inline: 2.3rem; font-size: 1.1em; }
+.gl .key:active, .gl .keys button:active { translate: 0 1px; }
+
+.field { display: block; }
+input[type="range"] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 48px; margin: 0; background: none; cursor: grab; }
+input[type="range"]:active { cursor: grabbing; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 40px; height: 40px; opacity: 0; }
+input[type="range"]::-moz-range-thumb { width: 40px; height: 40px; opacity: 0; }
+
+.tabs, .seg { display: flex; padding: 7px; }
+.tabs { justify-self: start; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tabs button, .seg label { position: relative; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; min-height: 50px; padding: .4rem 1.5rem; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-align: center; cursor: pointer; }
+.two { display: grid; grid-template-columns: 1fr 1fr; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: .6rem; }
+.check { display: flex; align-items: center; gap: .9rem; min-height: 44px; font-weight: 600; cursor: pointer; }
+.check input { appearance: none; -webkit-appearance: none; width: 70px; height: 36px; margin: 0; cursor: pointer; }
+input[type="text"] { width: 100%; min-height: 64px; padding: .4rem 1.4rem; border: 0; background: none; color: var(--ink); font: 400 1.5rem/1.2 "Dela Gothic One", sans-serif; }
+::placeholder { color: var(--soft); opacity: .8; }
+
+.bars { display: flex; align-items: flex-start; gap: clamp(.35rem, 1vw, 1rem); touch-action: none; }
+.bars button { flex: 1 1 0; min-width: 0; height: clamp(240px, 34vw, 440px); display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 2rem 0 1.7rem; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; user-select: none; }
+.bars button:nth-child(2) { height: calc(clamp(240px, 34vw, 440px) * .95); }
+.bars button:nth-child(3) { height: calc(clamp(240px, 34vw, 440px) * .9); }
+.bars button:nth-child(4) { height: calc(clamp(240px, 34vw, 440px) * .85); }
+.bars button:nth-child(5) { height: calc(clamp(240px, 34vw, 440px) * .8); }
+.bars button:nth-child(6) { height: calc(clamp(240px, 34vw, 440px) * .75); }
+.bars button:nth-child(7) { height: calc(clamp(240px, 34vw, 440px) * .7); }
+.bars button:nth-child(8) { height: calc(clamp(240px, 34vw, 440px) * .65); }
+kbd { font: inherit; }
+.note-panel { justify-self: start; max-width: 44rem; }
+
+.faq { display: grid; gap: 1rem; max-width: 60rem; }
+details { padding: 1.5rem 2.3rem; }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 44px; font-size: 1.2em; font-weight: 650; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 18px; height: 15px; background: currentColor; clip-path: polygon(50% 100%, 0 0, 100% 0); transition: rotate .3s; }
+[open] > summary::after { rotate: 180deg; }
+details p { max-width: 58ch; padding: .5rem 0 .8rem; }
+
+.pane { display: grid; place-items: center; height: min(62svh, 560px); touch-action: pan-y; cursor: grab; }
+.ink { font: 400 clamp(1.5rem, 5.2vw, 5.4rem)/1.1 "Dela Gothic One", sans-serif; width: max-content; pointer-events: none; user-select: none; }
+
+:focus-visible { outline: 3px solid #1f5cff; outline-offset: 4px; }
+[data-lights="off"] :focus-visible { outline-color: #9dbbff; }
+.track :focus-visible, .tabs :focus-visible { outline-offset: -4px; }
+label:has(> input[type="radio"]:focus-visible) { outline: 3px solid #1f5cff; outline-offset: -3px; }
+
+/* without WebGL 2 the page falls back to plain plates */
+.no-gl [data-g], .no-gl .bar { background: rgb(255 255 255 / .55); box-shadow: inset 0 0 0 1.500px rgb(255 255 255 / .8); }
+.no-gl [data-lights="off"] [data-g], .no-gl[data-lights="off"] .bar { background: rgb(255 255 255 / .1); }
+.no-gl input[type="range"] { appearance: auto; -webkit-appearance: auto; }
+.no-gl .check input { appearance: auto; -webkit-appearance: auto; }
+.no-gl .screen { background: #0b0a11; }
+.no-gl [aria-selected="true"], .no-gl [aria-current], .no-gl label:has(:checked) { font-weight: 800; }
+
+@media (max-width: 900px) {
+  .pair, .shop { grid-template-columns: minmax(0, 1fr); }
+  .flip > .panel { order: 0; }
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .panel { padding: 2rem 1.8rem; }
+  #lights span { display: none; }
+  .bars kbd { display: none; }
+  .bars button { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition: none !important; }
+}
+@media (max-width: 480px) { h2, .engraved { font-size: 2.2rem; } }

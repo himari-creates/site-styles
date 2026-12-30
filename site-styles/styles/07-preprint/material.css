@@ -1,0 +1,22 @@
+@font-face{font-family:Source;src:url(fonts/serif.woff2);font-weight:200 900}
+@font-face{font-family:Source;src:url(fonts/italic.woff2);font-style:italic;font-weight:200 900}
+@font-face{font-family:Pen;src:url(fonts/pen.woff2);font-weight:500}
+
+/* Warm rag stock, carbon ink and an editor’s vermilion pencil. */
+:root{--stock:#f6f1e3;--ink:#211e19;--red:#a82c1c;--faint:#857e70;--settle:cubic-bezier(.2,.74,.23,1)}
+/* Uncoated paper with uneven sizing and speckled fibres. */
+.paper{background-color:var(--stock);background-image:repeating-linear-gradient(111deg,#23351206 0 1px,transparent 1px 4px),radial-gradient(ellipse at 40% 35%,#fffdf559,transparent 70%),linear-gradient(104deg,#a8915710,transparent 25%,#af925710);color:var(--ink)}
+/* The journal imprint and section titles share a second ink. */
+.imprint{color:var(--red);font-weight:650}
+/* Rubber stamp with gaps where the pad ran dry. */
+.stamp{font:bold 1em/1.15 Source,serif;color:var(--stock);background:var(--red);padding:.15em .45em;filter:url(#worn);mix-blend-mode:multiply}
+/* Pencil with a slightly irregular baseline. */
+.pencil{font:500 1.55em/.99 Pen,cursive;color:var(--red);letter-spacing:-.025em}
+/* Copperplate linework sinks into the fibres. */
+.etch{mix-blend-mode:multiply;user-select:none;-webkit-user-drag:none}
+/* Two lengths of tick marks on a steel rule. */
+.measure{background:repeating-linear-gradient(to right,currentColor 0 1px,transparent 1px 10%) top left/100% 80% no-repeat,repeating-linear-gradient(to right,currentColor 0 1px,transparent 1px 2%) top left/100% 35% no-repeat;}
+/* A solid buff slip holds three observations. */
+.observations{background:#eadcb9;color:#302518;padding:.45em .8em;line-height:1.7;font-weight:550}
+/* Buff correction paper lifted at one end. */
+.slip{background-color:#eed9a7;background-image:repeating-linear-gradient(111deg,#23351206 0 1px,transparent 1px 4px);box-shadow:1px 2px 2px #41260638,3px 9px 14px -6px #422b0740;--ink:#372614;color:var(--ink)}

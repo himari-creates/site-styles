@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-template="faceplate">
+<head><link rel="stylesheet" href="../../exits.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missing Ink · Faceplate</title>
+  <meta name="description" content="Missing Ink, Faceplate edition. Solve a five-letter word in five guesses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Doto:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+<link rel="stylesheet" href="../puzzle.css">
+  <script defer src="../press/words.js"></script>
+  <script defer src="../puzzle.js"></script>
+</head>
+
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- FACEPLATE: the tuner dial is the page menu and its needle follows your reading; the knobs search, change the lamp and open setup -->
+  <header class="face metal">
+    <button class="face__menu" type="button" data-action="nav" aria-label="Open selector" aria-expanded="false"><span data-icon="menu"></span></button>
+    <a class="face__badge" href="#controls"><span class="face__brand">Missing Ink</span><span class="face__model">MI–05</span></a>
+    <div class="dial">
+      <nav class="dial__scale" data-nav aria-label="Pages on the dial"></nav>
+      <span class="dial__needle" aria-hidden="true"></span>
+    </div>
+    <div class="knobs">
+      <button class="knob" type="button" data-action="search" aria-label="Search"><span class="knob__cap"><span data-icon="search"></span></span><span class="knob__legend">Search</span></button>
+      <button class="knob knob--lamp" type="button" data-action="cycle" data-cycle="accent" aria-label="Change lamp colour"><span class="knob__cap"></span><span class="knob__legend">Lamp</span></button>
+      <button class="knob knob--setup" type="button" data-action="settings" aria-label="Setup" aria-expanded="false"><span class="knob__cap"><span data-icon="gear"></span></span><span class="knob__legend">Setup</span></button>
+    </div>
+  </header>
+
+  <div class="chassis">
+    <!-- SELECTOR BANK: one latching key per page -->
+    <aside class="bank metal" data-nav-keep>
+      <nav data-nav aria-label="Selector"></nav>
+      <nav class="bank__toc" data-toc aria-label="On this page"></nav>
+    <div class="legend"><span><b class="hit">A</b>Exact</span><span><b class="near">B</b>Misplaced</span><span><b class="miss">C</b>Absent</span></div>
+    </aside>
+
+    <main id="content" class="panel" data-pages>
+      <span class="screw" aria-hidden="true"></span><span class="screw screw--r" aria-hidden="true"></span>
+
+      <article class="page" id="controls" data-title="Play" data-group="Faceplate">
+ <div class="stage">
+ <section class="game">
+ <div class="caption"><span id="mode"></span> <button class="btn" id="practice"></button> <span>№ <span id="issue"></span></span> <time></time></div>
+ <h1>Missing Ink</h1>
+ <div class="display-case"><div id="board" aria-label="Guess history"></div></div>
+ <div id="notice" role="status"></div>
+ <div id="keys"></div>
+ <div class="actions"><button class="btn" id="reveal">Reveal hint</button></div>
+ <div id="clue" aria-live="polite"></div>
+ </section></div>
+ </article>
+ <article class="page" id="rules" data-title="Help" data-group="Faceplate">
+ <h1>How to play</h1>
+ <p class="lead">Find the five-letter word in five guesses. Type a word or tap the keys, then press Enter.</p>
+ <h2>Letter clues</h2><div class="legend"><span><b class="hit">A</b>Exact</span><span><b class="near">B</b>Misplaced</span><span><b class="miss">C</b>Absent</span></div>
+ <p>Exact letters are in the right spot. Misplaced letters belong somewhere else. An absent letter has no matches left. Repeated letters count only as often as they appear in the answer.</p>
+ <h2>Daily and practice</h2><p>A new word arrives at local midnight. Reveal a hint whenever you need one. Practice rounds leave your daily stats alone.</p>
+ <a class="btn btn--primary" href="#controls">Back to puzzle</a></article>
+ <article class="page" id="scores" data-title="Stats" data-group="Faceplate"><h1>Statistics</h1><p class="lead">Daily puzzles on this device · Faceplate</p><div id="summary"></div><h2>Winning guesses</h2><div id="chart"></div><a class="btn btn--primary" href="#controls">Back to puzzle</a></article>
+</main></div>
+<dialog><button id="close" aria-label="Close">×</button><div id="details"></div></dialog></body>
+</html>

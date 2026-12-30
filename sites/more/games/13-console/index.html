@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-template="console">
+<head><link rel="stylesheet" href="../../exits.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missing Ink</title>
+  <meta name="description" content="A daily five-letter puzzle in five tries. Play the console edition of Missing Ink.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+<link rel="stylesheet" href="../puzzle.css">
+  <script defer src="../press/words.js"></script>
+  <script defer src="../puzzle.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+
+    <!-- RAIL: wordmark, version menu, navigation, status and the settings wheel -->
+    <aside class="rail" data-nav-keep>
+      <a class="brand" href="#overview">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 8h15M10 14h15M3 20h15"/></svg>
+        <span class="brand__name">Missing Ink</span><span class="brand__sub">CLI</span>
+      </a>
+      <nav class="rail__nav" data-nav aria-label="Game"></nav>
+      <div class="rail__foot">
+        <p class="rail__status">Local session active</p>
+        <button class="tune" type="button" data-action="settings" aria-expanded="false"><span data-icon="gear"></span>Customize</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <!-- COMMAND BAR: search first; names the current section once the page scrolls -->
+      <header class="bar">
+        <button class="bar__menu" type="button" data-action="nav" aria-label="Open navigation" aria-expanded="false"><span data-icon="menu"></span></button>
+        <button class="command" type="button" data-action="search"><span data-icon="search"></span><span class="command__text">Search the game</span><kbd>⌘K</kbd></button>
+        <p class="bar__where" aria-hidden="true"><span data-slot="page-title"></span><span class="bar__section" data-slot="section-title"></span></p>
+        <button class="bar__gear" type="button" data-action="settings" aria-label="Customize" aria-expanded="false"><span data-icon="gear"></span></button>
+        <a class="btn btn--primary" href="#scores">My stats</a></header>
+
+      <main id="content" data-pages>
+
+        <article class="page" id="overview" data-title="Play" data-group="Console">
+ <div class="stage">
+ <section class="game">
+ <div class="caption"><span id="mode"></span> <button class="btn" id="practice"></button> <span>№ <span id="issue"></span></span> <time></time></div>
+ <h1>Missing Ink</h1>
+ <div id="board" aria-label="Guess history"></div>
+ <div id="notice" role="status"></div>
+ <div id="keys"></div>
+ <div class="actions"><button class="btn" id="reveal">Reveal hint</button></div>
+ <div id="clue" aria-live="polite"></div>
+ </section><aside class="terminal"><div class="termTitle"><span>›_ &nbsp; Output</span><span id="count"></span></div><div id="log"></div><div class="legend"><span><b class="hit">A</b>Exact</span><span><b class="near">B</b>Misplaced</span><span><b class="miss">C</b>Absent</span></div></aside></div>
+ </article>
+ <article class="page" id="rules" data-title="How to play" data-group="Console">
+ <h1>How to play</h1>
+ <p class="lead">Find the five-letter word in five guesses. Type a word or tap the keys, then press Enter.</p>
+ <h2>Letter clues</h2><div class="legend"><span><b class="hit">A</b>Exact</span><span><b class="near">B</b>Misplaced</span><span><b class="miss">C</b>Absent</span></div>
+ <p>Exact letters are in the right spot. Misplaced letters belong somewhere else. An absent letter has no matches left. Repeated letters count only as often as they appear in the answer.</p>
+ <h2>Daily and practice</h2><p>A new word arrives at local midnight. Reveal a hint whenever you need one. Practice rounds leave your daily stats alone.</p>
+ <a class="btn btn--primary" href="#overview">Back to puzzle</a></article>
+ <article class="page" id="scores" data-title="Statistics" data-group="Console"><h1>Statistics</h1><p class="lead">Daily puzzles on this device · Console</p><div id="summary"></div><h2>Winning guesses</h2><div id="chart"></div><a class="btn btn--primary" href="#overview">Back to puzzle</a></article></main>
+
+
+    </div>
+  </div>
+<dialog><button id="close" aria-label="Close">×</button><div id="details"></div></dialog></body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" class="cork"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lost &amp; Found | Tram line 7</title><link rel="stylesheet" href="material.css"><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head>
+<body><div id="viewport"><main>
+<aside>
+<header class="lift"><div class="sheet torn"></div><i class="tape"></i>
+<h1>Lost <em>&amp;</em><br>Found</h1>
+<button id="bell" aria-label="Ring the tram bell"><svg viewBox="0 0 112 115" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 12L98 4M49 27L34 13 53 8 70 15 55 27M25 95L14 110M75 95L93 109M10 104L95 98M3 113L105 107"/>
+<path d="M18 86Q14 64 17 35Q17 27 25 26L72 23Q80 23 81 32L84 88Q83 94 77 94L27 97Q18 97 18 86ZM18 34L9 41 11 85 18 91M22 42L75 39 77 65 23 68ZM49 42L50 66M22 72L78 69M24 90L79 87M34 32L59 30M39 36L61 34M16 53L5 51 4 60M82 46L91 44 92 55M27 61L39 47M34 61L42 52M55 58L65 46M41 78L59 77M42 82L60 81M41 86L59 85"/>
+<circle cx="30" cy="81" r="5"/><circle cx="71" cy="79" r="5"/><path d="M89 24L96 15M93 30L106 26M94 35L105 39"/></svg></button>
+<div class="ticket"><span>Tram line</span><b>7</b><small>№ 07486</small></div></header>
+<section class="search lift"><div class="sheet"></div><i class="pin"></i>
+<h2>Lost something?</h2><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" placeholder="Search the board" aria-label="Search the board"></label>
+<div id="results" hidden></div></section>
+<section class="memo lift"><div class="sheet torn"></div><i class="tape"></i><p>Pick a stop on the red<br>thread, or pull a find.</p><button id="saved">My claims</button></section>
+</aside>
+<svg id="cord" aria-hidden="true"></svg>
+<nav id="route" aria-label="Filter by tram stop"></nav>
+<section id="prints" aria-label="Found items"></section>
+<section id="corner" tabindex="-1"><div class="memo lift"><div class="sheet torn"></div><i class="tape"></i><h2>My claims</h2><button id="home">Return to the line</button></div><div id="stubs"></div></section>
+</main></div>
+<div id="focus" hidden><button id="back" data-home>Back to the board</button><div id="findView"></div><section id="record" class="lift" aria-label="Lost property record"></section></div>
+<div id="status" role="status" class="lift"></div><div id="announce" aria-live="polite"></div>
+</body></html>

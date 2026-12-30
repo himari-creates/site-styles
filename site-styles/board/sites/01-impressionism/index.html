@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-palette="Lilies" data-light="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wet Paint: a website template that paints itself</title>
+  <meta name="description" content="An impressionist website template. Mix your own colours, keep the blocks you like, download the page.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/wet-paint.css">
+  <link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top">Wet Paint</a>
+    <ul>
+      <li><a href="#wallpaper" data-studio>Wallpaper</a></li>
+      <li><a href="#cards">Blocks</a></li>
+      <li><a href="#build" data-studio>Build a page</a></li>
+    </ul>
+    <button type="button" class="btn small" id="mixer-open" aria-expanded="false" aria-controls="mixer" data-studio>Mix colours</button>
+    <button type="button" class="nav-toggle" aria-expanded="false">Menu</button>
+  </nav>
+
+  <main id="blocks">
+    <header class="block hero" id="top" data-block="Hero">
+      <div class="painting" data-scene="water" data-seed="8" data-bare="left:.4" data-bleed="top right" data-bare-narrow="bottom:.5" data-bleed-narrow="top left right"></div>
+      <div class="stack">
+        <h1>Wet<br>paint</h1>
+        <p class="lead">A website template that paints itself. Mix the colours, keep the blocks you like, bin the rest.</p>
+        <div class="row"><a class="btn large" href="#wallpaper">Paint something</a><a class="link" href="#cards">See the blocks</a></div>
+      </div>
+    </header>
+
+    <section class="block" id="wallpaper" data-studio aria-labelledby="h-wall">
+      <div class="head"><h2 id="h-wall">Paint a wallpaper</h2><p>Six loose scenes, painted from scratch each time. None of them is a picture of anywhere in particular, so they'll go behind most things.</p></div>
+      <div class="painting" id="wall" data-scene="garden" data-seed="3" data-bleed="all" style="--shape:16/9"></div>
+      <div class="wall-tools">
+        <div class="chips" id="scenes" role="group" aria-label="Scene"></div>
+        <label class="field">Brush size<input type="range" id="wall-brush" min=".55" max="2.2" step=".05" value="1"></label>
+        <label class="field">Save it for<select id="wall-size"><option value="3840x2160">Desktop, 3840 by 2160</option><option value="2880x1800">Laptop, 2880 by 1800</option><option value="1290x2796">Phone, 1290 by 2796</option><option value="2048x2048">Square, 2048 by 2048</option></select></label>
+        <div class="row"><button type="button" class="btn" id="wall-save">Save wallpaper</button><button type="button" class="btn quiet" id="wall-again">Paint it again</button><button type="button" class="link" id="wall-hero">Use it in the hero</button></div>
+      </div>
+    </section>
+
+    <section class="block" id="cards" data-block="Cards">
+      <div class="head"><h2>Three things, side by side</h2><p>Each picture is one line of HTML. Change its number and it's painted again, differently.</p></div>
+      <div class="grid">
+        <article class="card"><div class="painting" data-scene="meadow" data-seed="4"></div><h3>The first thing</h3><p>A sentence or two about it. If you need three, it's probably two things.</p><a href="#">Read about it</a></article>
+        <article class="card"><div class="painting" data-scene="sky" data-seed="6"></div><h3>The second thing</h3><p>Cards wrap by themselves, so add a fourth or take this one away.</p><a href="#">Read about it</a></article>
+        <article class="card"><div class="painting" data-scene="willow" data-seed="2"></div><h3>The third thing</h3><p>Swap the painting for a photograph whenever you have a good one.</p><a href="#">Read about it</a></article>
+      </div>
+    </section>
+
+    <section class="block" id="split" data-block="Picture and words">
+      <div class="split">
+        <div class="painting" data-scene="sunrise" data-seed="5" style="--shape:5/5.4"></div>
+        <div class="stack">
+          <h2>A picture and some words</h2>
+          <p class="lead">For the one thing you'd say if you only had a minute.</p>
+          <ul class="ticks"><li>Add the class "flip" to swap sides</li><li>Set the shape of any picture with --shape</li><li>On a phone the picture goes on top</li></ul>
+          <a class="btn" href="#">Do the main thing</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="gallery" data-block="Gallery" data-filter>
+      <div class="head"><h2>A wall to hang things on</h2>
+        <div class="chips" role="group" aria-label="Filter"><button type="button" data-show="all" aria-pressed="true">Everything</button><button type="button" data-show="water" aria-pressed="false">By the water</button><button type="button" data-show="land" aria-pressed="false">On land</button></div></div>
+      <div class="gallery">
+        <div class="wide" data-kind="water"><button type="button" data-enlarge="Morning, before anyone was up"><div class="painting" data-scene="water" data-seed="21" aria-label="Water with drifting flowers"></div></button></div>
+        <div data-kind="land"><button type="button" data-enlarge="The long way home"><div class="painting" data-scene="meadow" data-seed="17" aria-label="A meadow under cloud"></div></button></div>
+        <div data-kind="land"><button type="button" data-enlarge="Overgrown, on purpose"><div class="painting" data-scene="garden" data-seed="12" aria-label="A garden path"></div></button></div>
+        <div data-kind="water"><button type="button" data-enlarge="Six in the morning"><div class="painting" data-scene="sunrise" data-seed="9" aria-label="Sun over a harbour"></div></button></div>
+        <div data-kind="land"><button type="button" data-enlarge="Shade, eventually"><div class="painting" data-scene="willow" data-seed="14" aria-label="Hanging branches"></div></button></div>
+      </div>
+    </section>
+
+    <section class="block" id="numbers" data-block="Numbers">
+      <dl class="numbers"><div><dt>wallpapers</dt><dd>6</dd></div><div><dt>palettes, plus yours</dt><dd>10</dd></div><div><dt>blocks</dt><dd>15</dd></div><div><dt>image files</dt><dd>0</dd></div></dl>
+    </section>
+
+    <section class="block" id="steps" data-block="Steps">
+      <div class="split flip">
+        <div class="painting" data-scene="garden" data-seed="30" style="--shape:4/4.6"></div>
+        <div>
+          <div class="head"><h2>How it goes</h2></div>
+          <ol class="steps">
+            <li><div><h3>Mix</h3><p>Pick four colours, or let it shuffle some for you.</p></div></li>
+            <li><div><h3>Choose</h3><p>Turn blocks on and off, and move them into order.</p></div></li>
+            <li><div><h3>Rewrite</h3><p>Every sentence here is a placeholder. Say your own thing.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tabs" data-block="Tabs" data-tabs>
+      <div class="tabs" role="tablist" aria-label="More detail">
+        <button type="button" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">What</button>
+        <button type="button" role="tab" id="tab-b" aria-controls="panel-b">Where</button>
+        <button type="button" role="tab" id="tab-c" aria-controls="panel-c">When</button>
+      </div>
+      <div class="split" role="tabpanel" id="panel-a" aria-labelledby="tab-a"><p class="lead">Tabs are for things people compare, or for detail most of them won't need. Arrow keys work, too.</p><div class="painting" data-scene="water" data-seed="33" style="--shape:16/8"></div></div>
+      <div class="split" role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden><p class="lead">Say where to find you. A picture of the front door is worth more than a map.</p><div class="painting" data-scene="meadow" data-seed="35" style="--shape:16/8"></div></div>
+      <div class="split" role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden><p class="lead">Opening times go here. Include the day you're closed, because that's the one people come on.</p><div class="painting" data-scene="sunrise" data-seed="37" style="--shape:16/8"></div></div>
+    </section>
+
+    <section class="block" id="quotes" data-block="Quotes" data-carousel>
+      <div class="head"><h2>Kind words</h2></div>
+      <div class="track" tabindex="0" role="group" aria-label="Quotes">
+        <figure class="quote"><blockquote>Put something a customer really said here. Leave the odd grammar in.</blockquote><figcaption class="person"><span class="avatar">AB</span><span><b>Their name</b><br>What they do</span></figcaption></figure>
+        <figure class="quote"><blockquote>Short ones are read. Long ones are admired from a distance.</blockquote><figcaption class="person"><span class="avatar" style="--tint:var(--accent-pale)">CD</span><span><b>Someone else</b><br>Somewhere else</span></figcaption></figure>
+        <figure class="quote"><blockquote>A slightly critical one makes the others easier to believe.</blockquote><figcaption class="person"><span class="avatar" style="--tint:var(--light-pale)">EF</span><span><b>An honest friend</b><br>Still a customer</span></figcaption></figure>
+      </div>
+      <div class="row"><button type="button" class="btn quiet small" data-step>Back</button><button type="button" class="btn quiet small" data-step>Next</button></div>
+    </section>
+
+    <section class="block" id="prices" data-block="Prices">
+      <div class="head"><h2>What it costs</h2></div>
+      <div class="grid">
+        <div class="panel"><h3>Sketch</h3><p class="price">$0</p><ul class="ticks"><li>The useful part</li><li>For as long as you like</li></ul><a class="btn quiet" href="#">Start with this</a></div>
+        <div class="panel pick"><h3>Study</h3><p class="price">$12 <small>a month</small></p><ul class="ticks"><li>Everything in Sketch</li><li>The part people ask for</li><li>A person who replies</li></ul><a class="btn" href="#">Choose Study</a></div>
+        <div class="panel"><h3>Salon</h3><p class="price">$40 <small>a month</small></p><ul class="ticks"><li>Everything in Study</li><li>For more than one of you</li></ul><a class="btn quiet" href="#">Choose Salon</a></div>
+      </div>
+    </section>
+
+    <section class="block" id="table" data-block="Table">
+      <div class="head"><h2>In a table</h2></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Timetable"><table>
+        <thead><tr><th scope="col">Day</th><th scope="col">Doors</th><th scope="col">What's on</th><th scope="col">Places</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Thursday</th><td>10:00</td><td>Drawing outdoors, weather allowing</td><td><span class="tag">Plenty</span></td></tr>
+          <tr><th scope="row">Friday</th><td>14:00</td><td>Mixing greens that don't look like pea soup</td><td><span class="tag accent">3 left</span></td></tr>
+          <tr><th scope="row">Saturday</th><td>09:30</td><td>All day, with lunch</td><td><span class="tag light">Full</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="block" id="questions" data-block="Questions">
+      <div class="split" style="align-items:start">
+        <h2>Fair questions</h2>
+        <div>
+          <details class="ask" name="ask" open><summary>Can I use my own photographs?</summary><p>Yes. Put an image where the painting is. They sit well together if the photo has room to breathe.</p></details>
+          <details class="ask" name="ask"><summary>Will my colours be readable?</summary><p>You choose the hue and how strong it is. The template sets how light or dark each part is, so the lettering stays clear.</p></details>
+          <details class="ask" name="ask"><summary>Do I need to install anything?</summary><p>No. It's HTML, CSS and a little JavaScript. Put the folder online and it works.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="contact" data-block="Form">
+      <div class="head"><h2>Say hello</h2><p>One of every kind of field. Delete the ones you don't need, which is most of them.</p></div>
+      <form class="form" data-thanks="That worked, but it hasn't gone anywhere yet. Connect the form first.">
+        <label class="field">Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label class="field">Email<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="field">It's about<select name="about"><option>A question</option><option>A booking</option><option>Something else</option></select></label>
+        <label class="field">When<input type="date" name="when"></label>
+        <label class="field whole">What's on your mind?<textarea name="message"></textarea></label>
+        <fieldset><legend>Reply by</legend><label class="check"><input type="radio" name="reply" value="email" checked>Email</label><label class="check"><input type="radio" name="reply" value="phone">Phone</label></fieldset>
+        <fieldset><legend>Also</legend><label class="check"><input type="checkbox" name="news">Send me news</label><label class="check switch"><input type="checkbox" role="switch" name="urgent">It's urgent</label></fieldset>
+        <label class="field">How soon<input type="range" name="soon" min="0" max="10" value="4"></label>
+        <div><p id="people-label"><b>How many of you</b></p><div class="count" data-count><button type="button" class="btn quiet small" aria-label="Fewer">−</button><input type="number" name="people" min="1" max="12" value="2" aria-labelledby="people-label"><button type="button" class="btn quiet small" aria-label="More">+</button></div></div>
+        <div class="whole"><button class="btn large">Send it</button></div>
+      </form>
+    </section>
+
+    <section class="block" id="bits" data-block="Small parts">
+      <div class="head"><h2>Small parts</h2><p>Lift any of these on its own.</p></div>
+      <div class="grid" style="--min:20rem">
+        <div class="stack"><h3>Buttons</h3><div class="row"><button type="button" class="btn">Main</button><button type="button" class="btn quiet">Quiet</button><button type="button" class="btn" disabled>Not yet</button></div><div class="row"><button type="button" class="btn small">Small</button><button type="button" class="link">Just a link</button></div></div>
+        <div class="stack"><h3>Labels</h3><div class="row"><span class="tag">New</span><span class="tag accent">Nearly gone</span><span class="tag light">Later</span></div><div class="row"><span class="avatar">JM</span><span class="avatar" style="--tint:var(--accent-pale)">BM</span><span class="avatar" style="--tint:var(--light-pale)">+4</span></div></div>
+        <div class="stack"><h3>Things that open</h3><div class="row"><button type="button" class="btn quiet" data-open="#hello-dialog">A dialog</button><button type="button" class="btn quiet" data-toast="Here's a passing remark.">A remark</button></div><div class="row"><details class="menu"><summary class="btn quiet">A menu</summary><div><a href="#bits">First choice</a><a href="#bits">Second choice</a><a href="#bits">Third choice</a></div></details><button type="button" class="link" data-tip aria-describedby="tip-a">A hint<span class="tip" role="tooltip" id="tip-a">Hints are for extras, never for anything important.</span></button></div></div>
+        <div class="stack"><h3>Progress</h3><span class="progress" role="progressbar" aria-label="Painting" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--value:64%;width:100%"><i></i></span><p class="soft">64% dry</p></div>
+        <div class="stack"><h3>Finding your way</h3><ul class="crumbs"><li><a href="#">Home</a></li><li><a href="#">Work</a></li><li aria-current="page">This page</li></ul><ul class="pages"><li><a href="#bits">1</a></li><li><a href="#bits" aria-current="page">2</a></li><li><a href="#bits">3</a></li></ul></div>
+        <div class="stack"><h3>Notices</h3><div class="notice" style="width:100%"><p>We're closed on Monday.</p><button type="button" class="link" data-close>Fine</button></div><hr class="rule" style="width:100%"></div>
+      </div>
+      <dialog class="dialog" id="hello-dialog" aria-labelledby="hello-title"><form method="dialog"><h3 id="hello-title">Are you sure?</h3><p>Use a dialog when someone has to decide something before carrying on.</p><div class="row"><button class="btn">Yes, go on</button><button class="btn quiet">No, go back</button></div></form></dialog>
+    </section>
+
+    <section class="block banner" id="banner" data-block="Banner">
+      <div class="painting" data-scene="meadow" data-seed="51" data-bleed="left right"></div>
+      <div class="panel"><h2>Letters, now and then</h2><p>One short email when there's something to say.</p>
+        <form class="inline-form" data-thanks="Lovely. (Connect this form to your mailing list before you launch.)"><label class="field">Email<input type="email" name="email" autocomplete="email" required></label><button class="btn">Sign up</button></form></div>
+    </section>
+
+    <section class="block" id="build" data-studio aria-labelledby="h-build">
+      <div class="split" style="align-items:start">
+        <div class="stack builder-words"><h2 id="h-build">Build a page</h2><p class="lead">Untick what you don't want and move the rest about. The page around you changes as you go.</p><p>When it looks right, download it. Save the file in the same folder as this one and it's yours, colours and all.</p><div class="row"><button type="button" class="btn large" id="download">Download my page</button><button type="button" class="link" id="reset">Put it all back</button></div></div>
+        <ol class="builder" id="builder"></ol>
+      </div>
+    </section>
+
+    <footer class="block footer" id="footer" data-block="Footer">
+      <hr class="rule">
+      <div class="cols">
+        <div class="stack"><p class="brand">Wet Paint</p><p class="soft">Your address, your small print, and one line that sounds like you.</p></div>
+        <div><h3>Look</h3><ul><li><a href="#cards">Cards</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#prices">Prices</a></li></ul></div>
+        <div><h3>Talk</h3><ul><li><a href="#contact">Say hello</a></li><li><a href="#questions">Questions</a></li></ul></div>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="mixer panel" id="mixer" aria-label="Mix colours" hidden data-studio>
+    <div class="mixer-top"><h3>Mix colours</h3><button type="button" class="link" id="mixer-close">Close</button></div>
+    <div class="pots" id="pots" role="radiogroup" aria-label="Pigment"></div>
+    <p class="hint" id="pot-note"></p>
+    <label class="field">Colour<input type="range" id="hue" min="0" max="359"></label>
+    <label class="field">Strength<input type="range" id="strength" min="0" max="100"></label>
+    <div class="row"><button type="button" class="btn small" id="shuffle">Shuffle</button><label class="check switch"><input type="checkbox" role="switch" id="dusk">Dusk</label></div>
+    <div class="palettes" id="palettes" role="group" aria-label="Palettes"></div>
+    <p class="hint" id="readable" role="status"></p>
+    <button type="button" class="link" id="copy-mix">Copy these colours for my page</button>
+  </aside>
+
+  <script src="js/colour.js"></script>
+  <script src="js/painter.js"></script>
+  <script src="js/wet-paint.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

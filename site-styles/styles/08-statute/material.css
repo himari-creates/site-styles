@@ -1,0 +1,59 @@
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/3.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/4.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Mrs Saint Delafield';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/5.ttf) format('truetype');
+}
+@font-face{font-family:"Oooh Baby";src:url(fonts/script.ttf)}
+
+/* Archival inks and two shades of rag stock. */
+:root{--wine:#821e23;--carbon:#301f18;--rag:#f5e9ca;--vellum:#fff6df;--brass:#976529;--rule:#9c7254}
+/* Fine chain lines and scattered fibres in warm laid paper. */
+.laid{background-color:var(--rag);background-image:repeating-linear-gradient(111deg,#23351206 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,#87430008 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,transparent 0 35px,#93551109 35px 36px),radial-gradient(ellipse,#fffae6aa,transparent 78%);color:var(--carbon)}
+/* A pressed fold in thin ivory survey stock. */
+.fold{background-color:var(--vellum);background-image:repeating-linear-gradient(111deg,#23351206 0 1px,transparent 1px 4px),linear-gradient(90deg,transparent 46%,#97713216 49.8%,#68441835 50%,#fffdf6cc 50.3%,transparent 54%),linear-gradient(transparent 48%,#8e6a3521 50%,#fffefa 50.3%,transparent 54%);box-shadow:inset 0 0 26px #99590c23,0 2px 3px #3f210c50,3px 10px 21px #48230338}
+/* Copperplate ink soaks into the underlying sheet. */
+.intaglio{mix-blend-mode:multiply;filter:contrast(1.06)}
+/* Raised sealing wax with a hard contact shadow. */
+.lac{filter:drop-shadow(1px 3px 1px #36090080) drop-shadow(3px 8px 5px #43140344)}
+/* Ribbed silk with gold selvages and a swallowtail cut. */
+.silk{background:repeating-linear-gradient(0deg,#20000030 0 1px,transparent 1px 3px),linear-gradient(90deg,#51090e,#bb2931 6%,#e7b46a 7% 9%,#80111e 10%,#bc2432 45%,#76101d 90%,#edad5f 91% 93%,#710918 94%);clip-path:polygon(0 0,100% 0,100% 100%,50% 81%,0 100%)}
+/* Ivory mount and a surveyor’s wash of walnut ink. */
+.plate{background:#fff5d9;box-shadow:0 3px 12px #54290c26}
+.deposition{background:#ad773119;padding:.68em .9em;line-height:1.4;font-weight:500}

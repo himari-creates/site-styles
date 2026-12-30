@@ -1,0 +1,12 @@
+/* Prism: bevelled glass on a pale studio wall. style.js traces the light. */
+@font-face { font-family: "Dela Gothic One"; font-display: block; src: url(fonts/dela-gothic-one.woff2) format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 700; font-display: swap; src: url(fonts/schibsted-grotesk.woff2) format("woff2"); }
+:root {
+  --wall: #cfd2d8; --glass-ink: #14111b; --glass-soft: #3d3946; --beam: #1f5cff;
+  --ground: var(--wall); --ink: var(--glass-ink); --soft: var(--glass-soft); --focus: var(--beam);
+  --body: "Schibsted Grotesk", system-ui, sans-serif; --display: "Dela Gothic One", sans-serif; --display-weight: 400;
+  color-scheme: light;
+}
+:root[data-lights="off"] { --wall: #08080c; --glass-ink: #f1f2f7; --glass-soft: #c0c0cf; --beam: #9dbbff; color-scheme: dark; }
+.prism-stage { position: absolute; z-index: 0; inset: 0; overflow: clip; pointer-events: none; }
+.prism-stage canvas { position: absolute; left: 0; top: 0; display: block; }

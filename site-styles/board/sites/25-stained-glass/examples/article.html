@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="sg-sea" data-sg-hour="18.6">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The wave and the mountain · Stained glass example</title>
+<link rel="stylesheet" href="../kit/stained-glass.css">
+<script src="../site/pictures.js" defer></script>
+<script src="../kit/stained-glass.js" defer></script>
+<style>
+@font-face { font-family: "Literata"; src: url(../site/fonts/literata.woff2) format("woff2"); font-weight: 200 900; }
+@font-face { font-family: "Literata"; src: url(../site/fonts/literata-italic.woff2) format("woff2"); font-weight: 200 900; font-style: italic; }
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+body { margin: 0; background: #0f1519; color: #e6e4dc; font: 380 20px/1.62 "Literata", Georgia, serif; }
+h1, h2, p, dl, dd { margin: 0; }
+.picture { display: block; width: min(1240px, calc(100% - 32px)); aspect-ratio: 960 / 645; margin: 16px auto 0; --sg-size: 34; --sg-lead: 2.8; --sg-rim: 8; --sg-cast: 1; --sg-came: lead; --sg-bend: .5; }
+article { width: min(680px, calc(100% - 40px)); margin: 0 auto; position: relative; padding: clamp(60px, 11vw, 140px) 0 90px; }
+h1 { font-size: clamp(42px, 7.2vw, 78px); line-height: 1.04; font-weight: 640; letter-spacing: -.025em; text-wrap: balance; }
+.by { color: #b5bab8; margin: 20px 0 44px; }
+p + p { margin-top: 1.1em; }
+.cap { float: left; font-size: 5.1em; line-height: .86; font-weight: 850; padding: 0 .1em .02em 0; margin-right: .04em; --sg-lead: 4; --sg-colours: #fff, #e8b04a; }
+.sg-divider { margin: 56px 0; --sg-cut: waves; height: 26px; --sg-size: 34; --sg-colours: #2f6f9c, #6fb7bd, #cfe3da, #3f8f86; }
+h2 { font-size: 30px; line-height: 1.2; font-weight: 640; margin-bottom: 16px; }
+.sg-panel { margin: 44px 0; font-size: 18px; } .sg-panel dl { display: grid; grid-template-columns: 7em 1fr; gap: 8px 16px; } .sg-panel dt { font-weight: 700; }
+.size { display: grid; grid-template-columns: auto minmax(0, 260px); align-items: center; gap: 18px; font-size: 17px; color: #b5bab8; margin-bottom: 40px; }
+:focus-visible { outline: 3px solid #ffd24a; outline-offset: 3px; }
+@media (max-width: 600px) { body { font-size: 18px; } .picture { --sg-size: 17; --sg-lead: 1.8; --sg-rim: 5; } .sg-panel dl { grid-template-columns: 1fr; gap: 0; } .sg-panel dd { margin-bottom: 10px; } .sg-panel { padding: 22px; } }
+</style>
+</head>
+<body>
+<div class="picture" data-sg="picture"><img data-picture="wave" alt="Under the Wave off Kanagawa: a huge wave curls over three boats, with Mount Fuji small behind it"></div>
+<article>
+  <h1>The wave and the mountain</h1>
+  <p class="by">Hokusai’s most copied print is really a picture of Mount Fuji.</p>
+  <label class="size">Text size <span class="sg-slider" data-sg><input type="range" min="17" max="26" value="20" id="size"></span></label>
+  <div id="text">
+  <p><span class="cap" data-sg="letters">L</span>ook past the water and it’s there, small and white, sitting low between two swells. Katsushika Hokusai was about seventy when the print came out, around 1831, as part of a series called <i>Thirty-six Views of Mount Fuji</i>. The series sold so well that it grew to forty-six.</p>
+  <p>Three boats are caught under the wave, their rowers bent flat. Nothing in the scene has broken yet. The foam ends in small hooks, and the biggest of them hangs right over the mountain, which from here looks like one more wave.</p>
+  <div class="sg-divider" data-sg role="separator"></div>
+  <h2>A new blue</h2>
+  <p>The colour was part of the appeal. Prussian blue, a synthetic pigment first made in Berlin in the early 1700s, had become cheap enough in Japan to use across a whole sheet. It kept its strength where older plant blues faded.</p>
+  <div class="sg-panel" data-sg><dl><dt>Title</dt><dd>Under the Wave off Kanagawa</dd><dt>Made</dt><dd>About 1831, in Edo, now Tokyo</dd><dt>Printed</dt><dd>From carved woodblocks, on mulberry paper</dd><dt>Size</dt><dd>About 25 by 37 cm</dd></dl></div>
+  <p>Hokusai drew the design, but other hands cut the blocks and others again rubbed the paper down onto them, one colour at a time. Early copies are sharp. In later ones the lines are worn, and the sky has lost its cloud.</p>
+  </div>
+</article>
+<script>document.getElementById("size").addEventListener("input", (e) => { document.getElementById("text").style.fontSize = e.target.value + "px"; });</script>
+</body>
+</html>

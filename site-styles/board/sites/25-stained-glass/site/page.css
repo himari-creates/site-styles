@@ -1,0 +1,135 @@
+/* This page only. The kit doesn't need any of it. */
+@font-face { font-family: "Grenze Gotisch"; src: url(fonts/grenze-gotisch.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
+:root { --wall: #eceeeb; --ink: #1c1f22; --soft: #4d5458; --line: #c9cecb; --well: #dfe3e0; --gap: clamp(16px, 4vw, 56px); color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 92px; }
+:root.night { --wall: #131518; --ink: #eceae4; --soft: #b3b6b4; --line: #34383c; --well: #1d2024; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 400 19px/1.45 "Alegreya Sans", "Gill Sans", sans-serif; transition: background-color .8s, color .8s; }
+h1, h2, h3, p, pre { margin: 0; }
+h2 { font: 600 clamp(38px, 4.6vw, 62px)/1 "Grenze Gotisch", serif; }
+h3 { font: 600 27px/1.1 "Grenze Gotisch", serif; }
+.lead { font-size: 21px; max-width: 58ch; text-wrap: pretty; }
+code { font: 500 .84em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #b26a00; outline-offset: 3px; }
+.night :focus-visible { outline-color: #ffd24a; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* top */
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--gap); background: var(--wall); transition: background-color .8s; }
+.top .sg-nav { --sg-lead: 3.5; }
+.top .sg-nav > * { min-height: 46px; padding: 6px clamp(10px, 2vw, 24px); }
+.hour { display: flex; align-items: center; gap: 14px; }
+.hour-text { white-space: nowrap; }
+.hour-glass { display: block; width: 104px; height: 53px; --sg-lead: 2.4; --sg-rim: 4; }
+.hour-glass input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; }
+.hour-glass:has(:focus-visible) { outline: 3px solid var(--sg-focus); outline-offset: 3px; }
+
+/* hero */
+.hero { padding: 6px var(--gap) 0; }
+.hero h1 { --f: clamp(9px, 1.6vw, 24px); --sg-ground: rays; --sg-size: clamp(56px, 8.2vw, 118px); --sg-lead: clamp(2.6px, .42vw, 6px); --sg-accent: 0; --sg-vary: .55; --sg-cast: .9; --sg-seed: 21; --sg-colours: #2c56b8, #f2bb45, #f4ecd4, #f2bb45, #f4ecd4; --sg-frame-kind: stone; --sg-frame: var(--f);
+  display: grid; place-items: center; height: clamp(230px, 46vw, 560px); font: 700 min(268px, calc((100vw - 2 * var(--gap) - 2 * var(--f)) / 5.2))/.9 "Grenze Gotisch", serif; text-align: center; padding: 0 0 .06em; white-space: nowrap; }
+.hero-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px var(--gap); padding: clamp(80px, 9vw, 130px) 0 0; align-items: start; position: relative; }
+.hero-text .lead { font-size: clamp(21px, 2vw, 27px); line-height: 1.35; }
+
+/* code */
+.snippet { position: relative; min-width: 0; }
+.snippet pre { background: var(--well); padding: 18px 100px 18px 20px; border-radius: 8px; overflow-x: auto; font-size: 17px; white-space: pre-wrap; overflow-wrap: anywhere; transition: background-color .8s; }
+.copy { font: 700 16px/1 "Alegreya Sans", sans-serif; min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--ink); color: var(--wall); cursor: pointer; }
+.snippet .copy { position: absolute; top: 10px; right: 10px; }
+
+/* make */
+main > section + section { margin-top: clamp(90px, 11vw, 170px); }
+.make { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px var(--gap); padding: 0 var(--gap); align-items: start; }
+.bench { position: sticky; top: 82px; display: grid; gap: 14px; }
+.bench pre { max-height: 168px; overflow-y: auto; }
+.kinds { display: flex; flex-wrap: wrap; gap: 4px; }
+.kinds button { font: 700 18px/1 "Alegreya Sans", sans-serif; min-height: 44px; padding: 0 14px; border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
+.kinds button:hover { background: var(--well); }
+.kinds [aria-pressed="true"] { background: var(--ink); color: var(--wall); }
+.stage { height: clamp(260px, calc(100vh - 480px), 480px); display: grid; place-items: center; }
+.stage > div { width: 100%; height: 100%; display: grid; grid-template: 100% / 100%; place-items: center; }
+.extra { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.extra:empty { display: none; }
+.extra input[type="text"] { font: 400 18px/1 "Alegreya Sans", sans-serif; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--soft); border-radius: 6px; background: none; color: inherit; min-width: 0; flex: 1; }
+.extra .pick { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 6px; background: var(--ink); color: var(--wall); font-weight: 700; cursor: pointer; }
+.pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.pick:has(:focus-visible) { outline: 3px solid #b26a00; outline-offset: 3px; }
+
+.shelf { display: grid; gap: 52px; }
+.set h3 { margin-bottom: 4px; }
+.set > p { color: var(--soft); margin-bottom: 14px; }
+.set[hidden] { display: none; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 14px; }
+.swatch { display: block; padding: 0; border: 0; background: none; font: 400 17px/1.2 "Alegreya Sans", sans-serif; color: inherit; cursor: pointer; text-align: left; border-radius: 4px; }
+.swatch i { display: block; height: 92px; margin-bottom: 7px; }
+.swatch:hover i { --sg-lit: 1.25; }
+.swatch[aria-pressed="true"] span { font-weight: 800; }
+.dials { display: grid; gap: 14px; }
+.dial { display: grid; grid-template-columns: 108px minmax(0, 1fr) 48px; align-items: center; gap: 14px; }
+.dial output { font-variant-numeric: tabular-nums; }
+.brand { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.brand input { width: 56px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+
+/* what's on the stage */
+#stage .piece-window { width: min(100%, 420px); height: min(100%, 380px); }
+#stage .piece-words { font: 800 clamp(70px, 9vw, 150px)/1 "Grenze Gotisch", serif; padding: 18px 28px; text-align: center; max-width: 100%; white-space: nowrap; }
+#stage .piece-picture { height: 100%; min-height: 0; aspect-ratio: var(--ratio, .845); max-width: 100%; }
+#stage .piece-picture > img { position: absolute; inset: 0; }
+#stage .piece-drawing { height: min(100%, 380px); aspect-ratio: 1; }
+#stage .sg-nav { width: min(100%, 560px); }
+#stage .sg-tabs { width: min(100%, 480px); }
+#stage .sg-card { max-width: 420px; }
+#stage .sg-button { font-size: 24px; min-height: 66px; padding-inline: 2em; }
+.sg-card h3, .sg-dialog h3 { margin-bottom: 8px; }
+
+/* parts */
+.parts, .sites, .images { padding: 0 var(--gap); }
+.parts > .lead, .sites > .lead, .images > .lead { margin-top: 12px; }
+.part-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px var(--gap); margin-top: 48px; }
+.part-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.part-head .copy { background: none; color: var(--ink); font-weight: 700; padding: 0 6px; }
+.live { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.live > :is(.sg-nav, .sg-tabs, .sg-card, .sg-slider, .sg-progress, .sg-divider, label:has(.sg-field)) { flex: 1 1 100%; }
+.live label .sg-field { margin-top: 6px; }
+.sg-dialog form { display: flex; gap: 12px; margin-top: 22px; }
+
+/* sites */
+.site-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+.site-list a { text-decoration: none; display: grid; align-content: start; gap: 4px; }
+.site-list img { width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 10px; box-shadow: 0 0 0 1px var(--line); }
+.site-list strong { font: 600 29px/1.1 "Grenze Gotisch", serif; }
+.site-list a:hover strong { color: var(--sg-1, #1b3f96); }
+.site-list span { color: var(--soft); }
+
+/* images */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 18px 14px; margin: 36px 0 24px; }
+.tile i { display: block; height: 104px; margin-bottom: 7px; background-blend-mode: normal, hard-light; }
+footer { padding: clamp(80px, 9vw, 130px) var(--gap) 40px; color: var(--soft); }
+
+@media (max-width: 960px) {
+  .hero-text, .make { grid-template-columns: minmax(0, 1fr); }
+  .bench { position: static; display: contents; }
+  .bench > * { order: 1; } .shelf { order: 2; margin-top: 24px; }
+  .stage { position: sticky; top: 71px; z-index: 5; height: min(44vh, 390px); padding: 12px 0 0; overflow: clip; mask: linear-gradient(#000 calc(100% - 34px), transparent); background: var(--wall); transition: background-color .8s; }
+  #stage { height: calc(100% - 60px); align-self: start; }
+  .make { gap: 14px; }
+}
+@media (max-width: 720px) {
+  body { font-size: 18px; }
+  .hour-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stage { top: 60px; }
+  .hour-glass { width: 82px; height: 44px; }
+  .top { padding: 8px 12px; gap: 10px; } .top .sg-nav { flex: 1; } .top .sg-nav > * { padding: 6px 4px; font-size: 16px; }
+  .part-list, .site-list { grid-template-columns: minmax(0, 1fr); }
+  .part-list { gap: 44px; }
+  .swatches { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .dial { grid-template-columns: 84px minmax(0, 1fr) 42px; }
+  .snippet pre { padding: 66px 16px 16px; font-size: 16px; }
+  .sg-card { padding: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } :root { scroll-behavior: auto; } }
+.extra, .bench pre { position: relative; } /* above the coloured light */

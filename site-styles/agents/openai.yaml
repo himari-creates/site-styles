@@ -1,0 +1,6 @@
+interface:
+  display_name: "Site Styles"
+  short_description: "Browse the board or say “use style 12” to build a site"
+  icon_small: "./assets/icon.svg"
+  brand_color: "#133C36"
+  default_prompt: "Use $site-styles to show me the board, or give me a number and build from its kit."

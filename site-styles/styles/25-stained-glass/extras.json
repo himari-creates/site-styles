@@ -1,0 +1,11 @@
+{
+ "how": "`data-sg` cuts any element into real leaded glass at its own size and shape. The parts below already have it. Colours are `--sg-1` blue, `--sg-2` red, `--sg-3` amber, `--sg-4` green, `--sg-5` violet and `--sg-6` pale. Choose with `--sg-use: 2` or `--sg-use: 1, 3`. `--sg-glass` is antique, wavy, cathedral, hammered, seedy, ripple, granite, crackle, opal, drapery, reeded, chipped or crown. `--sg-came` is lead, tin, copper, brass, iron or white. `--sg-shape` is rect, round, arch, lancet, ogee, octagon, quatrefoil or shield. `--sg-frame-kind` is stone, oak or iron. `--sg-size` sets the pieces, `--sg-cast` from 0 to 1 throws coloured light below, `--sg-calm` steadies the glass behind words and `--sg-lit` brightens a piece. `data-sg=\"picture\"` round an img cuts a photograph. `data-sg=\"letters\"` makes the heading. A window worth opening the site for is big: give one the whole first screen.",
+ "parts": [
+  {
+   "name": "Window",
+   "note": "data-sg cuts any element: quarries, panes, brick, hex, scales, crazy, sunburst, rose, roundel, crown, waves, lancets, or a picture. The light it throws comes with it.",
+   "wide": true,
+   "html": "<div class=\"k-window\" data-sg=\"sunburst\" style=\"height:360px;--sg-cast:.9\"></div>"
+  }
+ ]
+}

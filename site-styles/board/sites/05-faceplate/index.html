@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Door — Apartment radio</title>
+<link rel="stylesheet" href="material.css">
+<link rel="stylesheet" href="style.css">
+<main class="brushed">
+<i class="screw"></i><i class="screw"></i>
+<header><h1>Next Door</h1><div class="speaker vent"></div></header>
+<section class="bezel" aria-label="Apartment dial">
+<div class="glass" id="dial">
+<div id="street"><canvas id="art" width="3300" height="600"></canvas><canvas id="tower" width="700" height="990"></canvas><div id="rooms"></div></div>
+<div id="interior" hidden><div id="scene"></div><button id="object"></button></div>
+<div id="scale"></div>
+<div id="needle" class="pointer"></div>
+<article class="dial-ink" aria-live="polite" aria-atomic="true" id="copy"><h2></h2><p></p></article>
+<button id="back" data-home hidden>All flats</button>
+<canvas id="snow" width="600" height="170"></canvas>
+</div>
+</section>
+<footer>
+<div class="speaker grille"></div>
+<button id="sound" class="ink" role="switch" aria-checked="false" aria-label="Sound"><span data-lettering>Sound</span><i class="lamp"></i><div class="slot"><div class="lever"></div></div><small data-lettering>Off</small></button>
+<div id="tuning"><button id="wheel" aria-label="Push to enter"><div class="knurl"><div class="turned"><i></i><span class="ink" id="push">Push to enter</span></div></div></button></div>
+</footer>
+</main>
+<script src="material.js"></script>
+<script src="art.js"></script>
+<script src="rooms.js"></script>
+<script src="../../../kit/controls.js"></script>
+<script src="script.js"></script>
+</html>

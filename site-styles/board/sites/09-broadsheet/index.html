@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Daily Coo — Evening edition</title>
+<link rel="stylesheet" href="material.css"><link rel="stylesheet" href="style.css">
+<script src="../../../kit/controls.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body class="newsprint">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+ <filter id="ink-ring">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+  <feComponentTransfer result="print"><feFuncA type="linear" slope="12" intercept="-1"/></feComponentTransfer>
+  <feMorphology in="print" operator="dilate" radius="3" result="edge"/>
+  <feFlood flood-color="#913522"/>
+  <feComposite in2="edge" operator="in"/>
+  <feComposite in2="print" operator="out"/>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+</svg>
+<main id="paper" class="ink"></main>
+<div id="wire" aria-live="polite"></div>
+</body>
+</html>

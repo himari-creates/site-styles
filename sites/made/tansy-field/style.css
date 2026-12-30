@@ -1,0 +1,95 @@
+@import url(material.css);
+/* style.js paints the brushstrokes these parts are made of, and the pictures. */
+:root { --card: var(--patch); --card-ink: var(--ink); --accent-ink: var(--button-ink); --second: var(--wash-pale); --second-ink: var(--ink); --field: var(--patch); --field-ink: var(--ink); --body: "Alegreya Sans", "Gill Sans", sans-serif; --display: "Federo", "Optima", sans-serif; --display-weight: 400; --round: 0px; --focus: var(--ink); }
+html { background: var(--ground); } body { background: repeating-linear-gradient(0deg, rgb(0 0 0 / .022) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0 / .022) 0 1px, transparent 1px 3px), var(--ground); font-weight: 400; font-size: clamp(20px, 1.45vw, 23px); overflow-x: clip; }
+section, header, article { isolation: isolate; }
+/* A painted opening. */
+.k-wet { position: relative; display: grid; align-items: center; min-height: min(72vh, 46vw); padding: 5vw 3vw; }
+/* Words with a painting behind them. The strokes stop short of every line, so each child is only as wide as its text. */
+.k-words { display: grid; justify-items: start; gap: 1.2rem; } .k-words > * { width: fit-content; max-width: 100%; margin: 0; }
+.k-title { letter-spacing: -.02em; line-height: 1; }
+h1.k-title { font-size: clamp(4.4rem, 15vw, 16rem); line-height: .84; letter-spacing: -.035em; padding-bottom: .1em; }
+h2.k-title { font-size: clamp(2.8rem, 6.6vw, 6.8rem); line-height: .94; } h3.k-title { font-size: clamp(1.8rem, 2.6vw, 2.7rem); }
+:is(.k-button, .k-home, .k-card, .k-folded, .k-badge, .k-choice label, .k-menu a, .k-menu button, .brushed, .news:not(:empty), dialog.notice) { position: relative; isolation: isolate; background: none; box-shadow: none; border-radius: 0; }
+dialog.notice { position: fixed; overflow: visible; }
+:is(.k-button, .k-home, .k-card, .k-folded, .k-badge, .k-choice label, .k-menu a, .k-menu button, .brushed, .news:not(:empty), dialog.notice)::before { content: ""; position: absolute; z-index: -1; inset: var(--spill, 0); background: var(--brush) center / 100% 100% no-repeat, var(--fill); background-blend-mode: hard-light; -webkit-mask: var(--brush) center / 100% 100% no-repeat; mask: var(--brush) center / 100% 100% no-repeat; pointer-events: none; }
+.no-paint :is(.k-button, .k-home, .k-card, .k-folded, .k-badge, .k-choice label, .k-menu a, .k-menu button, .brushed, .news:not(:empty), dialog.notice)::before { background: var(--fill); -webkit-mask: none; mask: none; }
+
+/* One stroke of thick paint. A second coat goes on under the pointer. */
+.k-button { --brush: var(--stroke-1); --fill: var(--button); --spill: -6px -9px; min-height: 58px; padding-inline: 2em; color: var(--button-ink); font-size: 1.08em; }
+.k-button.k-second { --brush: var(--stroke-2); --fill: var(--wash-pale); --over: var(--light-pale); color: var(--ink); background: none; }
+.k-home { --brush: var(--stroke-3); --fill: var(--light-pale); --over: var(--accent-pale); --spill: -6px -9px; min-height: 56px; padding-inline: 1.8em; color: var(--ink); }
+/* The stroke is painted once on its own layer (.k-coat, added by style.js). Under the pointer that layer only moves, so it is never painted again and can't blink.
+   The button's own box stays where it is, so the pointer can't fall off it. */
+.k-button, .k-home, a.k-card, button.k-card { --mx: 50%; --my: 40%; }
+:is(.k-button, .k-home, a.k-card, button.k-card):has(> .k-coat)::before { inset: 14px 10px 2px; background: rgb(0 0 0 / .42); background-blend-mode: normal; -webkit-mask: none; mask: none; border-radius: 40%; filter: blur(9px); opacity: 0; transition: opacity .3s; }
+:is(a, button).k-card:has(> .k-coat)::before { inset: 30px 16px 0; border-radius: 12px; filter: blur(16px); }
+.k-coat { position: absolute; z-index: -1; inset: var(--spill); pointer-events: none; will-change: transform; transition: transform .45s cubic-bezier(.2, 1.6, .35, 1); }
+/* Never restyle this one: Chrome drops a masked picture for a frame whenever its style changes. */
+.k-coat > b { position: absolute; inset: 0; overflow: hidden; will-change: transform; background: var(--brush) center / 100% 100% no-repeat, var(--fill); background-blend-mode: hard-light; -webkit-mask: var(--brush) center / 100% 100% no-repeat; mask: var(--brush) center / 100% 100% no-repeat; }
+.k-coat-light { position: absolute; left: 0; top: 0; width: 17rem; height: 10rem; margin: -5rem 0 0 -8.5rem; will-change: transform, opacity; opacity: 0; transition: opacity .3s; background: radial-gradient(closest-side, rgb(255 255 255 / .5), rgb(255 255 255 / .16) 55%, transparent); }
+.k-button:not(.k-second) .k-coat-light { background: radial-gradient(closest-side, rgb(255 255 255 / .3), rgb(255 255 255 / .1) 55%, transparent); }
+.k-button, .k-home { overflow: visible; } :is(.k-button, .k-home):is(:hover, :active) { filter: none; translate: none; }
+:is(.k-button, .k-home, a.k-card, button.k-card):hover:has(> .k-coat)::before { opacity: .8; } :is(.k-button, .k-home, a.k-card, button.k-card):hover .k-coat-light { opacity: 1; }
+:is(.k-button, .k-home):hover > .k-coat { transform: translate3d(0, -3px, 0) scale(1.035, 1.12); } :is(.k-button, .k-home):active > .k-coat { transform: translate3d(0, 2px, 0) scale(1.06, .92); transition-duration: .09s; } :is(.k-button, .k-home):active:has(> .k-coat)::before { opacity: .3; }
+:is(a, button).k-card { color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; } :is(a, button).k-card:hover > .k-coat { transform: translate3d(0, -5px, 0) scale(1.012, 1.03); }
+:is(a, button).k-card .k-painting { will-change: transform; transition: transform .5s cubic-bezier(.2, 1.2, .4, 1); } :is(a, button).k-card:hover .k-painting { transform: scale(1.035); }
+.no-paint .k-coat > b { background: var(--fill); -webkit-mask: none; mask: none; }
+.k-fleck { position: fixed; z-index: 90; pointer-events: none; background: var(--dab-2) center / 100% 100% no-repeat, var(--fill); background-blend-mode: hard-light; -webkit-mask: var(--dab-2) center / 100% 100% no-repeat; mask: var(--dab-2) center / 100% 100% no-repeat; }
+
+.k-card { --brush: var(--patch-1); --fill: var(--patch); --spill: -10px -14px; padding: clamp(1.7rem, 3.2vw, 3rem); } .k-card:nth-of-type(2n) { --brush: var(--patch-2); } .k-card[data-paint="wash"] { --fill: var(--wash-pale); } .k-card[data-paint="light"] { --fill: var(--light-pale); } .k-card[data-paint="accent"] { --fill: var(--accent-pale); }
+.k-folded { --brush: var(--patch-2); --fill: var(--patch); --spill: -8px -12px; } .k-fold summary { font: 400 clamp(1.4rem, 1.2rem + .8vw, 1.9rem)/1.15 var(--display); min-height: 68px; }
+.k-fold summary::after, .k-fold[open] summary::after { content: ""; width: 38px; height: 36px; background: var(--accent); -webkit-mask: var(--dab-2) center / 100% 100%; mask: var(--dab-2) center / 100% 100%; scale: .6; transition: scale .3s, rotate .3s; } .k-fold[open] summary::after { scale: 1; rotate: 50deg; }
+.k-badge { --brush: var(--stroke-3); --fill: var(--accent-pale); --spill: -3px -6px; color: var(--ink); }
+
+/* A band of thin paint to write on. */
+.brushed { display: block; --brush: var(--bar-1); --fill: var(--patch); --spill: -7px -10px; } .brushed:has(textarea) { --brush: var(--patch-1); --spill: -10px -12px; } .k-card .brushed { --fill: var(--ground); }
+.k-field :is(input, textarea, select) { background: none; color: var(--ink); font-weight: 700; min-height: 62px; } .k-field ::placeholder { color: var(--soft); opacity: 1; font-weight: 400; } .k-field select option { background: var(--ground); color: var(--ink); }
+
+/* A segment bar: one band of thin paint, and a thick stroke dragged to the choice. */
+.k-choice > div, .k-choice label { --spill: 0; } .k-choice label::before { display: none; }
+.k-choice > div { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; gap: 0; width: fit-content; max-width: 100%; padding: 7px 9px; }
+.k-choice > div::before { content: ""; position: absolute; z-index: -2; inset: -5px -10px; background: var(--bar-1) center / 100% 100% no-repeat, var(--patch); background-blend-mode: hard-light; -webkit-mask: var(--bar-1) center / 100% 100% no-repeat; mask: var(--bar-1) center / 100% 100% no-repeat; } .k-card .k-choice > div::before { --patch: var(--ground); }
+.k-choice label, .k-choice label:has(:checked) { background: none; } .k-choice label { flex: 1 0 auto; min-height: 54px; padding-inline: 1.5em; color: var(--ink); transition: color .2s, translate .35s cubic-bezier(.2, 1.4, .4, 1); } .k-choice label:not(:has(:checked)):hover { color: var(--link); } .k-choice label:has(:checked) { color: var(--button-ink); }
+.k-mark { --brush: var(--stroke-1); position: absolute; z-index: -1; pointer-events: none; transition: left .42s cubic-bezier(.3, 1.25, .4, 1), top .42s, width .42s cubic-bezier(.3, 1.25, .4, 1); }
+.k-mark::before { content: ""; position: absolute; inset: -3px -5px; background: var(--brush) center / 100% 100% no-repeat, var(--button); background-blend-mode: hard-light; -webkit-mask: var(--brush) center / 100% 100% no-repeat; mask: var(--brush) center / 100% 100% no-repeat; }
+.no-paint .k-choice > div::before { background: var(--patch); -webkit-mask: none; mask: none; } .no-paint .k-mark::before { background: var(--button); -webkit-mask: none; mask: none; }
+/* A bar in separate strokes, laid down one after another. */
+.k-bar { display: flex; gap: 5px; height: 54px; } .k-bar[data-pick] { cursor: pointer; touch-action: pan-y; }
+.k-bar > i { position: relative; flex: 1; min-width: 0; } .k-bar > i::before, .k-bar > i::after { content: ""; position: absolute; inset: 0 -3px; background: var(--brush) center / 100% 100% no-repeat, var(--fill); background-blend-mode: hard-light; -webkit-mask: var(--brush) center / 100% 100% no-repeat; mask: var(--brush) center / 100% 100% no-repeat; --brush: var(--block-1); --fill: var(--patch); } .k-card .k-bar > i::before { --fill: var(--ground); }
+.k-bar > i:nth-child(3n + 2) { rotate: 180deg; } .k-bar > i:nth-child(3n + 2)::after { clip-path: inset(0 0 0 calc(100% - 100% * var(--part, 0))) !important; }
+.k-bar > i::after { --fill: color-mix(in oklab, var(--accent), var(--wash) calc(100% - var(--n) * 9%)); clip-path: inset(0 calc(100% - 100% * var(--part, 0)) 0 0); transition: clip-path .32s calc(var(--n) * 45ms) cubic-bezier(.3, .7, .3, 1), scale .3s; } .k-bar[data-pick]:hover > i:hover { scale: 1.06 1.14; } .k-bar > i { transition: scale .3s cubic-bezier(.2, 1.6, .35, 1); }
+
+.k-menu { gap: 10px 26px; } .k-menu :is(a, button) { --brush: var(--stroke-2); --fill: transparent; --spill: -4px -8px; color: var(--ink); font: 400 1.5em/1.1 var(--display); } .k-menu :is(a, button) { --fill: var(--wash-pale); } .k-menu :is(a, button)::before { will-change: transform, opacity; opacity: 0; transform: scale(.92, .6); transition: transform .4s cubic-bezier(.2, 1.5, .35, 1), opacity .2s; } .k-menu :is(a, button):hover::before, .k-menu [aria-current]::before { opacity: 1; transform: none; } .k-menu [aria-current] { --fill: var(--accent-pale); background: none; color: var(--ink); }
+
+.k-check input, .k-switch input { background: none; box-shadow: none; border-radius: 0; width: 44px; height: 42px; }
+:is(.k-check, .k-switch) input::before, :is(.k-check, .k-switch) input::after { content: ""; position: absolute; inset: 0; clip-path: none; box-shadow: none; border-radius: 0; background: var(--brush) center / 100% 100% no-repeat, var(--fill); background-blend-mode: hard-light; -webkit-mask: var(--brush) center / 100% 100% no-repeat; mask: var(--brush) center / 100% 100% no-repeat; --brush: var(--dab-1); --fill: var(--line); }
+.k-check input::after, .k-check input:checked::after { inset: 4px; --brush: var(--dab-2); --fill: var(--button); scale: 0; transition: scale .22s cubic-bezier(.3, 1.6, .5, 1); background: var(--brush) center / 100% 100% no-repeat, var(--fill); } .k-check input:checked::after { scale: 1.12; }
+.k-switch input { width: 92px; } .k-switch input::before { --brush: var(--stroke-2); } .k-switch input::after { inset: 0 auto 0 0; width: 46px; height: 42px; --fill: var(--shade); } .k-switch input:checked { background: none; } .k-switch input:checked::after { translate: 46px 0; --fill: var(--button); }
+
+/* A loaded stroke pulled along by a fat dab. */
+.k-slider .range { position: relative; display: block; height: 68px; } .k-slider .range::before, .k-slider .range::after { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 40px; background: var(--bar-1) center / 100% 100% no-repeat, var(--fill); background-blend-mode: hard-light; -webkit-mask: var(--bar-1) center / 100% 100% no-repeat; mask: var(--bar-1) center / 100% 100% no-repeat; --fill: var(--patch); }
+.k-slider .range::after { --fill: var(--wash); clip-path: inset(0 calc(100% - 100% * var(--level, .5)) 0 0); }
+.k-slider .range input { position: absolute; z-index: 1; inset: 0; height: 100%; } .k-slider .range input::-webkit-slider-runnable-track { height: 60px; background: none; box-shadow: none; } .k-slider .range input::-moz-range-track { background: none; box-shadow: none; }
+.k-slider .range input::-webkit-slider-thumb { margin-top: 0; width: 64px; height: 60px; border: 0; border-radius: 0; background: var(--dab-1) center / 100% 100%, var(--button); background-blend-mode: hard-light; -webkit-mask: var(--dab-1) center / 100% 100%; mask: var(--dab-1) center / 100% 100%; box-shadow: none; }
+.k-slider .range input::-moz-range-thumb {  width: 64px; height: 60px; border: 0; border-radius: 0; background: var(--dab-1) center / 100% 100%, var(--button); background-blend-mode: hard-light; -webkit-mask: var(--dab-1) center / 100% 100%; mask: var(--dab-1) center / 100% 100%; box-shadow: none; }
+
+.news:not(:empty) { --brush: var(--patch-1); --fill: var(--accent-pale); --spill: -8px -12px; color: var(--ink); filter: drop-shadow(0 8px 14px rgb(0 0 0 / .22)); }
+dialog.notice { --brush: var(--patch-2); --fill: var(--light-pale); --spill: -14px -18px; color: var(--ink); filter: drop-shadow(0 14px 26px rgb(0 0 0 / .3)); }
+@media (max-width: 599px) { h1.k-title { font-size: clamp(3.3rem, 17vw, 6rem); } }
+
+/* ---------- the colour box ---------- */
+.k-mixer { display: grid; gap: 1.3rem 3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; }
+.k-pots { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; } .k-pots label { position: relative; display: grid; justify-items: center; gap: .2rem; font-weight: 700; cursor: pointer; } .k-pots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.k-pots i, .k-swatch i { background: var(--dab-1) center / 100% 100%, var(--fill); background-blend-mode: hard-light; -webkit-mask: var(--dab-1) center / 100% 100%; mask: var(--dab-1) center / 100% 100%; } .k-pots i { width: 104px; height: 96px; scale: .8; transition: scale .35s cubic-bezier(.2, 1.7, .35, 1), rotate .35s; } .k-pots label:nth-child(even) i { rotate: 160deg; } .k-pots label:hover i { scale: .92; } .k-pots :checked + i { scale: 1.12; } .k-pots label:has(:focus-visible) { outline: 4px solid var(--ink); }
+.k-mixes { display: grid; gap: .5rem; } .k-mixnote { margin: 0; color: var(--soft); } .k-mixer .k-row { margin-top: .5rem; align-items: center; }
+.k-slider:is(.k-hue, .k-strength) .range::before { --fill: var(--spectrum); } .k-slider:is(.k-hue, .k-strength) .range::after { display: none; } .k-mixer .k-slider input::-webkit-slider-thumb { background: var(--dab-1) center / 100% 100%, var(--pot); background-blend-mode: hard-light; } .k-mixer .k-slider input::-moz-range-thumb { background: var(--dab-1) center / 100% 100%, var(--pot); background-blend-mode: hard-light; }
+.k-swatches { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); gap: .9rem .3rem; } .k-swatch { display: grid; justify-items: center; gap: .2rem; min-height: 92px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 18px/1.2 var(--body); cursor: pointer; }
+.k-swatch span { position: relative; display: block; width: 76px; height: 62px; transition: scale .35s cubic-bezier(.2, 1.7, .35, 1); } .k-swatch i { position: absolute; width: 48px; height: 42px; transition: translate .35s cubic-bezier(.2, 1.5, .35, 1); } .k-swatch i:nth-child(1) { left: 0; top: 0; } .k-swatch i:nth-child(2) { right: 0; top: 2px; } .k-swatch i:nth-child(3) { left: 4px; bottom: 0; } .k-swatch i:nth-child(4) { right: 6px; bottom: 1px; scale: .75; }
+.k-swatch:hover i:nth-child(1) { translate: -5px -4px; } .k-swatch:hover i:nth-child(2) { translate: 5px -4px; } .k-swatch:hover i:nth-child(3) { translate: -4px 4px; } .k-swatch:hover i:nth-child(4) { translate: 5px 5px; } .k-swatch[aria-pressed="true"] { font-weight: 700; } .k-swatch[aria-pressed="true"] span { scale: 1.22; }
+dialog.k-mixbox { position: fixed; z-index: 60; inset: 20px 20px auto auto; width: min(27rem, calc(100vw - 40px)); max-height: calc(100svh - 40px); overflow: auto; margin: 0; padding: 1.6rem 1.7rem; border: 0; color: var(--ink); background: repeating-linear-gradient(0deg, rgb(0 0 0 / .022) 0 1px, transparent 1px 3px), var(--ground); box-shadow: 0 24px 50px -12px rgb(0 0 0 / .5), 0 2px 6px rgb(0 0 0 / .2); }
+dialog.k-mixbox[open] { animation: k-hang .5s cubic-bezier(.2, 1.3, .4, 1); } @keyframes k-hang { from { translate: 40px -10px; rotate: 2deg; opacity: 0; } }
+.k-mixbox h2 { margin: 0 0 1rem; font: 400 2rem/1 var(--display); } .k-mixbox .k-mixer { grid-template-columns: minmax(0, 1fr); gap: .9rem; } .k-mixbox .k-pots { grid-template-columns: repeat(4, 1fr); gap: 0; } .k-mixbox .k-pots i { width: 74px; height: 68px; } .k-mixbox .k-swatches { grid-template-columns: repeat(5, 1fr); gap: .5rem 0; } .k-mixbox .k-swatch { min-height: 74px; font-size: 16px; } .k-mixbox .k-swatch span { width: 58px; height: 46px; } .k-mixbox .k-swatch i { width: 36px; height: 31px; }
+.k-shut { position: absolute; right: 12px; top: 10px; width: 48px; height: 48px; border: 0; background: none; color: inherit; font: 400 34px/1 var(--body); cursor: pointer; }
+@media (max-width: 760px) { .k-mixer { grid-template-columns: minmax(0, 1fr); } .k-pots { grid-template-columns: repeat(4, 1fr); } .k-pots i { width: 74px; height: 68px; } .k-choice label { padding-inline: 1em; } }
+@media (prefers-reduced-motion: reduce) { .k-mark, .k-bar > i::after, .k-coat, .k-coat-light, .k-button::before { transition: none !important; } dialog.k-mixbox[open] { animation: none; } }

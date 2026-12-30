@@ -1,0 +1,16 @@
+@import url(material.css);
+:root { --ground: #fbf7ee; --soft: #4a5562; --accent: #1f4f9c; --second: #f3dfa9; --card: #fffaf0; --body: 'DM Sans', sans-serif; --display: 'Bodoni Moda', serif; --round: 6px; --lift: 0 1px 1px #39260866, 2px 9px 22px -4px #38240138; }
+body { background: linear-gradient(128deg, #0000 30%, #fff 44%, #0000 58%), linear-gradient(118deg, #f4ecdc, #fbf8f1 45%, #ece2cf) fixed; }
+.k-title { font-style: italic; letter-spacing: -.03em; }
+/* Cut glass filled with scent. The level sits just under the shoulder. */
+.k-button, .k-choice label:has(:checked), .k-menu [aria-current], .k-home { border-radius: 16px; color: #14202f; background: linear-gradient(104deg, #fffc 3%, #fff0 9% 72%, #fff9 76% 80%, #fff0 86%), linear-gradient(#fff9 0 20%, #7fb6ec 21%, #a9d2f7 60%, #cfe6fb); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #35609466, inset 0 -7px 9px #1f4f9c59, 0 3px 4px #1c3a6144, 0 16px 20px -6px #5a96da73; }
+.k-button.k-second { background: linear-gradient(104deg, #fffc 3%, #fff0 9% 72%, #fff9 76% 80%, #fff0 86%), linear-gradient(#fff9 0 20%, #f5b95a 21%, #fbd68f 60%, #fdeac2); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #94603566, inset 0 -7px 9px #b86f1a55, 0 3px 4px #613a1c44, 0 16px 20px -6px #e6a34673; }
+.k-home { background: linear-gradient(104deg, #fffc 3%, #fff0 9% 72%, #fff9 76% 80%, #fff0 86%), linear-gradient(#fff9 0 20%, #ef8fb0 21%, #f7b6cc 60%, #fcdde7); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #94356066, inset 0 -7px 9px #a52b5c4d, 0 16px 20px -6px #e07a9f80; }
+.k-choice label { background: linear-gradient(104deg, #fff 3%, #fff0 9% 72%, #fff 76% 80%, #fff0 86%), #e9eef266; border-radius: 16px; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #35456055, 0 9px 13px -5px #38240140; }
+.k-field :is(input, textarea, select) { background: #efdfbe66; box-shadow: inset 0 3px 9px #6e4d2238, inset 0 0 0 1px #c5a86f55; }
+.k-check input { border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 2px #7f97b5, 0 4px 6px #38240126; } .k-switch input { background: #e7dcc5; }
+.k-slider input { --track: 38px; height: 78px; }
+.k-slider input::-webkit-slider-runnable-track { height: 38px; border-radius: 20px; background: linear-gradient(#fff9, #fff0 34%, #0002), linear-gradient(90deg, #6aa9e6 var(--at), #ffffffb0 0); box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px #35609477, 0 14px 17px -6px #5a96da80; }
+.k-slider input::-webkit-slider-thumb { width: 38px; height: 66px; border-radius: 9px; margin-top: -14px; background: linear-gradient(110deg, #fff 12%, #cfdce8 34%, #fff 49%, #9db2c6 74%, #eef4f8); box-shadow: inset 0 0 0 1px #6b829a, 3px 9px 10px #33333a55; }
+.k-slider input::-moz-range-track { height: 38px; border-radius: 20px; background: linear-gradient(#fff9, #fff0 34%, #0002), linear-gradient(90deg, #6aa9e6 var(--at), #ffffffb0 0); box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px #35609477, 0 14px 17px -6px #5a96da80; }
+.k-slider input::-moz-range-thumb { width: 38px; height: 66px; border-radius: 9px; background: linear-gradient(110deg, #fff 12%, #cfdce8 34%, #fff 49%, #9db2c6 74%, #eef4f8); box-shadow: inset 0 0 0 1px #6b829a, 3px 9px 10px #33333a55; }

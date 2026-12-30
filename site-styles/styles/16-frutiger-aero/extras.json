@@ -1,0 +1,121 @@
+{
+ "how": "The page stands in a real scene: grass, hills, a lake and weather, drawn in code and moving. style.js puts it behind the page for you. `Aero.set({ mix, time, wind, cloud, bubbles, shine })` repaints the world and every part together. `Aero.mixes` lists the colour mixes and `Aero.glide('Lagoon')` moves smoothly to one. time is day, evening or night. The rest run from 0 to 1. Put `data-water` on a section and everything in it is under the lake. `Aero.burst(12, x, y)` lets bubbles go from a point in the window. Give the site a HUD, the instruments this look is known for. The dock is a shelf of glass along the bottom, one glossy square for each main place, with round ones at its end for night, shuffle and the colour studio. Then a clock, a weather badge, forecast tiles, round buttons or a gauge, whichever tell people something true about this place. **Every symbol comes from the kit's set**: `data-icon` with one of sun, moon, cloud, wind, drop, note, fish, check, ask, shuffle, lock, play, pause, home, pin, tent, calendar, heart, star, bell, mail, camera, book, bag, cup, leaf, tree, boat, wave, bike, walk, bed, key, person, people, phone, search, clock, gift, flame, snow, rain, umbrella, globe, chart, ticket, plus, fork, paw, flower, film. They're all white, cut on the same square and the same weight, and sit on the same gel tile, so they match. Never use emoji, a drawn or generated picture, or another icon set for a symbol, and never mix two kinds. If the thing you need isn't there, choose the nearest one. `data-tint` colours a tile gloss, sky, land or water; keep to one or two. `k-tile` is the same glossy square on its own, `k-symbol` a plain one beside words. Big cut-out objects are still welcome in the scene. Put reading on `k-card`, never straight on the grass. Never write your own hover for a kit part. In a weather badge the sun turns into a moon after dark, so say Clear, not Sunny.",
+ "parts": [
+  {
+   "name": "Dock",
+   "note": "Glossy squares for places, round ones for things that act on the world. Add k-dock to fix it along the bottom of the window.",
+   "html": "<nav class=\"k-menu k-dock\" aria-label=\"Places\"><a href=\"#\" aria-current=\"page\"><i data-icon=\"sun\"></i><span>Today</span></a><a href=\"#\"><i data-icon=\"tent\"></i><span>Pitches</span></a><a href=\"#\"><i data-icon=\"fish\"></i><span>Lake</span></a><a href=\"#\"><i data-icon=\"leaf\" data-tint=\"land\"></i><span>Walks</span></a><a href=\"#\"><i data-icon=\"calendar\"></i><span>Book</span></a><button type=\"button\" data-aero=\"colours\"><i data-icon=\"drop\"></i><span>Colours</span></button><button type=\"button\" data-aero=\"night\"><i data-icon=\"moon\"></i><span>Night</span></button></nav>",
+   "show": "<nav class=\"k-menu\" aria-label=\"Places\"><a href=\"#\" aria-current=\"page\"><i data-icon=\"sun\"></i><span>Today</span></a><a href=\"#\"><i data-icon=\"tent\"></i><span>Pitches</span></a><a href=\"#\"><i data-icon=\"fish\"></i><span>Lake</span></a><a href=\"#\"><i data-icon=\"leaf\" data-tint=\"land\"></i><span>Walks</span></a><a href=\"#\"><i data-icon=\"calendar\"></i><span>Book</span></a><button type=\"button\" data-aero=\"colours\"><i data-icon=\"drop\"></i><span>Colours</span></button><button type=\"button\" data-aero=\"night\"><i data-icon=\"moon\"></i><span>Night</span></button></nav>"
+  },
+  {
+   "name": "Symbols",
+   "note": "One set, all the same weight. Use these everywhere.",
+   "html": "<i class=\"k-tile\" data-icon=\"boat\"></i>\n<i class=\"k-symbol\" data-icon=\"boat\"></i>",
+   "show": "<div id=\"set\"></div>"
+  },
+  {
+   "name": "Colour studio",
+   "note": "Four parts of the world. Pick one, move it, or start from a ready-made mix.",
+   "html": "<div class=\"k-mixer\"></div>"
+  },
+  {
+   "name": "Clock and weather",
+   "note": "data-zone on the clock is a time zone, such as Europe/London.",
+   "html": "<div class=\"k-row\"><div class=\"k-clock\"></div><div class=\"k-now\"><i data-icon=\"sun\"></i><p><b>22°</b>Clear</p></div></div>"
+  },
+  {
+   "name": "Forecast",
+   "note": "Each tile can change the real weather behind the page.",
+   "html": "<div class=\"k-days\" role=\"group\" aria-label=\"Forecast\"><button type=\"button\" aria-pressed=\"true\" data-air='{\"time\": \"day\", \"wind\": 0.3, \"cloud\": 0.3}'><b>Today</b><i data-icon=\"sun\"></i><span>Clear</span><span>22°</span></button><button type=\"button\" aria-pressed=\"false\" data-air='{\"time\": \"day\", \"wind\": 0.9, \"cloud\": 0.5}'><b>Wed</b><i data-icon=\"wind\"></i><span>Breezy</span><span>19°</span></button><button type=\"button\" aria-pressed=\"false\" data-air='{\"time\": \"day\", \"wind\": 0.35, \"cloud\": 0.9}'><b>Thu</b><i data-icon=\"cloud\"></i><span>Cloudy</span><span>17°</span></button><button type=\"button\" aria-pressed=\"false\" data-air='{\"time\": \"night\", \"wind\": 0.2, \"cloud\": 0.15}'><b>Fri</b><i data-icon=\"moon\"></i><span>Starry</span><span>12°</span></button></div>"
+  },
+  {
+   "name": "Round buttons",
+   "html": "<div class=\"k-row\"><button class=\"k-orb\" aria-label=\"Play\"><i data-icon=\"play\"></i></button><button class=\"k-orb\" aria-label=\"Take a picture\"><i data-icon=\"camera\"></i></button><button class=\"k-orb\" aria-label=\"Save\"><i data-icon=\"heart\"></i></button></div>"
+  },
+  {
+   "name": "Progress",
+   "html": "<div class=\"k-progress\" role=\"progressbar\" aria-label=\"Packed\" aria-valuenow=\"70\" style=\"--done:.7\"></div>"
+  }
+ ],
+ "groups": [
+  {
+   "title": "HUD",
+   "id": "hud",
+   "parts": [
+    [
+     "Dock",
+     12
+    ],
+    [
+     "Symbols",
+     12
+    ],
+    [
+     "Clock and weather",
+     5
+    ],
+    [
+     "Forecast",
+     7
+    ],
+    [
+     "Round buttons",
+     6
+    ],
+    [
+     "Progress",
+     6
+    ]
+   ]
+  },
+  {
+   "title": "Colour",
+   "id": "colour",
+   "parts": [
+    [
+     "Colour studio",
+     12
+    ]
+   ]
+  },
+  {
+   "title": "Parts",
+   "id": "parts",
+   "parts": [
+    [
+     "Actions",
+     6
+    ],
+    [
+     "Way home",
+     6
+    ],
+    [
+     "Choice",
+     6
+    ],
+    [
+     "Slider",
+     6
+    ],
+    [
+     "Field",
+     6
+    ],
+    [
+     "Switch and tick",
+     6
+    ],
+    [
+     "Card",
+     6
+    ],
+    [
+     "Fold",
+     6
+    ]
+   ]
+  }
+ ],
+ "script": "document.querySelector('#set').className='sheet-icons';document.querySelector('#set').innerHTML=Aero.icons.map((n)=>'<span><i class=\"k-tile\" data-icon=\"'+n+'\"></i>'+n+'</span>').join('')"
+}

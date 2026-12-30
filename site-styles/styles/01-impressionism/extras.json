@@ -1,0 +1,165 @@
+{
+ "how": "Open the site the way this kit does: a great painting with the words cut into it, so strokes run above, beside and between the lines and stop just short of the letters. Put `k-painting k-ground` and `k-words` in one parent and give the painting `data-bare`. Every picture is painted live from thousands of separate strokes, at any size and any shape, so there are no image files. `<div class=\"k-painting\" data-scene=\"water\" data-seed=\"8\" style=\"--shape:16/9\"></div>` is one. The six scenes are water, meadow, sky, garden, sunrise and willow. Use them freely as real pictures all over the site: a strip 6/1 along the top of a page, a tall 2/5 column, a small square beside a name, a whole window. `--shape` is any proportion, or give the element its own width and height. Every whole number in `data-seed` is a different picture. `data-brush` from .6 to 2 is how loose it is. `data-cut` is oval or arch. `data-bleed` lists the sides that run off the edge, such as `top right` or `all`. `data-bare=\"left:.4\"` leaves 40% as bare canvas for words, and strokes steer round anything in a `k-words` or `k-stack` beside the painting. Add `-narrow` to either for phones: `data-bare-narrow`, `data-bleed-narrow`. `k-ground` makes a painting fill the section behind its words. Change any of these from a script and it paints itself again. `Paint.set({ palette, light, brush })` recolours every picture and part together: `Paint.palettes` lists ten, light is day or dusk. Set the first one on html with `data-palette=\"Poppies\"`. `Paint.set({ part: { name: \"accent\", h: 30, v: 90 } })` changes one pigment. `Paint.picture({ w, h, scene, seed })` returns a canvas to save as a file. `daub` puts one stroke behind any words. For your own drawings, use thick visible strokes in --wash, --shade, --light and --accent, never flat outlines. Leave the painting unframed: its ragged edge is the edge. Give visitors the colour box: `<button class=\"k-button k-second\" data-mixer>Mix colours</button>` opens four pots of paint, a palette for each mood, day and dusk, and repaints the whole site live. Put it where it belongs in the page, once. `<div class=\"k-mixer\"></div>` lays the same box out in the page itself. Choices are segment bars: use `k-choice` for days, rooms, sizes and views. `k-bar` counts anything in strokes. Things made with `a.k-card` or `button.k-card` lift under the pointer, so make a card a link when all of it goes somewhere. Never write your own hover for a kit part. `data-paint=\"wash\"`, `light` or `accent` on a card changes its paint, so neighbours needn’t match.",
+ "root": "data-palette=\"Lilies\"",
+ "parts": [
+  {
+   "name": "Mix the colours",
+   "note": "Four paints. Pick one and move it, or start from a palette. Every picture and part is repainted.",
+   "html": "<div class=\"k-mixer\"></div>\n<!-- or, to open it over the page -->\n<button class=\"k-button k-second\" data-mixer>Mix colours</button>",
+   "show": "<div class=\"k-mixer\"></div><div class=\"k-painting\" data-scene=\"garden\" data-seed=\"21\" style=\"--shape:5/1;margin-top:26px\" aria-hidden=\"true\"></div>"
+  },
+  {
+   "name": "Segment bar",
+   "note": "A bar in separate strokes. data-pick lets people set it by dragging or with the arrow keys, and sends a pick event.",
+   "html": "<div class=\"k-bar\" data-value=\"6\" data-of=\"10\" data-pick aria-label=\"Beds planted\"></div>"
+  },
+  {
+   "name": "Words in the paint",
+   "note": "The strokes flow round every line of text and leave bare canvas where the words are. The painting and k-words share one parent. This is the best way to open a page.",
+   "wide": true,
+   "html": "<header class=\"k-wet\"><div class=\"k-painting k-ground\" data-scene=\"garden\" data-seed=\"12\" data-bleed=\"right\" data-bare=\"bottom:.1\"></div><div class=\"k-words\"><h2 class=\"k-title\">Open<br>all summer</h2><p class=\"k-lead\">Come in by the side gate.</p><button class=\"k-button\">Plan a visit</button></div></header>"
+  },
+  {
+   "name": "Water",
+   "note": "Lilies on a pond. Wide shapes show the most. Any whole number in data-seed is a new picture.",
+   "wide": true,
+   "html": "<div class=\"k-painting\" data-scene=\"water\" data-seed=\"8\" style=\"--shape:21/9\"></div>"
+  },
+  {
+   "name": "Meadow",
+   "note": "Long grass, a hedge and poppies.",
+   "wide": false,
+   "html": "<div class=\"k-painting\" data-scene=\"meadow\" data-seed=\"4\" style=\"--shape:4/3\"></div>"
+  },
+  {
+   "name": "Sky",
+   "note": "Clouds. data-cut makes an oval or an arch out of any scene.",
+   "wide": false,
+   "html": "<div class=\"k-painting\" data-scene=\"sky\" data-seed=\"6\" data-cut=\"oval\" style=\"--shape:1/1\"></div>"
+  },
+  {
+   "name": "Garden",
+   "note": "A path between flower beds.",
+   "wide": false,
+   "html": "<div class=\"k-painting\" data-scene=\"garden\" data-seed=\"3\" style=\"--shape:4/3\"></div>"
+  },
+  {
+   "name": "Sunrise",
+   "note": "A low sun and its reflection. Tall shapes suit it.",
+   "wide": false,
+   "html": "<div class=\"k-painting\" data-scene=\"sunrise\" data-seed=\"5\" style=\"--shape:3/4\"></div>"
+  },
+  {
+   "name": "Willow",
+   "note": "Hanging leaves over water.",
+   "wide": false,
+   "html": "<div class=\"k-painting\" data-scene=\"willow\" data-seed=\"2\" data-cut=\"arch\" style=\"--shape:3/4\"></div>"
+  },
+  {
+   "name": "Daub",
+   "note": "One stroke behind any words.",
+   "html": "<p>Paint is <span class=\"daub\">still wet</span> here.</p>"
+  }
+ ],
+ "top": "<div class=\"k-painting k-ground\" data-scene=\"water\" data-seed=\"8\" data-bleed=\"top left right\" data-bare=\"bottom:.12\" data-bare-narrow=\"bottom:.52\" aria-hidden=\"true\"></div>",
+ "groups": [
+  {
+   "title": "Colour",
+   "id": "colour",
+   "parts": [
+    [
+     "Mix the colours",
+     12
+    ]
+   ]
+  },
+  {
+   "title": "Parts",
+   "id": "parts",
+   "parts": [
+    [
+     "Actions",
+     6
+    ],
+    [
+     "Way home",
+     6
+    ],
+    [
+     "Choice",
+     7
+    ],
+    [
+     "Switch and tick",
+     5
+    ],
+    [
+     "Segment bar",
+     7
+    ],
+    [
+     "Slider",
+     5
+    ],
+    [
+     "Field",
+     6
+    ],
+    [
+     "Fold",
+     6
+    ],
+    [
+     "Card",
+     6
+    ],
+    [
+     "Daub",
+     6
+    ]
+   ]
+  },
+  {
+   "title": "Pictures",
+   "id": "pictures",
+   "parts": [
+    [
+     "Words in the paint",
+     12,
+     1
+    ],
+    [
+     "Water",
+     12,
+     1
+    ],
+    [
+     "Meadow",
+     6,
+     1
+    ],
+    [
+     "Garden",
+     6,
+     1
+    ],
+    [
+     "Sky",
+     4,
+     1
+    ],
+    [
+     "Sunrise",
+     4,
+     1
+    ],
+    [
+     "Willow",
+     4,
+     1
+    ]
+   ]
+  }
+ ],
+ "script": "['light','wash','accent','','light','accent','wash','','accent','light'].forEach((c,i)=>{const e=document.querySelectorAll('#parts .k-card')[i];if(e&&c)e.dataset.paint=c})"
+}

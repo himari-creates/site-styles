@@ -1,0 +1,10 @@
+[
+ {"name":"Actions","note":"As many as the job needs. In a pair, a stack, full width, inside a field, on a picture. k-link is a quiet one with no body.","html":"<div class=\"k-row\"><button class=\"k-button\">Book a table</button><button class=\"k-button k-second\">See the menu</button></div>"},
+ {"name":"Way home","note":"One way to go home when the menu doesn't already do it.","html":"<a class=\"k-home\" href=\"#\">Back to the harbour</a>"},
+ {"name":"Card","html":"<article class=\"k-card\"><h3 class=\"k-title\">Opening hours</h3><p>Tuesday to Sunday, ten until six. Last entry at half past five.</p></article>"},
+ {"name":"Field","html":"<label class=\"k-field\">What should we call you?<input name=\"name\" placeholder=\"Your name\"></label>"},
+ {"name":"Choice","html":"<fieldset class=\"k-choice\"><legend>When?</legend><div><label><input type=\"radio\" name=\"when\" checked>Morning</label><label><input type=\"radio\" name=\"when\">Noon</label><label><input type=\"radio\" name=\"when\">Night</label></div></fieldset>"},
+ {"name":"Slider","note":"Only when the thing really slides.","html":"<label class=\"k-slider\">How strong?<input type=\"range\" min=\"0\" max=\"100\" value=\"60\"></label>"},
+ {"name":"Switch and tick","html":"<div class=\"k-row\"><label class=\"k-switch\"><input type=\"checkbox\" role=\"switch\" checked>Window open</label><label class=\"k-check\"><input type=\"checkbox\" checked>Window seat</label></div>"},
+ {"name":"Fold","html":"<details class=\"k-fold\" open><summary>Can I bring the dog?</summary><p>Yes, and we keep a bowl by the door.</p></details>"}
+]

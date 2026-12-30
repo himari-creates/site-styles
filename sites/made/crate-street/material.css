@@ -1,0 +1,13 @@
+@font-face { font-family: "Rubik"; font-weight: 400 900; font-display: swap; src: url(fonts/rubik.woff2) format("woff2"); }
+/* style.js mixes every one of these. --c1 to --c6 are the tops of the six pieces, --s1 to --s6 their sides and --on1 to --on6 the lettering. This is the Toybox palette. */
+:root { --floor: #fccf28; --slab: #fbf6e6; --slab-side: #c5b688; --well: #e5ddc4; --ink: #1d1833; --soft: #574f3a; --link: #1251cc; --screen: #1f1a43; --shade: rgb(72 56 0 / 0.5); --c1: #df2225; --s1: #94000b; --on1: #ffffff; --c2: #1251cc; --s2: #002d8c; --on2: #ffffff; --c3: #008441; --s3: #005326; --on3: #ffffff; --c4: #f997c6; --s4: #ac5681; --on4: #141026; --c5: #fbf8f0; --s5: #a3a098; --on5: #141026; --c6: #2e274e; --s6: #1a1236; --on6: #ffffff; }
+[data-piece="1"] { --c: var(--c1); --s: var(--s1); --on: var(--on1); }
+[data-piece="2"] { --c: var(--c2); --s: var(--s2); --on: var(--on2); }
+[data-piece="3"] { --c: var(--c3); --s: var(--s3); --on: var(--on3); }
+[data-piece="4"] { --c: var(--c4); --s: var(--s4); --on: var(--on4); }
+[data-piece="5"] { --c: var(--c5); --s: var(--s5); --on: var(--on5); }
+[data-piece="6"] { --c: var(--c6); --s: var(--s6); --on: var(--on6); }
+.stage { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; } .stage canvas { position: absolute; left: 0; top: 0; }
+.wipe { position: fixed; z-index: 60; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+/* A block drawn by CSS, for menus, dialogs and anything floating above the floor. */
+.brick { background: linear-gradient(rgb(255 255 255 / .16), transparent 40%), var(--c, var(--slab)); color: var(--on, var(--ink)); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .5), inset 0 -1px 0 rgb(0 0 0 / .08), 0 var(--deep, 7px) 0 var(--s, var(--slab-side)), 0 calc(var(--deep, 7px) + 7px) 14px rgb(0 0 0 / .28); border-radius: 11px; }

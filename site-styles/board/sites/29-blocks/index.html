@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-palette="Toybox">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blockhead: a website made of blocks</title>
+  <meta name="description" content="A reusable website theme made of 3D blocks, with three navs, eight floors and three small games.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/blockhead.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main" data-flat>
+    <a class="brand brick" data-piece="1" href="#top">Blockhead</a>
+    <ul>
+      <li><a href="#moves">Moves</a></li>
+      <li><a href="#bits">Bits</a></li>
+      <li><a href="#floors">Floors</a></li>
+      <li><a href="#charts">Charts</a></li>
+      <li><a href="#cube">Cube</a></li>
+      <li><a href="#parts">Parts</a></li>
+      <li><a href="#arcade">Arcade</a></li>
+    </ul>
+    <button type="button" class="btn set" data-settings aria-expanded="false">Settings</button>
+  </nav>
+
+  <main>
+    <header class="hero" id="top" data-floor="swell">
+      <h1 data-blocks data-fit data-move="drop">Block head</h1>
+      <div class="row between">
+        <div class="panel" style="max-width:33rem"><p class="lead">A website made of blocks. They fall, flip, stack up and get knocked over. Go on, poke the letters.</p></div>
+        <div class="row"><a class="btn big" data-piece="1" href="#arcade">Play a game</a><button type="button" class="btn big" data-piece="2" data-settings>Change everything</button></div>
+      </div>
+    </header>
+
+    <section id="moves" data-floor="ripple" aria-labelledby="h-moves">
+      <h2 data-blocks data-move="slide" id="h-moves">Seven moves</h2>
+      <div data-blocks data-fit data-move="rain" id="demo-word" style="--cell:40">Hello</div>
+      <div class="panel stack" style="gap:1.5rem">
+        <div class="row">
+          <button type="button" class="btn" data-piece="1" data-play="drop" data-on="#demo-word">Drop</button>
+          <button type="button" class="btn" data-piece="2" data-play="rain" data-on="#demo-word">Rain</button>
+          <button type="button" class="btn" data-piece="3" data-play="flip" data-on="#demo-word">Flip</button>
+          <button type="button" class="btn" data-piece="4" data-play="slide" data-on="#demo-word">Slide</button>
+          <button type="button" class="btn" data-piece="6" data-play="spin" data-on="#demo-word">Spin</button>
+          <button type="button" class="btn" data-piece="3" data-play="pop" data-on="#demo-word">Pop</button>
+          <button type="button" class="btn" data-piece="1" data-play="knock" data-on="#demo-word">Knock over</button>
+        </div>
+        <label class="field" style="width:22rem">Your own word<input type="text" id="demo-input" maxlength="12" value="Hello" autocomplete="off" spellcheck="false"></label>
+      </div>
+    </section>
+
+    <section id="bits" data-floor="city" aria-labelledby="h-bits">
+      <h2 data-blocks data-move="pop" id="h-bits">Made of bits</h2>
+      <div class="grid">
+        <article class="panel stack"><div data-picture="heart,star,bolt" data-move="rain"></div><h3>Pictures that change their mind</h3><p>List a few and the same blocks shuffle from one to the next. Draw your own with numbers and dots.</p></article>
+        <article class="panel stack"><div data-picture="head,grump,cat" data-move="flip"></div><h3>Characters, sort of</h3><p>That's Blockhead. The cross one is a grump. You'll meet again in the arcade.</p></article>
+        <article class="panel stack"><div data-picture="house,boat,cup,key" data-move="drop"></div><h3>Things you might sell</h3><p>Use them where you'd normally put an icon. They hold up much better at this size.</p></article>
+      </div>
+    </section>
+
+    <section id="floors" data-floor="pieces" aria-labelledby="h-floors">
+      <h2 data-blocks data-move="flip" id="h-floors">Pick a floor</h2>
+      <div class="panel stack" style="gap:1.6rem;max-width:62rem">
+        <p class="lead">Every section can have its own, and this one is yours. Wave the pointer over it, or click it.</p>
+        <div class="floors" id="floor-list" style="width:100%" role="group" aria-label="Floors"></div>
+      </div>
+      <div style="height:34svh" aria-hidden="true"></div>
+    </section>
+
+    <section id="charts" data-floor="stairs" aria-labelledby="h-charts">
+      <h2 data-blocks data-move="drop" id="h-charts">Stack it up</h2>
+      <div class="panel stack" style="gap:1.6rem">
+        <div class="row between" style="width:100%"><p class="lead">Biscuits eaten, by day. One block is one biscuit.</p>
+          <div class="seg" id="chart-week"><label><input type="radio" name="week" value="3,2,5,4,8,10,7" checked>Last week</label><label><input type="radio" name="week" value="6,6,1,1,2,9,10">This week</label><label><input type="radio" name="week" value="1,2,3,4,5,6,7">The plan</label></div></div>
+        <div data-chart="3,2,5,4,8,10,7" data-rows="10" data-move="drop" id="chart" role="img" aria-label="Bar chart of biscuits eaten each day"></div>
+        <div class="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      </div>
+    </section>
+
+    <section id="cube" data-floor="flip" aria-labelledby="h-cube">
+      <h2 data-blocks data-move="spin" id="h-cube">Turn it over</h2>
+      <div class="split" data-cube>
+        <div class="solid-wrap"><div class="solid" aria-live="polite">
+          <div data-piece="1"><b>1</b><h3>Copy starter.html</h3><p>It has a hero, a nav and one of most things.</p></div>
+          <div data-piece="2"><b>2</b><h3>Open Settings</h3><p>Pick colours, a floor and a nav. Copy the result into your page.</p></div>
+          <div data-piece="3"><b>3</b><h3>Take some parts</h3><p>Each one below has a button that copies its HTML.</p></div>
+          <div data-piece="6"><b>4</b><h3>Knock something over</h3><p>Not strictly necessary, but it does help.</p></div>
+        </div></div>
+        <div class="panel stack"><p class="lead">How to build your own, on four sides of a cube. It works for anything that comes in small steps.</p><div class="row"><button type="button" class="btn" data-turn>Back</button><button type="button" class="btn" data-piece="1" data-turn>Next</button></div></div>
+      </div>
+    </section>
+
+    <section id="parts" data-floor="maze" aria-labelledby="h-parts">
+      <h2 data-blocks data-move="slide" id="h-parts">Spare parts</h2>
+      <div class="grid" id="part-list" style="--min:20rem">
+        <article class="panel part" data-part="Buttons"><div class="row"><button type="button" class="btn" data-piece="1">Push</button><button type="button" class="btn" data-piece="3">Shove</button><button type="button" class="btn">Nudge</button></div></article>
+        <article class="panel part" data-part="Switches"><div class="stack" style="gap:.3rem"><label class="check switch"><input type="checkbox" role="switch" checked>Sound</label><label class="check"><input type="checkbox" checked>Remember me</label><label class="check"><input type="radio" name="r" checked>This one</label><label class="check"><input type="radio" name="r">That one</label></div></article>
+        <article class="panel part" data-part="Slider and dial"><div class="stack" style="justify-items:stretch"><label class="field">How blocky?<input type="range" min="0" max="10" value="7"></label><div class="count" data-count><button type="button" class="btn" aria-label="Fewer">−</button><input type="number" min="0" max="99" value="4" aria-label="How many"><button type="button" class="btn" aria-label="More">+</button></div></div></article>
+        <article class="panel part" data-part="Tabs"><div data-tabs><div class="seg" role="tablist" aria-label="Sizes"><button type="button" role="tab" aria-controls="tab-a" aria-selected="true">Small</button><button type="button" role="tab" aria-controls="tab-b">Large</button><button type="button" role="tab" aria-controls="tab-c">Silly</button></div><p id="tab-a" role="tabpanel" style="padding-top:1rem">Fits in a pocket.</p><p id="tab-b" role="tabpanel" style="padding-top:1rem" hidden>Fits in a van.</p><p id="tab-c" role="tabpanel" style="padding-top:1rem" hidden>Has its own postcode.</p></div></article>
+        <article class="panel part" data-part="Progress"><div class="stack"><div data-meter="40" aria-label="Progress"></div><button type="button" class="btn" data-piece="2" data-fill>Add a block</button></div></article>
+        <article class="panel part" data-part="Loaders"><div class="row" style="gap:1.4rem 2.2rem"><div class="loader load-roll" role="img" aria-label="Loading"><i></i></div><div class="loader load-stack" role="img" aria-label="Loading"><i></i><i></i><i></i><i></i></div><div class="loader load-munch" role="img" aria-label="Loading"><i></i><i></i></div><div class="loader load-swap" role="img" aria-label="Loading"><i></i><i></i><i></i></div></div></article>
+        <article class="panel part" data-part="Questions"><div><details name="q" open><summary>Are they real blocks?</summary><p>They cast real shadows, if that counts.</p></details><details name="q"><summary>Who tidies up?</summary><p>They do. Give them two seconds.</p></details></div></article>
+        <article class="panel part" data-part="Faces and tags"><div class="stack"><div class="row"><span data-avatar="Ada"></span><span data-avatar="Boris"></span><span data-avatar="Chidi"></span><span data-avatar="Dot"></span></div><div class="row" style="gap:.6rem"><span class="tag" data-piece="1">New</span><span class="tag" data-piece="3">In stock</span><span class="tag">Square</span></div></div></article>
+        <article class="panel part" data-part="Rating and pages"><div class="stack"><fieldset><legend>How was it?</legend><div class="stars"><label><input type="radio" name="s" aria-label="5"></label><label><input type="radio" name="s" aria-label="4"></label><label><input type="radio" name="s" aria-label="3" checked></label><label><input type="radio" name="s" aria-label="2"></label><label><input type="radio" name="s" aria-label="1"></label></div></fieldset><ul class="pips"><li><a href="#parts">1</a></li><li><a href="#parts" aria-current="page">2</a></li><li><a href="#parts">3</a></li></ul></div></article>
+        <article class="panel part" data-part="Things that turn up"><div class="stack"><div class="row"><button type="button" class="btn" data-piece="3" data-toast="Thud. That's a message.">A message</button><button type="button" class="btn" data-open="#box">A box</button></div><button type="button" class="link" data-tip>Hover here<span class="tip" role="tooltip">A hint. Keep these short.</span></button></div></article>
+        <article class="panel part" data-part="Form" style="grid-column:span 1"><form class="stack" style="justify-items:stretch" data-thanks="That worked, but it hasn't gone anywhere. Connect the form first."><label class="field">Your name<input type="text" name="name" autocomplete="name" required></label><label class="field">Favourite shape<select name="shape"><option>Square</option><option>Long one</option><option>The L</option></select></label><button class="btn" data-piece="1">Send it</button></form></article>
+      </div>
+      <dialog class="panel box-dialog" id="box" data-flat aria-labelledby="box-title"><h3 id="box-title">It's a box</h3><p>Use one when someone has to decide something before they carry on.</p><form method="dialog" class="row"><button class="btn" data-piece="1">Fair enough</button><button class="btn">Put it back</button></form></dialog>
+    </section>
+
+    <section id="arcade" data-floor="pieces" aria-labelledby="h-arcade">
+      <h2 data-blocks data-move="rain" id="h-arcade">Arcade</h2>
+      <div class="panel"><div data-arcade="stack,munch,wobble"></div></div>
+    </section>
+
+    <footer id="end" data-floor="swell">
+      <h2 data-blocks data-move="drop">Continue?</h2>
+      <div data-blocks data-move="pop" id="countdown" style="--cell:34" aria-hidden="true">9</div>
+      <div class="row between"><div class="panel" style="max-width:30rem"><p class="lead" id="count-says">There's no coin slot. Just press the button.</p></div><a class="btn big" data-piece="1" href="#top">Go again</a></div>
+    </footer>
+  </main>
+
+  <script src="js/colour.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/blockhead.js"></script>
+  <script src="js/arcade.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

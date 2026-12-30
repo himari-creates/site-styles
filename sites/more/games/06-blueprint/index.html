@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-template="blueprint">
+<head><link rel="stylesheet" href="../../exits.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missing Ink</title>
+  <meta name="description" content="A daily five-letter puzzle in five tries. Play the blueprint edition of Missing Ink.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&family=Chivo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+<link rel="stylesheet" href="../puzzle.css">
+  <script defer src="../press/words.js"></script>
+  <script defer src="../puzzle.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="crosshair" aria-hidden="true"></div>
+
+  <!-- SHEET FRAME: zone letters down the edge light up as you read down the sheet -->
+  <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+
+  <div class="sheet">
+    <!-- DRAWING INDEX -->
+    <aside class="index" data-nav-keep>
+      <p class="index__cap">Drawing index</p>
+      <nav data-nav aria-label="Drawing index"></nav>
+      <p class="index__cap">Key</p>
+      <div class="legend"><span><b class="hit">A</b>Exact</span><span><b class="near">B</b>Misplaced</span><span><b class="miss">C</b>Absent</span></div></aside><main id="content" data-pages><article class="page" id="notes" data-title="Play" data-group="Blueprint">
+ <div class="stage">
+ <section class="game">
+ <div class="caption"><span id="mode"></span> <button class="btn" id="practice"></button> <span>№ <span id="issue"></span></span> <time></time></div>
+ <h1>Missing Ink</h1>
+ <div id="board" aria-label="Guess history"></div>
+ <div id="notice" role="status"></div>
+ <div id="keys"></div>
+ <div class="actions"><button class="btn" id="reveal">Reveal hint</button></div>
+ <div id="clue" aria-live="polite"></div>
+ </section></div>
+ </article>
+ <article class="page" id="rules" data-title="How to play" data-group="Blueprint">
+ <h1>How to play</h1>
+ <p class="lead">Find the five-letter word in five guesses. Type a word or tap the keys, then press Enter.</p>
+ <h2>Letter clues</h2><div class="legend"><span><b class="hit">A</b>Exact</span><span><b class="near">B</b>Misplaced</span><span><b class="miss">C</b>Absent</span></div>
+ <p>Exact letters are in the right spot. Misplaced letters belong somewhere else. An absent letter has no matches left. Repeated letters count only as often as they appear in the answer.</p>
+ <h2>Daily and practice</h2><p>A new word arrives at local midnight. Reveal a hint whenever you need one. Practice rounds leave your daily stats alone.</p>
+ <a class="btn btn--primary" href="#notes">Back to puzzle</a></article>
+ <article class="page" id="scores" data-title="Statistics" data-group="Blueprint"><h1>Statistics</h1><p class="lead">Daily puzzles on this device · Blueprint</p><div id="summary"></div><h2>Winning guesses</h2><div id="chart"></div><a class="btn btn--primary" href="#notes">Back to puzzle</a></article></main>
+  </div>
+
+  <!-- TITLE BLOCK: the header sits in the bottom right corner, where a drawing keeps it -->
+  <header class="titleblock">
+    <a class="tb tb--project" href="#notes"><span class="tb__cap">Project</span><span class="tb__val">Missing Ink</span></a>
+    <div class="tb tb--title"><span class="tb__cap">Sheet title</span><span class="tb__val" data-slot="page-title"></span></div>
+    <div class="tb tb--detail"><span class="tb__cap">Detail</span><span class="tb__val" data-slot="section-title"></span></div>
+    <div class="tb"><span class="tb__cap">Date</span><span class="tb__val" data-slot="date"></span></div>
+    <div class="tb"><span class="tb__cap">Sheet</span><span class="tb__val" data-slot="page-num"></span></div>
+    <button class="tb tb--btn tb--index" type="button" data-action="nav" aria-expanded="false"><span class="tb__cap">Index</span><span data-icon="menu"></span></button>
+  </header>
+<dialog><button id="close" aria-label="Close">×</button><div id="details"></div></dialog></body>
+</html>

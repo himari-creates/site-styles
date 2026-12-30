@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-flavour="strawberry" data-fork="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Don't eat the menu</title>
+  <meta name="description" content="Half the parts of a website are named after lunch. This one is made out of it, and it's nervous.">
+  <meta name="theme-color" content="#ffc9d6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="burger" aria-label="Sections">
+    <button type="button" id="bun" aria-expanded="false" aria-controls="layers"><span class="sr">Menu</span></button>
+    <ul id="layers" inert>
+      <li data-layer="leaf"><a href="#menus">Menus</a></li>
+      <li data-layer="tomato"><a href="#crumbs">Breadcrumbs</a></li>
+      <li data-layer="egg"><a href="#toast">Toast</a></li>
+      <li data-layer="patty"><a href="#cookies">Cookies</a></li>
+      <li data-layer="cheese"><a href="#sliders">Sliders</a></li>
+      <li data-layer="onion"><a href="#pie">Pie menu</a></li>
+      <li data-layer="pickle"><a href="#texture">Texture</a></li>
+      <li data-layer="ham"><a href="#questions">Questions</a></li>
+      <li data-layer="base"><a href="#bill">The bill</a></li>
+    </ul>
+  </nav>
+
+  <div id="nerves"><canvas aria-hidden="true"></canvas><span class="sr" id="nerves-says"></span></div>
+
+  <nav id="trail" aria-label="Breadcrumbs, where you've been">
+    <canvas id="thief" aria-hidden="true"></canvas>
+    <ol></ol>
+  </nav>
+
+  <div id="toaster">
+    <div class="slot"><div class="pop" id="pop"><p role="status" id="pop-says"></p></div></div>
+    <canvas id="toaster-body" aria-hidden="true"></canvas>
+  </div>
+
+  <main>
+    <section class="hero cloth" id="top" data-name="Start">
+      <h1 data-letters="pudding">Don't eat the menu</h1>
+      <div class="hero-row">
+        <div class="slab" data-skin="slab">
+          <p class="lead">Half the parts of a website are named after lunch. We made them out of it, and now they can see your fork.</p>
+          <p id="plain">All of it is cooked with WebGL 2, which this browser doesn't have. Here's the recipe card instead.</p>
+          <p class="row"><button type="button" class="btn big" data-skin="btn" id="fork">Put the fork down</button>
+          <a class="btn big plain" data-skin="plain" href="#menus">Meet the menu</a></p>
+        </div>
+        <canvas id="cast" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <section class="milk" id="menus" data-name="Menus" data-edge="lace">
+      <div class="intro">
+        <h2 data-letters="tomato">Four kinds of menu</h2>
+        <p>All real names. Designers say these out loud, in meetings. Press one to open it.</p>
+      </div>
+      <div class="plates">
+        <button type="button" class="plate" data-menu="hamburger" aria-expanded="false"><canvas aria-hidden="true"></canvas><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Hamburger</b><span>Three lines. Norm Cox drew it for the Xerox Star.</span></button>
+        <button type="button" class="plate" data-menu="kebab" aria-expanded="false"><canvas aria-hidden="true"></canvas><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v0M12 12v0M12 19v0"/></svg>Kebab</b><span>Three dots, standing up.</span></button>
+        <button type="button" class="plate" data-menu="meatballs" aria-expanded="false"><canvas aria-hidden="true"></canvas><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h0M12 12h0M19 12h0"/></svg>Meatballs</b><span>Three dots, lying down.</span></button>
+        <button type="button" class="plate" data-menu="bento" aria-expanded="false"><canvas aria-hidden="true"></canvas><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h0M12 5h0M19 5h0M5 12h0M12 12h0M19 12h0M5 19h0M12 19h0M19 19h0"/></svg>Bento</b><span>Nine squares, usually hiding nine more apps.</span></button>
+      </div>
+    </section>
+
+    <section class="cloth crumbs" id="crumbs" data-name="Breadcrumbs">
+      <canvas id="table" role="img" aria-label="A tablecloth. Drag to drop crumbs, and a small round bird eats them."></canvas>
+      <div class="slab" data-skin="slab">
+        <h2 data-letters="bread">Breadcrumbs</h2>
+        <p>They show you the way back. In the story they're named after, the birds eat them. We've kept that in.</p>
+        <p>Drag across the cloth to leave a trail. <strong id="eaten">She's had none so far.</strong></p>
+        <p class="row"><button type="button" class="btn" data-skin="btn" id="scatter">Drop a handful</button></p>
+      </div>
+    </section>
+
+    <section class="butter" id="toast" data-name="Toast" data-edge="butter">
+      <div class="toast-row">
+        <div class="slice"><canvas id="slice" aria-hidden="true"></canvas></div>
+        <form id="toast-form">
+          <h2 data-letters="toast">Toast</h2>
+          <p>A toast is a message that pops up and goes away again. Write one and it'll come out of the toaster.</p>
+          <label for="message">What should it say?</label>
+          <div class="field" data-skin="field"><input type="text" id="message" maxlength="34" value="Your tea has gone cold" autocomplete="off" required></div>
+          <label for="done">How done? <output id="done-says">Golden</output></label>
+          <div class="slider" data-slider="pat"><input type="range" id="done" min="0" max="100" value="42"></div>
+          <button class="btn big" data-skin="btn">Push the lever</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="choc" id="cookies" data-name="Cookies" data-edge="choc">
+      <div class="intro">
+        <h2 data-letters="cream">We use cookies</h2>
+        <div>
+          <p>This site doesn't set any real ones, so these six are all there are. Press one to take a bite.</p>
+          <p class="row"><button type="button" class="btn" data-skin="btn" id="accept">Accept all</button>
+          <button type="button" class="btn plain" data-skin="plain" id="reject">Reject all</button></p>
+        </div>
+      </div>
+      <div class="jar" id="jar"></div>
+      <p class="sr" role="status" id="jar-says"></p>
+    </section>
+
+    <section class="milk" id="sliders" data-name="Sliders" data-edge="milk">
+      <div class="intro">
+        <h2 data-letters="pickle">Sliders</h2>
+        <p>A slider is a very small burger. Push one along the cheese and the whole page changes with it.</p>
+      </div>
+      <div class="tracks">
+        <div><label for="soft">How soft is everything? <output id="soft-says"></output></label>
+        <div class="slider huge" data-slider="burger"><input type="range" id="soft" min="0" max="100" value="50"></div></div>
+        <div><label for="shy">How shy is everyone? <output id="shy-says"></output></label>
+        <div class="slider huge" data-slider="burger"><input type="range" id="shy" min="0" max="100" value="50"></div></div>
+        <button type="button" role="switch" aria-checked="false" id="squeak"><canvas aria-hidden="true"></canvas><span>Squeaky voices</span></button>
+      </div>
+    </section>
+
+    <section class="cloth" id="pie" data-name="Pie menu">
+      <div class="pie-row">
+        <div class="slab" data-skin="slab">
+          <h2 data-letters="flavour">Pie menu</h2>
+          <p>A round menu that opens around your pointer, so every choice is the same short trip away.</p>
+          <p>Have a slice and the tablecloth changes flavour. <strong id="flavour-says">It's strawberry now.</strong></p>
+        </div>
+        <div class="pie" id="pie-menu" role="radiogroup" aria-label="Flavour"><canvas aria-hidden="true"></canvas></div>
+      </div>
+    </section>
+
+    <section class="ramune" id="texture" data-name="Texture" data-edge="cream">
+      <div class="squeeze">
+        <canvas id="blob" role="img" aria-label="A soft lump with a face. Drag it to squash and stretch it."></canvas>
+        <div>
+          <h2 data-letters="texture">Texture</h2>
+          <p>Squeeze it. Pull it about. It's fine, it likes it.</p>
+          <div class="chips" role="radiogroup" aria-label="What it's made of" id="chips"></div>
+          <p id="texture-says" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="milk" id="questions" data-name="Questions" data-edge="lace">
+      <div class="stack-row">
+        <div><h2 data-letters="syrup">Questions, in a stack</h2><canvas id="guest" aria-hidden="true"></canvas></div>
+        <div class="stack" id="stack">
+          <canvas id="butter" aria-hidden="true"></canvas>
+          <details name="stack" open><summary>Why is it called a hamburger?</summary><p>Bun, burger, bun. The three lines came first, on the Xerox Star. Norm Cox, who drew them, says they used to tell people it was an air vent to keep the window cool.</p></details>
+          <details name="stack"><summary>Why toast?</summary><p>Because it pops up. The word is usually credited to the people who built MSN Messenger, whose little windows slid up from the corner of the screen.</p></details>
+          <details name="stack"><summary>Why cookies?</summary><p>Lou Montulli put them in Netscape in 1994. He took the name from "magic cookie", an older programmers' word for a small packet handed over and given back unchanged.</p></details>
+          <details name="stack"><summary>Why breadcrumbs?</summary><p>Hansel and Gretel dropped them to find the way home. It didn't work, which nobody mentions when they put them on a website.</p></details>
+          <details name="stack"><summary>Can I eat any of this?</summary><p>No.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cloth last" id="bill" data-name="The bill">
+      <div class="bill-row">
+        <div>
+          <h2 data-letters="plush">The bill</h2>
+          <p class="lead slab" data-skin="slab" id="verdict"><span></span></p>
+          <p class="row"><button type="button" class="btn big" data-skin="btn" id="nap" aria-pressed="false">Tuck everyone in</button>
+          <button type="button" class="btn big plain" data-skin="plain" id="again">Have lunch again</button></p>
+        </div>
+        <div class="receipt" id="receipt">
+          <p class="shop">Don't eat the menu</p>
+          <dl id="items"></dl>
+          <p class="total"><span>To pay</span><span>0.00</span></p>
+          <p>Please come back hungry for something else.</p>
+        </div>
+      </div>
+      <canvas id="bed" aria-hidden="true"></canvas>
+    </section>
+  </main>
+  <div id="dusk" aria-hidden="true"><canvas width="512" height="512"></canvas></div>
+
+  <script src="js/kitchen.js"></script>
+  <script src="js/soft.js"></script>
+  <script src="js/pantry.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/table.js"></script>
+</body>
+</html>

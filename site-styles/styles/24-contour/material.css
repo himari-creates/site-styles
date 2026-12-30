@@ -1,0 +1,26 @@
+@font-face{font-family:Fell;src:url(fonts/fell1.ttf)}
+@font-face{font-family:Fell;src:url(fonts/fell0.ttf);font-style:italic}
+@font-face{font-family:Book;src:url(fonts/book1.ttf)}
+@font-face{font-family:Book;src:url(fonts/book0.ttf);font-style:italic}
+@font-face{font-family:Book;src:url(fonts/book2.ttf);font-weight:bold}
+@font-face{font-family:Pen;src:url(fonts/pen0.ttf)}
+@font-face{font-family:Hand;src:url(fonts/hand0.ttf)}
+@font-face{font-family:Stamp;src:url(fonts/stamp0.ttf)}
+/* Cotton stock, warm in low light. */
+:root{--stock:#f8f1dc}
+/* Sepia for the key plate. */
+:root{--umber:#382416}
+/* Lake blue for water and marginalia. */
+:root{--lake:#225574}
+/* Vermilion for route and corrections. */
+:root{--red:#c02c17}
+/* Fibres and uneven sizing over any printed surface. */
+.rag{background-color:var(--stock);color:var(--umber);background-image:repeating-linear-gradient(111deg,#23351206 0 1px,transparent 1px 4px)}
+/* Unprinted reserve around small labels. */
+.reserve{paint-order:stroke fill;-webkit-text-stroke:.22em var(--stock);text-shadow:0 0 5px var(--stock)}
+/* Unprinted cotton stock. */
+.cotton{background:radial-gradient(ellipse at 60% 16%,#fffdf3,#f7edcf)}
+/* Dense diagonal pen shadows. */
+.burin{background-image:repeating-linear-gradient(117deg,transparent 0 3px,currentColor 3px 4px)}
+/* Red elevation ink. */
+.elevation{color:#92361e;font-weight:700}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="sg-brand" style="--sg-brand: #17806f">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices · Stained glass example</title>
+<link rel="stylesheet" href="../kit/stained-glass.css">
+<script src="../kit/stained-glass.js" defer></script>
+<style>
+@font-face { font-family: "Hanken Grotesk"; src: url(../site/fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f6f7; color: #16201f; font: 450 16px/1.45 "Hanken Grotesk", system-ui, sans-serif; display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+h1, h2, p, ul { margin: 0; padding: 0; } h1 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; } h2 { font-size: 18px; font-weight: 700; }
+.side { background: #fff; border-right: 1px solid #dde3e4; padding: 22px 16px; }
+.logo { display: flex; align-items: center; gap: 12px; font-weight: 750; font-size: 19px; margin: 0 6px 26px; }
+.logo span { width: 40px; height: 40px; --sg-size: 24; --sg-lead: 1.8; --sg-rim: 3; }
+.side a { display: flex; align-items: center; min-height: 46px; padding: 0 16px; color: #3b4847; text-decoration: none; font-weight: 600; border-radius: 8px; }
+.side a:not([aria-current]):hover { background: #eef2f2; }
+.side [aria-current] { --sg-cut: plain; --sg-lead: 3; --sg-bend: .6; --sg-calm: .8; }
+.side [data-sg-ink="light"] { color: #fffaf0; }
+main { padding: 28px clamp(16px, 3vw, 40px) 60px; max-width: 1180px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.sums { display: grid; grid-template-columns: repeat(3, 1fr); margin: 28px 0; gap: 1px; background: #dde3e4; border: 1px solid #dde3e4; border-radius: 10px; overflow: hidden; }
+.sums div { background: #fff; padding: 18px 22px; } .sums b { display: block; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .sums span { color: #53605f; }
+.box { background: #fff; border: 1px solid #dde3e4; border-radius: 10px; padding: 22px; margin-bottom: 28px; }
+.chart { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(4px, 1.2vw, 16px); margin-top: 20px; text-align: center; color: #53605f; font-size: 14px; }
+.chart .sg-progress { height: 236px; --sg-way: 0deg; --sg-size: 24; margin-bottom: 8px; --sg-4: var(--sg-1); border-radius: 4px; }
+.chart .now { --sg-4: var(--sg-3); }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; } th { text-align: left; font-weight: 600; color: #53605f; font-size: 15px; } td, th { padding: 13px 8px; border-bottom: 1px solid #e6ebeb; } tr:last-child td { border: 0; } td:nth-child(3), th:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; } td:last-child, th:last-child { text-align: right; }
+:focus-visible { outline: 3px solid #b26a00; outline-offset: 2px; }
+@media (max-width: 760px) { body { display: block; } .side { border: 0; border-bottom: 1px solid #dde3e4; padding: 12px 14px; } .logo { margin: 0 0 8px; } .side nav { display: flex; overflow-x: auto; margin: 0 -14px; padding: 6px 14px; } .sums { grid-template-columns: 1fr; } .chart .sg-progress { height: 170px; --sg-size: 20; --sg-lead: 2; } .chart span { font-size: 13px; } td:nth-child(2), th:nth-child(2) { display: none; } .box { padding: 16px; } }
+</style>
+</head>
+<body>
+<aside class="side">
+  <p class="logo"><span data-sg="rose"></span> Tallyhouse</p>
+  <nav aria-label="Main"><a href="#" aria-current="page" data-sg>Invoices</a><a href="#">Customers</a><a href="#">Expenses</a><a href="#">Reports</a><a href="#">Settings</a></nav>
+</aside>
+<main>
+  <div class="head"><h1>Invoices</h1><button class="sg-button" data-sg>New invoice</button></div>
+  <div class="sums"><div><b>£48,210</b><span>Paid this year</span></div><div><b>£6,340</b><span>Waiting</span></div><div><b>£1,180</b><span>Overdue</span></div></div>
+  <section class="box"><h2>Paid each month, as a share of the £8,000 target</h2><div class="chart" id="chart"></div></section>
+  <section class="box"><h2>Recent</h2>
+    <table><thead><tr><th>Customer</th><th>Sent</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Harbour Dental</td><td>2 December</td><td>£2,400</td><td><span class="sg-badge" data-sg style="--sg-use: 3">Waiting</span></td></tr>
+      <tr><td>North Road Cycles</td><td>28 November</td><td>£1,180</td><td><span class="sg-badge" data-sg style="--sg-colours: #c4283a">Overdue</span></td></tr>
+      <tr><td>Ama Boateng</td><td>21 November</td><td>£640</td><td><span class="sg-badge" data-sg>Paid</span></td></tr>
+      <tr><td>Lark &amp; Finch</td><td>14 November</td><td>£3,150</td><td><span class="sg-badge" data-sg>Paid</span></td></tr>
+    </tbody></table></section>
+</main>
+<script>
+const months = [["Jan", 38], ["Feb", 44], ["Mar", 52], ["Apr", 41], ["May", 60], ["Jun", 66], ["Jul", 47], ["Aug", 35], ["Sep", 58], ["Oct", 74], ["Nov", 63], ["Dec", 25]];
+document.getElementById("chart").innerHTML = months.map(([m, v], i) => `<div><div class="sg-progress ${i === 11 ? "now" : ""}" data-sg role="progressbar" aria-label="${m}" aria-valuenow="${v}" style="--sg-value: ${v / 100}"></div><span>${m}</span></div>`).join("");
+document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+</script>
+</body>
+</html>

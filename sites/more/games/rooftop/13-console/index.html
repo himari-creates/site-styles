@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-layout="blank">
+<head>
+<base href="../"><link rel="stylesheet" href="../../exits.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rooftop Run</title>
+<meta name="description" content="Run the rooftop mail route. Leap over vents, duck under drones and collect letters in seven pixel cities.">
+<script data-edition="13-console" src="themes.js"></script>
+<link rel="stylesheet" href="run.css">
+<script defer src="art.js"></script><script defer src="run.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="13-console/index.html#content">Skip to game</a>
+<header id="hud">
+ <div class="brand"><span data-icon="express"></span><h1>Rooftop Run</h1></div>
+ <div class="scores"><div>Score <b id="score">00000</b></div><div>Best <b id="best">00000</b></div></div>
+ <div class="tools">
+  <button id="themes" title="Choose city" aria-haspopup="dialog" aria-label="Choose city"><span data-icon="palette"></span><span id="city"></span></button>
+  <button id="sound" aria-label="Turn sound on"></button>
+  <button id="more" title="More" aria-label="More" aria-expanded="false" aria-controls="extras"><span data-icon="more"></span></button>
+  <div id="extras">
+   <button id="help" aria-label="How to play" title="How to play"><span data-icon="help"></span><span>How to play</span></button>
+   <button data-action="settings" aria-label="Settings" title="Settings" aria-expanded="false"><span data-icon="gear"></span><span>Settings</span></button>
+  </div>
+ </div>
+</header>
+<main id="content" tabindex="-1">
+ <canvas width="540" height="192" aria-label="A dinosaur mail carrier running across city rooftops. Tap the sky to jump. Hold the roofs to duck."></canvas>
+ <div id="ending" hidden aria-live="polite"><strong></strong><span></span></div>
+ <div class="controls">
+  <span class="tip">Tap the sky to jump. Hold the roofs to duck.</span>
+  <button id="start"><span data-icon="play"></span>Start run</button>
+ </div>
+</main>
+<dialog id="guide" aria-labelledby="rules"><h2 id="rules">Mail route</h2>
+<p>Collect the flying letters for 25 points each. Every metre adds a point. The farther you run, the faster the city moves.</p>
+<p><b>Jump</b> over rooftop vents with Space, ↑ or a tap on the skyline. Hold ↓ or press the roofs to slide under drones and dive out of a jump.</p>
+<p>Press P to pause. Switching cities starts a fresh run and keeps your best score.</p>
+<form method="dialog"><button id="ok">Got it</button></form></dialog>
+<dialog id="picker" aria-labelledby="cities">
+<form method="dialog"><button aria-label="Close"><span data-icon="close"></span></button></form>
+<h2 id="cities">Choose city</h2><p>Changing city starts a fresh run. Your best score stays.</p><nav aria-label="Cities"></nav>
+</dialog>
+</body></html>

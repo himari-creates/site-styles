@@ -1,0 +1,32 @@
+@font-face{font-family:Barlow;src:url(fonts/barlow.ttf)}
+@font-face{font-family:Barlow;src:url(fonts/bold.ttf);font-weight:700}
+@font-face{font-family:Yellowtail;src:url(fonts/script.ttf)}
+@font-face{font-family:Narrow;src:url(fonts/narrow.ttf)}
+
+/* Paint, lamp, and alloy tones. */
+:root{--paint:#242420;--oxide:#b42e12;--bulb:#ffbd57;--alloy:#c4c2ba;--hairline:repeating-linear-gradient(111deg,#23351206 0 1px,transparent 1px 4px)}
+/* A satin rolled sheet with long horizontal scratches. */
+.brushed{background:var(--hairline),linear-gradient(176deg,#ffffff69,transparent 39%,#615b5021 90%),linear-gradient(101deg,#aba9a2,#e2e0d7 23%,#c4c1b9 54%,#e2e0d8 83%,#bcb9b2);background-blend-mode:soft-light,normal,normal}
+/* Paint sunk just below a bright cut edge. */
+.ink{color:var(--paint);text-shadow:0 1px 1px #fff9,0 -1px .5px #0003}
+/* Slotted steel screw in a countersunk recess. */
+.screw{border-radius:50%;background:conic-gradient(#827e76,#f6f4eb,#696760,#c1bdb6,#fff,#827e76);box-shadow:0 1px 1px #fff,0 -1px 2px #000,inset 0 0 0 1px #393932,inset 0 0 3px 2px #0007}
+.screw:after{content:"";display:block;width:100%;height:100%;background:linear-gradient(#161511,#48463e) center/79% 14% no-repeat;filter:drop-shadow(0 1px .5px #fff9)}
+/* A polished lip milled into a deep black gasket. */
+.bezel{background:linear-gradient(#605f5b,#a3a198 20%,#efede3 96%,#fffffa);box-shadow:0 -1px 2px #28251e,0 2px 1px #fff9,inset 0 1px 2px #353532}
+/* Smoked glass over a tungsten lamp. */
+.glass{background:radial-gradient(ellipse at bottom,#573015,#2b180e 52%,#140e0b);box-shadow:0 0 0 3px #16130e,0 2px 2px 4px #0007}
+/* Fine flutes alternating between light and shade. */
+.knurl{border-radius:50%;background:repeating-conic-gradient(#0008 0deg,#0001 .5deg,#fff7 1deg,#0004 1.5deg),conic-gradient(#fdfbf5,#938d81,#514b40,#bcb9af,#fff,#868276,#fdfbf5);box-shadow:inset 0 0 3px #000,0 5px 3px #0007}
+/* The changing glint of a lathe-cut disc. */
+.turned{border-radius:50%;background:repeating-radial-gradient(circle,#ffffff24 0 .6px,#30261916 .9px,transparent 1.6px),conic-gradient(from -20deg,#faf9f2,#c3beb1 12%,#f6f5ee 22%,#a29f95 34%,#efeee7 47%,#b1ada2 61%,#e3e1d9 71%,#fffef6 79%,#bab6aa 90%,#faf9f2);box-shadow:0 0 0 1px #4f4c43,0 2px 3px #0009,inset 0 1px 2px 1px white,inset 0 -1px 2px 1px #817d73}
+/* Round holes punched through to dark speaker cloth. */
+.speaker{background:radial-gradient(circle at 50% 44%,#171611 22%,#34322b 27%,#858178 31%,transparent 36%),radial-gradient(circle at 50% 54%,#ffffffce 31%,transparent 38%);background-size:var(--pitch,12px) var(--pitch,12px)}
+/* Glass jewel with a switchable filament. */
+.lamp{border-radius:50%;background:radial-gradient(circle at 37% 25%,#fff,#ffffff38 16%,transparent 28%),radial-gradient(var(--filament,#79331b),#4f190d);box-shadow:0 1px 1px #fff,0 -1px 1px #000, inset 0 0 2px 2px #29170e}
+/* Red lacquer lit through the edge of the scale. */
+.pointer{background:#ff451a;box-shadow:0 0 8px 1px #ff3102,1px 2px 2px #3006;will-change:transform}
+/* Power to the filament behind the amber jewel. */
+[aria-checked=true] .lamp,.lamp.lit{--filament:#fff59a;background-color:#ff5000;box-shadow:0 0 9px 2px #ff6b12,inset 0 0 2px #9c220b}
+/* Warm ink screen-printed on the underside of the dial. */
+.dial-ink{color:#ffda91;text-shadow:0 0 12px #ff961c66,0 1px 2px #180b03}

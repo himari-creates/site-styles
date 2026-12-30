@@ -1,0 +1,44 @@
+@font-face{font-family:Fredoka;src:url(fonts/regular.ttf)}
+@font-face{font-family:Fredoka;src:url(fonts/medium.ttf);font-weight:500}
+@font-face{font-family:Fredoka;src:url(fonts/semi.ttf);font-weight:600}
+@font-face{font-family:Fredoka;src:url(fonts/bold.ttf);font-weight:700}
+@font-face{font-family:DynaPuff;src:url(fonts/puff.ttf);font-weight:700}
+@font-face{font-family:Kalam;src:url(fonts/pen.ttf);font-weight:700}
+
+:root{
+ /* Dark berry embroidery and outlines. */
+ --berry:#762940;
+ /* Strawberry vinyl. */
+ --pink:#fa5277;
+ /* Unbleached cotton. */
+ --milk:#fff9e8;
+ /* Spring back after a squeeze. */
+ --spring:cubic-bezier(.2,1.55,.38,1);
+}
+/* A fine woven grain on fabric or rubber. */
+.grain::after{content:"";background:repeating-linear-gradient(111deg,#23351206 0 1px,transparent 1px 4px);pointer-events:none;opacity:.13;border-radius:inherit}
+/* Two crossing bands of translucent dye. */
+.gingham{background-color:var(--base,#fff1dc);background-image:linear-gradient(90deg,var(--dye,#ff978428) 50%,transparent 50%),linear-gradient(var(--dye,#ff978428) 50%,transparent 50%);background-size:var(--check,56px) var(--check,56px)}
+/* Raised fondant lettering. */
+.icing{color:var(--milk);paint-order:stroke fill;-webkit-text-stroke:.14em var(--berry);filter:drop-shadow(0 .058em var(--berry)) drop-shadow(0 .1em .06em #87334135)}
+/* Soft injection-moulded vinyl with a dark rolled edge. */
+.vinyl{background:var(--rubber,#ff7391);box-shadow:inset 2px 4px 5px #fff9,inset -2px -6px 6px #93213b40,0 3px var(--berry),0 7px 10px #7e2c4329}
+/* Twill tape woven on the bias with a padded edge. */
+.twill{background:repeating-linear-gradient(55deg,#ae76310a 0 1px,transparent 1px 3px),var(--cloth,var(--milk));box-shadow:inset 1px 2px 3px white,inset -1px -3px 4px #aa542434,0 3px 1px #81453152,0 8px 12px #662e4033}
+/* Fine linen with warp and weft. */
+.linen{background-color:var(--milk);background-image:repeating-linear-gradient(90deg,#b4865512 0 1px,transparent 1px 3px),repeating-linear-gradient(#a7694312 0 1px,transparent 1px 3px)}
+/* A polished brass ferrule. */
+.brass{background:linear-gradient(90deg,#92552e,#ffc567 18%,#fff9c1 32%,#f8b445 50%,#be682d 85%,#ffcc76);box-shadow:inset 0 0 2px #774219,0 4px 5px #6a251f45}
+/* Matte objects compress against the surface beneath them. */
+.squish{transform-origin:50% 95%;transition:transform .36s var(--spring)}
+.squish:active{transform:scale(1.09,.87)}
+/* A padded cloth patch with a turned edge. */
+.applique{background:var(--print);border-radius:18%;box-shadow:inset 2px 3px 4px #fffe, inset -3px -4px 5px #77253442,0 3px 5px #42172355}
+/* Mint printed cotton with small cream dots. */
+.mint{--print:radial-gradient(circle,#fffbe0 20%,transparent 23%) 0 0/14px 14px,#5abba5}
+/* Buttery striped cotton. */
+.lemon{--print:repeating-linear-gradient(45deg,#ffcc69 0 7px,#fff2b5 7px 13px)}
+/* Berry check cotton. */
+.cherry{--print:linear-gradient(90deg,#fffb 50%,transparent 50%) 0 0/21px 21px,linear-gradient(#fff7 50%,transparent 50%) 0 0/21px 21px,#e34864}
+/* Elastic gauze with a narrow woven rib. */
+.gauze{background:repeating-linear-gradient(0deg,#92654114 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#ffffff66 0 1px,transparent 1px 4px),#fff4da;box-shadow:inset 0 -4px 8px #92552a30,0 4px 6px #7c401c57}

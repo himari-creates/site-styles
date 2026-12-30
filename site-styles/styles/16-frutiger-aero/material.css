@@ -1,0 +1,87 @@
+@font-face { font-family: "Istok Web"; font-weight: 400; font-display: swap; src: url(fonts/istok-web-400.woff2) format("woff2"); }
+@font-face { font-family: "Istok Web"; font-weight: 700; font-display: swap; src: url(fonts/istok-web-700.woff2) format("woff2"); }
+/* style.js repaints every one of these from four hues. These are the meadow at noon, so the page is right before it runs. */
+:root { --shine: 1; --sky: #2f9be8; --sky-light: #d9f1ff; --sky-dark: #0b62b0; --sky-edge: #063f78; --land: #6cbf2a; --land-light: #d5f58e; --land-dark: #2f8413; --land-edge: #1f5c0c; --water: #36b7d9; --gloss: #2389dd; --ink: #07304f; --pane-solid: #f3faff; }
+.aero-scene { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; }
+svg { fill: currentColor; }
+
+/* glass */
+.glass {
+  position: relative; isolation: isolate; width: 100%; padding: clamp(1.3rem, 2.6vw, 2.2rem); border-radius: 22px;
+  background: radial-gradient(90% 55% at 50% 108%, rgb(255 255 255 / calc(.55 * var(--shine))), transparent 75%), var(--pane);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6);
+  border: 1px solid rgb(255 255 255 / .75);
+  box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgb(255 255 255 / .3), inset 0 0 26px rgb(255 255 255 / .35), 0 18px 45px -14px rgb(0 0 0 / .45);
+}
+.glass::before { content: ""; position: absolute; z-index: -1; inset: 3px 3px auto; height: min(45%, 190px); border-radius: 19px 19px 50% 50% / 19px 19px 26px 26px; background: linear-gradient(rgb(255 255 255 / .8), rgb(255 255 255 / .12)); opacity: var(--shine); pointer-events: none; }
+[data-time="night"] .glass { border-color: rgb(255 255 255 / .35); background: radial-gradient(90% 55% at 50% 108%, color-mix(in srgb, var(--sky) calc(45% * var(--shine)), transparent), transparent 75%), var(--pane); box-shadow: 0 0 0 1px rgb(0 0 0 / .4), inset 0 0 22px rgb(255 255 255 / .08), 0 18px 45px -14px #000; }
+[data-time="night"] .glass::before { background: linear-gradient(rgb(255 255 255 / .2), rgb(255 255 255 / .03)); }
+
+
+/* gel buttons */
+.btn, .orb {
+  --b: var(--btn); --bl: var(--btn-light); --bd: var(--btn-dark); --be: var(--btn-edge);
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--be); color: var(--btn-text); cursor: pointer; text-decoration: none;
+  background: radial-gradient(75% 60% at 50% 112%, var(--bl), transparent), linear-gradient(var(--bd), var(--b) 60%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3), inset 0 -1px 5px var(--bl), 0 1px 0 rgb(255 255 255 / .6), 0 4px 10px -2px rgb(0 0 0 / .4);
+  transition: filter .2s, box-shadow .2s;
+}
+.btn { min-height: 46px; padding: .45rem 1.5rem; border-radius: 24px; font: 700 1em/1.2 "Istok Web", sans-serif; text-shadow: 0 1px 2px var(--btn-shadow); }
+.btn.big { min-height: 58px; padding-inline: 2rem; border-radius: 30px; font-size: 1.12em; }
+.btn::before { content: ""; position: absolute; z-index: -1; inset: 2px 7px auto; height: 46%; border-radius: 22px 22px 14px 14px; background: linear-gradient(rgb(255 255 255 / .82), rgb(255 255 255 / .14)); opacity: var(--shine); }
+.btn:hover, .orb:hover { filter: brightness(1.07) saturate(1.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5), inset 0 -2px 12px var(--bl), 0 0 20px var(--bl), 0 4px 10px -2px rgb(0 0 0 / .4); }
+.btn:active, .orb:active { filter: brightness(.92); translate: 0 1px; }
+.btn.pale { color: var(--ink); text-shadow: none; border-color: var(--line); background: radial-gradient(75% 60% at 50% 112%, var(--sky-light), transparent), var(--pane-solid); --bl: var(--sky-light); }
+[data-time="night"] .btn.pale::before { background: linear-gradient(rgb(255 255 255 / .3), rgb(255 255 255 / .04)); }
+.orb { width: 84px; height: 84px; padding: 0; border-radius: 50%; flex: none; }
+.orb.small { width: 54px; height: 54px; }
+.orb svg { width: 44%; height: 44%; filter: drop-shadow(0 1px 1px var(--btn-shadow)); }
+.orb::before { content: ""; position: absolute; z-index: -1; inset: 3% 11% auto; height: 50%; border-radius: 50%; background: linear-gradient(rgb(255 255 255 / .92), rgb(255 255 255 / .1)); opacity: var(--shine); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+
+
+/* the shelf of icons */
+.dock { position: fixed; z-index: 10; inset: auto 0 0; display: flex; justify-content: center; padding: 0 .5rem; pointer-events: none; }
+.shelf { position: relative; display: flex; align-items: flex-end; gap: clamp(.1rem, .7vw, .7rem); max-width: 100%; padding: .55rem 1.6rem .5rem; overflow-x: auto; scrollbar-width: none; pointer-events: auto; border-radius: 22px 22px 0 0; border: 1px solid rgb(255 255 255 / .7); border-bottom: 0; background: linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / .12) 48%, rgb(255 255 255 / .3) 50%, rgb(255 255 255 / .5)), var(--pane); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); box-shadow: 0 0 0 1px var(--line), 0 -6px 26px -8px rgb(0 0 0 / .4); }
+[data-time="night"] .shelf { background: linear-gradient(rgb(255 255 255 / .16), rgb(255 255 255 / .02) 48%, transparent 50%), var(--pane); border-color: rgb(255 255 255 / .3); }
+.shelf::-webkit-scrollbar { display: none; }
+.shelf a, .shelf button { flex: none; display: grid; justify-items: center; gap: .2rem; width: 68px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ink); font: 700 .8rem/1.25 "Istok Web", sans-serif; text-decoration: none; cursor: pointer; }
+.shelf i { position: relative; isolation: isolate; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; color: #fff; border: 1px solid var(--ie); background: radial-gradient(80% 60% at 50% 108%, var(--il), transparent), linear-gradient(var(--i), var(--id)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4), 0 3px 7px -1px rgb(0 0 0 / .45); transition: scale .22s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 100%; }
+.shelf button i { --i: var(--soft); --il: var(--sky-light); --id: var(--ink); --ie: var(--ink); border-radius: 50%; }
+[data-time="night"] .shelf button i { --i: var(--sky-dark); --id: var(--sky-edge); --ie: #000; }
+.shelf i::before { content: ""; position: absolute; z-index: 1; inset: 1px 1px auto; height: 48%; border-radius: 12px 12px 50% 50% / 12px 12px 7px 7px; background: linear-gradient(rgb(255 255 255 / .75), rgb(255 255 255 / .15)); opacity: var(--shine); }
+.shelf button i::before { inset-inline: 5px; border-radius: 50%; }
+.shelf i svg { width: 28px; height: 28px; filter: drop-shadow(0 1px 2px var(--ie)); }
+.shelf :is(a, button):hover i { scale: 1.16; }
+.shelf [aria-current] span, .shelf [aria-pressed="true"] span { padding-inline: .5em; border-radius: 9px; background: var(--ink); color: var(--pane-solid); }
+.shelf hr { flex: none; width: 1px; height: 58px; margin: 0 .4rem; border: 0; background: var(--line); box-shadow: 1px 0 rgb(255 255 255 / .5); }
+
+
+/* sliders, switches, segments */
+input[type="range"] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 56px; margin: 0; background: none; cursor: pointer; --track: linear-gradient(rgb(255 255 255 / calc(.65 * var(--shine))), transparent 55%), linear-gradient(90deg, var(--land) var(--at, 50%), var(--well) 0); }
+input[type="range"]::-webkit-slider-runnable-track { height: 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--track); box-shadow: inset 0 1px 4px rgb(0 0 0 / .35), 0 1px 0 rgb(255 255 255 / .6); }
+input[type="range"]::-moz-range-track { height: 20px; border-radius: 12px; border: 1px solid var(--line); background: var(--track); box-shadow: inset 0 1px 4px rgb(0 0 0 / .35); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 46px; height: 46px; margin-top: -13px; border-radius: 50%; border: 1px solid var(--gloss-edge); background: radial-gradient(58% 38% at 50% 24%, rgb(255 255 255 / .95), rgb(255 255 255 / .25) 90%, transparent), radial-gradient(70% 50% at 50% 100%, var(--gloss-light), transparent), var(--gloss); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4), 0 3px 7px rgb(0 0 0 / .4); }
+input[type="range"]::-moz-range-thumb { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gloss-edge); background: radial-gradient(58% 38% at 50% 24%, rgb(255 255 255 / .95), rgb(255 255 255 / .25) 90%, transparent), radial-gradient(70% 50% at 50% 100%, var(--gloss-light), transparent), var(--gloss); box-shadow: 0 3px 7px rgb(0 0 0 / .4); }
+input.hue { --track: linear-gradient(rgb(255 255 255 / .5), transparent 50%), var(--hues); }
+input.hue::-webkit-slider-runnable-track { height: 24px; border-radius: 13px; }
+input.hue::-moz-range-track { height: 22px; border-radius: 13px; }
+input.hue::-webkit-slider-thumb { margin-top: -5px; }
+.switch { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; }
+.switch input { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 56px; height: 28px; margin: 0; border-radius: 15px; border: 1px solid var(--line); background: var(--well); box-shadow: inset 0 2px 5px rgb(0 0 0 / .35); cursor: pointer; }
+.switch input:checked { background: linear-gradient(var(--land-dark), var(--land-light)); }
+.switch input::after { content: ""; position: absolute; left: 1px; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(#fff, #cfd5da 55%, #fff); box-shadow: 0 1px 4px rgb(0 0 0 / .5); transition: translate .2s; }
+.switch input:checked::after { translate: 28px 0; }
+.seg { display: flex; margin-top: .3rem; padding: 3px; border-radius: 22px; background: var(--well); box-shadow: inset 0 1px 5px rgb(0 0 0 / .3), 0 1px 0 rgb(255 255 255 / .5); }
+.seg label { position: relative; flex: 1; display: grid; place-items: center; min-height: 40px; border-radius: 20px; font-weight: 700; cursor: pointer; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg label:has(:checked) { color: var(--btn-text); background: linear-gradient(rgb(255 255 255 / calc(.6 * var(--shine))), rgb(255 255 255 / calc(.12 * var(--shine))) 47%, transparent 48%), radial-gradient(80% 60% at 50% 110%, var(--btn-light), transparent), var(--btn); box-shadow: 0 0 0 1px var(--btn-edge), inset 0 0 0 1px rgb(255 255 255 / .35), 0 2px 5px rgb(0 0 0 / .3); }
+.seg label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+
+/* progress */
+.bar { position: relative; overflow: hidden; height: 32px; border-radius: 17px; background: linear-gradient(rgb(0 0 0 / .22), rgb(0 0 0 / .06) 50%, rgb(255 255 255 / .3)), var(--well); box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 rgb(255 255 255 / .7); }
+.bar i { position: absolute; inset: 2px auto 2px 2px; width: calc((100% - 4px) * var(--done, 0)); overflow: hidden; border-radius: 15px; background: radial-gradient(60% 80% at 50% 120%, var(--land-light), transparent), linear-gradient(var(--land), var(--land-dark) 50%, var(--land)); transition: width .8s cubic-bezier(.3, 1.2, .4, 1); }
+.bar i::before { content: ""; position: absolute; inset: 0; width: 160px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .75), transparent); animation: glint 2.8s infinite linear; }
+.bar::after { content: ""; position: absolute; inset: 2px 6px auto; height: 45%; border-radius: 12px; background: linear-gradient(rgb(255 255 255 / .85), rgb(255 255 255 / .2)); opacity: var(--shine); }
+@keyframes glint { from { transform: translateX(-160px); } to { transform: translateX(40rem); } }

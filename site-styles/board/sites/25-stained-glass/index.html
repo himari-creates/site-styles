@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" class="sg-chartres">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stained glass: a material for any website</title>
+<meta name="description" content="Leaded glass for buttons, menus, cards, headings and pictures. Two files, no build step.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 31V16C4 8 10 3 16 1c6 2 12 7 12 15v15z' fill='%23222'/%3E%3Cpath d='M7 28V17h8v11zM17 28V17h8v11zM7 15c0-5 4-9 8-10v10z' fill='%233568cc'/%3E%3Cpath d='M17 5c4 1 8 5 8 10h-8z' fill='%23eeb23a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit/stained-glass.css">
+<link rel="stylesheet" href="site/page.css">
+<script src="site/pictures.js" defer></script>
+<script src="site/page.js" defer></script>
+<script src="kit/stained-glass.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <nav class="sg-nav" data-sg aria-label="Page">
+    <a href="#make">Make</a><a href="#parts">Parts</a><a href="#sites">Sites</a><a href="#images">Images</a>
+  </nav>
+  <label class="hour"><span class="hour-text">Light at <output id="hour-out">1 pm</output></span>
+    <span class="hour-glass" data-sg="fanlight"><input id="hour" type="range" min="4" max="24" step="0.25" value="13" aria-label="Time of day"></span></label>
+</header>
+
+<main>
+<section class="hero">
+  <h1 data-sg="letters">Stained glass</h1>
+  <div class="hero-text">
+    <p class="lead">A material for any website. Add <code>data-sg</code> to an element and it becomes a leaded window: a button, a menu, a card, a heading, a photo.</p>
+    <div class="snippet">
+      <pre id="install"><code>&lt;link rel="stylesheet" href="kit/stained-glass.css"&gt;
+&lt;script src="kit/stained-glass.js" defer&gt;&lt;/script&gt;
+
+&lt;button class="sg-button" data-sg&gt;Book a table&lt;/button&gt;</code></pre>
+      <button class="copy" data-copy="#install">Copy</button>
+    </div>
+  </div>
+</section>
+
+<section class="make" id="make" aria-labelledby="make-h">
+  <div class="bench">
+    <h2 id="make-h">Make a piece</h2>
+    <div class="kinds" role="group" aria-label="What to make"></div>
+    <div class="stage"><div id="stage"></div></div>
+    <div class="extra" id="extra"></div>
+    <div class="snippet"><pre id="code" tabindex="0" aria-label="Code for this piece"><code></code></pre><button class="copy" data-copy="#code">Copy</button></div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section class="parts" id="parts" aria-labelledby="parts-h">
+  <h2 id="parts-h">Ready-made parts</h2>
+  <p class="lead">Ordinary HTML with a class on it, so keyboards, forms and screen readers work as usual.</p>
+  <div class="part-list">
+
+    <div class="part" data-name="Buttons"><div class="live"><button class="sg-button" data-sg>Book a table</button>
+<button class="sg-button" data-sg style="--sg-use: 2">Delete</button>
+<button class="sg-button" data-sg style="--sg-use: 3">Add to basket</button>
+<button class="sg-button" data-sg disabled>Sold out</button></div></div>
+
+    <div class="part" data-name="Menu"><div class="live"><nav class="sg-nav" data-sg aria-label="Example menu">
+  <a href="#parts" aria-current="page">Home</a>
+  <a href="#parts">Rooms</a>
+  <a href="#parts">Food</a>
+  <a href="#parts">Find us</a>
+</nav></div></div>
+
+    <div class="part" data-name="Tabs"><div class="live"><div class="sg-tabs" role="tablist" aria-label="Example tabs" data-sg>
+  <button role="tab" aria-selected="true">Day</button>
+  <button role="tab" aria-selected="false">Week</button>
+  <button role="tab" aria-selected="false">Month</button>
+  <button role="tab" aria-selected="false">Year</button>
+</div></div></div>
+
+    <div class="part" data-name="Card"><div class="live"><article class="sg-card" data-sg>
+  <h3>Opening hours</h3>
+  <p>Tuesday to Sunday, ten until six. Last entry at half past five.</p>
+</article></div></div>
+
+    <div class="part" data-name="Switch"><div class="live"><label class="sg-toggle"><span data-sg><input type="checkbox" role="switch" checked></span> Email me</label>
+<label class="sg-toggle"><span data-sg><input type="checkbox" role="switch"></span> Text me</label></div></div>
+
+    <div class="part" data-name="Slider"><div class="live"><span class="sg-slider" data-sg><input type="range" value="55" aria-label="Volume"></span></div></div>
+
+    <div class="part" data-name="Tick boxes"><div class="live"><label class="sg-check"><span data-sg><input type="checkbox" checked></span> Window seat</label>
+<label class="sg-check"><span data-sg><input type="checkbox"></span> Extra legroom</label>
+<label class="sg-check"><span data-sg style="--sg-use: 2"><input type="radio" name="r" checked></span> Single</label>
+<label class="sg-check"><span data-sg style="--sg-use: 2"><input type="radio" name="r"></span> Return</label></div></div>
+
+    <div class="part" data-name="Text box"><div class="live"><label>Your email
+  <span class="sg-field" data-sg><input type="email" placeholder="you@example.com"></span></label></div></div>
+
+    <div class="part" data-name="Progress"><div class="live"><div class="sg-progress" data-sg role="progressbar" aria-label="Upload" aria-valuenow="64" style="--sg-value: .64"></div></div></div>
+
+    <div class="part" data-name="Badges"><div class="live"><span class="sg-badge" data-sg style="--sg-use: 4">In stock</span>
+<span class="sg-badge" data-sg style="--sg-use: 2">Last two</span>
+<span class="sg-badge" data-sg style="--sg-use: 3">New</span></div></div>
+
+    <div class="part" data-name="Divider"><div class="live"><div class="sg-divider" data-sg role="separator"></div></div></div>
+
+    <div class="part" data-name="Round picture"><div class="live"><span class="sg-avatar" data-sg="picture"><img data-picture="girl" alt="Girl with a Pearl Earring"></span></div></div>
+
+    <div class="part" data-name="Dialog"><div class="live"><button class="sg-button" data-sg onclick="this.nextElementSibling.showModal()">Open it</button>
+<dialog class="sg-dialog" data-sg aria-labelledby="dlg">
+  <h3 id="dlg">Leave without saving?</h3>
+  <p>Your changes to this page will be lost.</p>
+  <form method="dialog"><button class="sg-button" data-sg style="--sg-use: 2">Leave</button> <button class="sg-button" data-sg>Stay</button></form>
+</dialog></div></div>
+  </div>
+</section>
+
+<section class="sites" id="sites" aria-labelledby="sites-h">
+  <h2 id="sites-h">The same kit on three sites</h2>
+  <p class="lead">Nothing in the kit changes between them, only the colours and which parts are used.</p>
+  <div class="site-list">
+    <a href="examples/software.html"><img src="site/software.webp" width="960" height="640" alt="" loading="lazy"><strong>Software</strong><span>An invoicing app. One brand colour, glass on the chart and the main actions.</span></a>
+    <a href="examples/shop.html"><img src="site/shop.webp" width="960" height="640" alt="" loading="lazy"><strong>Shop</strong><span>Houseplants. SVG drawings turned into windows, with copper instead of lead.</span></a>
+    <a href="examples/article.html"><img src="site/article.webp" width="960" height="640" alt="" loading="lazy"><strong>Article</strong><span>A dark reading page. A picture cut into glass, and very little else.</span></a>
+  </div>
+</section>
+
+<section class="images" id="images" aria-labelledby="images-h">
+  <h2 id="images-h">Just the images</h2>
+  <p class="lead">For places that can’t run a script. The glass is grey and tiles, so any colour underneath tints it. The lead is see-through, and the edges are ready for <code>border-image</code>. All in <code>kit/textures</code>.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="snippet"><pre id="tile-code"><code></code></pre><button class="copy" data-copy="#tile-code">Copy</button></div>
+</section>
+</main>
+
+<footer><p>Demo pictures: Vermeer and Hokusai, both out of copyright.</p></footer>
+<div class="sr" role="status" id="say"></div>
+</body>
+</html>

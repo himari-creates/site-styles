@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moss Garden | A walk in the rain</title>
+<link rel="stylesheet" href="material.css">
+<link rel="stylesheet" href="style.css">
+<body>
+<main id="garden">
+<div class="land" aria-hidden="true">
+<canvas id="hills"></canvas>
+<div class="water"></div>
+<img class="shore" src="art/shore.webp" alt="">
+<div class="mist"></div>
+<canvas id="weather"></canvas>
+<img src="art/fern.webp" alt="" class="bank left">
+<img src="art/fern.webp" alt="" class="bank right">
+</div>
+<nav aria-label="Garden">
+<button data-open="today"><svg viewBox="0 0 32 32"><path d="M8 20C-1 19 2 8 9 10C11 1 24 3 24 12C32 12 31 21 25 20M12 18l-3 6m10-6-5 10m11-5-2 4"/></svg>Light rain <span>·</span> 16°C</button>
+<button data-open="tea"><svg viewBox="0 0 32 32"><path d="M3 14Q4 26 15 26T27 14ZM27 15q8-1 1 6l-4 1M9 28h13M12 10c-4-4 3-4 0-8m6 8c-3-3 3-4 1-7"/></svg>Tea room</button>
+<button data-open="care"><svg viewBox="0 0 32 32"><path d="M6 25Q1 10 27 4Q28 25 8 25M3 29l19-19M14 18l1-7m-5 11 10-2"/></svg>Moss care</button>
+</nav>
+<header>
+<canvas id="ink" class="brush-ring" width="680" height="680" aria-hidden="true"></canvas>
+<h1>Moss<br><span>Garden</span></h1>
+<button class="seal" aria-label="Tap the garden seal"><svg viewBox="0 0 34 44"><path d="M5 37L4 6l25-1 1 33zM17 35Q13 13 22 12q5 1 0 5M15 31l-6-4m7-1-7-5m7 1-6-6m7 14 8-6m-9 1 7-5"/></svg></button>
+<p>The tea room opens with the rain.<br><button data-open="tea">Today from 2 to 5 pm.</button></p>
+</header>
+<button class="house" aria-label="Visit the tea room" data-open="tea"></button>
+<div id="path" aria-label="Nine stepping stones" role="group"></div>
+<button id="start" class="hand" data-open="0">Walk the nine stones</button>
+</main>
+<div id="page" hidden></div>
+<script src="material.js"></script>
+<script src="script.js"></script>
+</body></html>

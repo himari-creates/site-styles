@@ -1,0 +1,64 @@
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/font0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/font1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/font2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/font3.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/font4.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'UnifrakturMaguntia';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/font5.ttf) format('truetype');
+}
+/* Letterpress palette, with a single vermilion plate. */
+:root{--paper:#eee7d5;--ink:#201e19;--spot:#a32c1b;--display:'Playfair Display',serif;--copy:'Source Serif 4',serif;--narrow:'Oswald',sans-serif;--gothic:'UnifrakturMaguntia',serif}
+/* Uneven stock rolled from recycled pulp. */
+.newsprint{background-color:var(--paper);background-image:var(--scene-texture,linear-gradient(transparent,transparent)),radial-gradient(ellipse at 40% 15%,#fff9e96b,transparent 75%);background-blend-mode:multiply,normal;color:var(--ink)}
+/* Slight bleed of oil-based ink into paper. */
+.ink{text-shadow:.3px .35px .4px #2d210f54}
+/* A solid pull of the second ink. */
+.edition{background:var(--ink);color:var(--paper);font-weight:700}
+/* Engraved ink settles into the grain. */
+.cut{mix-blend-mode:multiply;filter:contrast(1.09)}
+/* Worn rubber stamp in the second ink. */
+.stamp{font:600 1em/1.1 var(--narrow);text-transform:uppercase;background:var(--spot);color:var(--paper);border:0;}
+/* An ingrained vertical crease catching light from the left. */
+.crease{background:linear-gradient(90deg,transparent,#65411d0a 31%,#fff9e849 46%,#fff9e894 49%,#52311230 51%,#644b2914 58%,transparent);mix-blend-mode:multiply}
+/* Dense black ink on the obituary page. */
+.mourning{background:#302d2410;padding:1.2em}
+
+/* The long ridge left by the first fold. */
+:root{--spine:linear-gradient(90deg,#71562b0d,transparent 3%,transparent 45%,#936e3809 49%,#fffce349 49.85%,#73571d1f 50%,transparent 50.8%,transparent 96%,#68431813)}
+
+/* Soft discolouration from handling the folded paper. */
+:root{--crossfold:radial-gradient(ellipse at 30% 78%,#a27b3a10,transparent 60%)}

@@ -1,0 +1,64 @@
+@font-face{font-family:FiveWide;src:url(fonts/FiveWide.ttf)}
+:root {
+  /* Deepest outline and unlit recesses. */
+  --ink: #100f32;
+  /* Enamel in reflected sky light. */
+  --mint: #75e6cf;
+  /* Lit glass and the edges of lettering. */
+  --light: #fff5cb;
+  /* Amber filament inside a destination blind. */
+  --amber: #ffbe52;
+  /* Reflected sunset on wet stone. */
+  --rose: #ef7989;
+}
+/* Hard square nearest-neighbour pixels. */
+.sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+/* Two-colour night print. */
+.night-ink {
+  background: var(--ink);
+  color: var(--light);
+}
+:root {
+  /* Outer shadow in a blue enamel ramp. */
+  --midnight: #252056;
+  /* Violet reflected from the horizon. */
+  --violet: #493978;
+  /* Cool edge light for brushed steel. */
+  --steel: #3578a1;
+  /* Oxidised turquoise in half light. */
+  --patina: #14667b;
+  /* Recesses in the painted metal. */
+  --petrol: #163755;
+  /* Red oxide on a switch or handle. */
+  --oxide: #df6344;
+  /* Middle step in the lamp ramp. */
+  --filament: #ff9651;
+  /* Paper under a warm lamp. */
+  --butter: #ffda83;
+}
+/* A sunlit enamel face with square bevels. */
+.enamel {
+  background: var(--patina);
+  box-shadow:
+    inset 0 2px var(--mint),
+    inset 0 -3px var(--petrol);
+}
+/* Recessed roller lettering. */
+.roller {
+  background: var(--ink);
+  color: var(--amber);
+  box-shadow: inset 0 2px var(--petrol);
+}
+/* Two shades of stamped ticket stock. */
+.ticket-stock {
+  color: var(--ink);
+  background: repeating-linear-gradient(
+    var(--light) 0 6px,
+    var(--butter) 6px 8px,
+    var(--light) 8px 48px
+  );
+}

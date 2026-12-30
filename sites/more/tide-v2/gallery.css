@@ -1,0 +1,41 @@
+@font-face{font-family:EB;src:url(assets/eb-garamond-latin-wght-normal.woff2)}
+@font-face{font-family:EB;font-style:italic;src:url(assets/eb-garamond-latin-wght-italic.woff2)}
+@font-face{font-family:Pixel;src:url('assets/Jersey 10.ttf')}
+@font-face{font-family:Mono;src:url(assets/jetbrains-mono-latin-400-normal.woff2)}
+@font-face{font-family:Michroma;src:url(assets/michroma-latin-400-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 32%,#201d2b 0,transparent 64%),#100f15;color:#f8f5f2;text-align:center;font:18px Arial,sans-serif}
+main{width:min(91%,1320px);min-height:100svh;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:54px 0}
+.ornament{color:#c7b5ec;display:flex;align-items:center;justify-content:center;gap:17px}
+.ornament:before,.ornament:after{content:'';width:70px;height:1px;background:linear-gradient(90deg,transparent,#bca5dc99)}
+.ornament:after{transform:rotate(180deg)}
+.ornament svg{width:53px}
+h1{font:400 clamp(55px,6.4vw,99px)/1 EB,Georgia,serif;letter-spacing:-.046em;margin:20px 0 14px}
+em{color:#d4c2f6;font-weight:400}
+p{margin:0;color:#bdb9c8;line-height:1.5;font-size:clamp(16px,1.3vw,20px)}
+nav{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);margin:clamp(40px,6vh,72px) auto clamp(34px,5vh,60px)}
+a{display:block;position:relative;aspect-ratio: .62;isolation:isolate;border-radius:16px;overflow:hidden;box-shadow:0 12px 22px #0005;color:white;text-decoration:none;container-type:inline-size;transition:transform .32s,box-shadow .32s;background:#03120c}
+img,canvas,a:before,a:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+a:before{content:'';z-index:-1;background:linear-gradient(transparent 48%,#04030c32 60%,#06040ffa 100%)}
+a:after{content:'';z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff36}
+span{position:absolute;bottom:16%;left:0;width:100%;display:grid;place-items:center;height:20%;line-height:1;text-shadow:0 2px 8px #0008}
+span:after{content:'';position:absolute;top:117%;width:13cqw;height:8cqw;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M2 10H29M21 2L29 10L21 18' stroke='black' fill='none' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .25s}
+.retro{font:24cqw Pixel}
+.retro span{font:24cqw Pixel;color:#ffebbe;text-shadow:0 4px #83215a,0 6px #280b37}
+.gothic span{font:18cqw EB}
+.aero span{font:600 12cqw Arial;letter-spacing:-.05em}
+.aero:before{background:linear-gradient(transparent 48%,#003c6880 67%,#002747 100%)}
+.metal span{font:600 8.7cqw Michroma,Arial;color:#19191d;text-shadow:0 1px 1px white;letter-spacing:-.04em}
+.metal:before{background:linear-gradient(transparent 53%,#e2e5e8ab 90%)}
+.terminal span{color:#70ff9c;font:12.5cqw Mono,monospace;text-shadow:0 0 10px #25ff7088}
+.terminal span:before{content:'>';position:absolute;left:11%;font-size:10cqw}
+.terminal span{padding-left:10%}
+.terminal:before{background:repeating-linear-gradient(#0002 0 1px,transparent 1px 3px),linear-gradient(transparent 54%,#021209 88%)}
+button{font:16px Arial;color:#e6dfef;border:1px solid #ffffff38;background:#ffffff06;padding:14px 24px;border-radius:60px;display:flex;gap:11px;align-items:center;cursor:pointer}
+button svg{color:#cfb8f3}
+button:hover{background:#ffffff12}
+a:focus-visible,button:focus-visible{outline:3px solid #dccaff;outline-offset:5px}
+@media(hover:hover){a:hover{transform:translateY(-9px);box-shadow:0 22px 32px #0008}a:hover span:after{transform:translateX(5px)}}
+@media(max-width:900px){nav{grid-template-columns:repeat(6,1fr);max-width:730px}a{grid-column:span 2}a:nth-child(4){grid-column:2/span 2}}
+@media(max-width:570px){main{padding:36px 0}h1{font-size:11.6vw}p{font-size:15px}nav{grid-template-columns:repeat(4,1fr);margin:32px 0}a{border-radius:12px}a:nth-child(4){grid-column:span 2}a:last-child{grid-column:2/span 2}}
+@media(prefers-reduced-motion:reduce){a,span:after{transition:none}}

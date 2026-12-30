@@ -1,0 +1,28 @@
+{
+ "how": "The page stands inside an iron glasshouse at night: moon, stars, ironwork, briars, ferns and fireflies in layers. style.js builds it behind the page for you, so add no other backdrop. Give each section or page `data-view` and the house shifts in depth as it comes into view: door, left, right, middle, high, near, aisle, candles or under. `high` looks up at the moon and `under` looks down into the ferns. `Gothic.look(\"high\")` goes there on demand and `Gothic.look(null)` returns to the sections. `Gothic.set({ mix, hour, candle, mist, fall })` changes the whole night: `Gothic.mixes` lists eleven colour mixes, with Midnight blue first, hour is dusk, midnight, storm or dawn, the rest run from 0 to 1. `candle` is the lamplight and fireflies, `fall` the petals. Titles outside a card glow like lit wire, so keep them few and large. Put `<i class=\"bloom\" style=\"width:120px;right:-30px;top:-40px\"></i>` in any positioned element and a rose grows there. Make some of them huge. `Gothic.burst(12, x, y)` throws petals. `Gothic.note(62)` plays the organ after a press and `Gothic.swell()` turns the lamps up. The middle of the window is calm sky, so big objects belong there. Put long reading on `k-card` or `letter`. For your own objects use the variables: --metal, --metal-pale, --metal-dark, --metal-edge, --rose, --rose-light, --rose-dark, --glass, --glass-light, --panel-solid, --paper, --quill, --head and --ink. They follow the mix.",
+ "root": "data-hour=\"midnight\"",
+ "parts": [
+  {
+   "name": "Chandelier",
+   "note": "A menu with a candle over every place. The open one is alight. Add k-hang to fix it to the top of the window.",
+   "wide": true,
+   "html": "<nav class=\"k-menu\" aria-label=\"Places\"><a href=\"#\" aria-current=\"page\">Tonight</a><a href=\"#\">The hall</a><a href=\"#\">Letters</a><a href=\"#\">Find us</a></nav>"
+  },
+  {
+   "name": "Letter",
+   "note": "Paper and a dip pen. The p tags are the paragraphs. A bloom is a real rose as wide as its element.",
+   "html": "<div class=\"letter\"><p>My darling,</p><p>Come at midnight. The gate sticks, so push.</p><i class=\"bloom\" style=\"width:110px;right:-26px;top:-40px\"></i></div>"
+  },
+  {
+   "name": "Great rose",
+   "note": "Gothic.pull() takes a petal off and returns how many are left. Gothic.regrow() brings them back. There are thirty.",
+   "html": "<div><i class=\"bloom\" data-great></i></div>"
+  },
+  {
+   "name": "Organ",
+   "note": "data-pipes from 5 to 15. Every pipe plays, and the lamps flare.",
+   "wide": true,
+   "html": "<div class=\"k-pipes\" data-pipes=\"11\"></div>"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+.game{text-align:center;min-width:0;font-family:var(--font-display)}
+.game h1{margin:5px 0 18px;font-size:clamp(32px,5vh,52px);line-height:1.08}
+.caption,.actions,.legend,#keys>div,#summary{display:flex;align-items:center;justify-content:center;gap:12px}
+.caption{font:600 12px var(--font-mono);text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+#board{--size:clamp(45px,7.7dvh,74px);display:grid;grid-template-columns:repeat(5,var(--size));gap:6px;justify-content:center;width:max-content;margin:auto;position:relative}
+#board b,.legend b,#keys button{display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:inherit;border-radius:var(--radius);font:700 calc(var(--size)*.52)/1 var(--font-display);aspect-ratio:1}
+#board .current{border:2px solid var(--muted)}
+#board .cursor{border:2px solid var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 20%,transparent)}
+.cursor:before{content:"";width:2px;height:50%;background:var(--accent)}
+#notice{display:grid;place-items:center;height:34px;font:600 14px var(--font-display)}
+#notice button,#close{color:inherit;border:0;background:none;text-decoration:underline}
+#keys{max-width:500px;margin:auto}
+#keys>div{gap:4px;margin-bottom:5px}
+#keys button{width:calc((100% - 36px)/10);height:clamp(38px,5.6dvh,52px);font:700 17px var(--font-display);padding:0;aspect-ratio:auto;touch-action:manipulation;background:var(--surface-2)}
+#keys .wide{width:15%;font-size:12px}
+#keys [aria-label=Backspace]{font-size:19px}
+button{cursor:pointer}
+#keys button:hover{border-color:var(--accent);filter:brightness(1.08)}
+#keys button:active{transform:translateY(2px)}
+.hit{--tone:#198456}.miss{--tone:#596574}.near{--tone:#a86a08}
+.hit,.near,.miss{background:var(--tone)!important;color:white!important;border-color:var(--tone)!important}
+.actions{margin:18px auto 10px}
+#clue{font-size:16px;line-height:1.3}
+.legend{flex-wrap:wrap;font-size:14px;margin:20px auto}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend b{font:700 15px var(--font-display);width:28px}
+#summary{justify-content:space-around;text-align:center}
+#summary strong{display:block;font-size:32px}
+#chart>div{display:flex;align-items:center;gap:10px;margin:8px 0}
+#chart span{background:var(--accent);color:var(--on-accent);text-align:right;padding:2px 8px}
+#rules,#scores{margin:auto;max-width:700px;padding-bottom:32px}
+:is(#rules,#scores) :is(p,h2,.btn,#summary){margin-top:20px}
+dialog{background:var(--surface);border:1px solid var(--line);color:inherit;padding:32px;border-radius:var(--radius);margin:auto;width:min(380px,94vw);font-family:var(--font-display)}
+dialog::backdrop{background:#00112788}
+#close{position:absolute;right:10px;top:4px;font-size:25px;text-decoration:none}
+dialog p{margin:16px 0}
+.boxed{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius);padding:10px 14px}
+.sheet{padding-top:4vh;padding-bottom:135px}
+.sheet .page{margin:auto}
+.sheet .caption{color:var(--mark)}
+.sheet .game h1{margin-bottom:42px;letter-spacing:.06em}
+.sheet #board{--size:clamp(40px,7vh,72px)}
+.sheet #board:before,.sheet #board:after{position:absolute;color:var(--mark);font:13px/1 var(--font-mono);width:100%;top:-26px;content:"◀─────  5 LETTERS  ─────▶";white-space:pre;border-inline:1px solid}
+.sheet #board:after{transform:rotate(-90deg);top:calc(50% - 7px);left:calc(-50% - 24px);content:"◀─────  5 TRIES  ─────▶"}
+.sheet #board b{background:color-mix(in srgb,var(--bg) 60%,transparent);border-width:var(--lw)}
+.sheet .index .legend{flex-direction:column;align-items:start;font-family:var(--font-mono);text-transform:uppercase}
+.sheet .legend .miss,.sheet .miss{--tone:#394765}
+.sheet .game .btn{font-size:13px}
+.shell .stage{max-width:980px;margin:auto;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:3vw;align-items:center}
+.shell .game h1{font-weight:800}
+.shell .game{--font-display:var(--font-mono)}
+.shell #board b{box-shadow:0 2px 2px #061c3410}
+.terminal{background:#161c26;color:#c2f2db;border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 32px #11182718;font:14px var(--font-mono)}
+.termTitle{display:flex;justify-content:space-between;background:#232c3b;padding:16px;color:#fff}
+.terminal #log{min-height:360px;padding:20px;margin:0;font:14px/1.5 var(--font-mono);color:inherit;background:none}
+.terminal .legend{font:13px var(--font-mono);align-items:start;flex-direction:column;padding:16px 20px;margin:0;border-top:1px solid #465060;color:white}
+[data-code=light] .terminal,[data-code=light] .terminal .legend{background:#edf2f8;color:#24314b}
+[data-template=frutiger-aero] body{padding:2.5vh 0;gap:10px}
+.glass,.dock{width:min(620px,96vw)}
+.glass{max-height:800px}
+.glass main{padding:clamp(9px,2vh,24px) 16px}
+.glass .caption{color:var(--td-title);font:600 12px var(--font-display)}
+.glass #board{--size:clamp(39px,7dvh,72px)}
+.glass #board b,.glass #keys button{border-radius:10px;color:#063d68;border:1px solid #549ac3;background:linear-gradient(#fff,#e4f9ff 49%,#b8e5fc 50%,#efffff);box-shadow:inset 0 0 0 1px #fffd,0 2px 3px #00578a44;text-shadow:0 1px #fffa}
+.glass #board b{background:linear-gradient(155deg,#fff,#bdeaffaa);box-shadow:inset 0 2px 6px #2077ac33,0 1px 0 white}
+.glass #board .cursor{border:2px solid #098ad3;box-shadow:0 0 8px #00bfff}
+.glass :is(.hit,.miss,.near){background:linear-gradient(#ffffff69,transparent 49%,#0002 50%,transparent),var(--tone)!important;text-shadow:0 1px 2px #0006!important}
+.glass .actions{margin:12px auto 6px}
+.glass #keys button{height:clamp(36px,5dvh,52px)}
+.glass .game h1{margin:3px 0 13px}
+[data-template=frutiger-aero] dialog{background:var(--td-paper);border-radius:18px}
+@media(max-width:1120px){
+.shell .stage{display:block}.terminal{max-width:500px;margin:32px auto}
+}
+@media(max-width:640px){
+.sheet{padding:25px 19px 110px 40px}
+.shell .page,.glass main{padding-inline:9px}
+.caption,.glass .caption{font-size:10px;letter-spacing:.4px;gap:7px}
+#board,.glass #board,.sheet #board{--size:min(14vw,7dvh)}
+.sheet #board{--size:min(12.8vw,7dvh)}
+.sheet #board:after{left:calc(-50% - 15px)}
+.actions{gap:5px}.actions .btn{font-size:13px;padding-inline:10px}
+#keys .wide{font-size:10px}
+#keys button{font-size:15px}
+.glass .game h1{font-size:30px}
+}
+.terminal #log{white-space:pre-wrap;min-height:300px}
+@media(min-width:641px){
+.glass #board{--size:clamp(38px,calc(12dvh - 49px),72px)}
+.glass .actions .btn{padding-block:5px;min-height:34px}
+.glass main{padding-top:10px}
+.sheet #board{--size:clamp(38px,calc(10dvh - 29px),72px)}
+.sheet .actions{margin-top:12px}
+}
+@media(max-height:780px){
+.glass .game h1{font-size:28px;margin-bottom:8px}
+.glass #notice{height:24px}
+.glass .actions{margin-top:6px}
+.glass .actions .btn{padding-block:4px;min-height:30px}
+.sheet .game h1{margin-bottom:34px;font-size:32px}
+.sheet #notice{height:25px}
+}
+
+.caption{flex-wrap:wrap}.caption #practice{font:600 16px/1.2 var(--font-body);text-transform:none;letter-spacing:0}

@@ -1,0 +1,64 @@
+@import url(material.css);
+/* style.js builds the glasshouse behind the page and grows the roses in front of it. */
+:root { --card: var(--panel-solid); --card-ink: var(--ink); --accent: var(--btn); --accent-ink: var(--btn-text); --second: var(--panel-solid); --second-ink: var(--ink); --field: var(--panel-low); --field-ink: var(--ink); --body: "Grenze", Georgia, serif; --display: "Grenze Gotisch", "Grenze", serif; --display-weight: 500; --round: 0px; --focus: var(--ink); }
+html { background: var(--ground); } body { position: relative; background: none; font-weight: 600; font-size: clamp(20px, 1.45vw, 23px); line-height: 1.42; overflow-x: clip; }
+.k-title { color: var(--head); line-height: .92; padding-bottom: .08em; }
+h1.k-title { font-size: clamp(5.4rem, 25vw, 27rem); line-height: .78; font-weight: 400; margin-left: -.02em; }
+h2.k-title { font-size: clamp(3.2rem, 7.6vw, 8rem); } h3.k-title { font-size: clamp(2.3rem, 3.3vw, 3.4rem); }
+/* Loose words stand in front of a dim wall, so they carry their own shade. */
+/* Lit wire: a white heart, amber round it, and a warm haze on the dark. */
+.k-title:not(.velvet *, .letter *) { color: #fff7c1; text-shadow: 0 0 2px #fff9ca, 0 0 6px #ffcd60, 0 0 16px #ff9e19cc, 0 0 38px #ff901699, 0 0 80px #ff89185c; }
+:is(.k-lead, .k-text, .k-field, .k-slider, .k-check, .k-switch, .k-choice legend):not(.velvet *, .letter *) { text-shadow: 0 1px 10px var(--ground), 0 0 3px var(--ground), 0 0 22px var(--ground); }
+.k-card { padding: clamp(2.3rem, 3.5vw, 3.4rem) clamp(1.7rem, 3.4vw, 3.3rem); background: radial-gradient(120% 80% at 50% 0, var(--panel-high), transparent 70%), var(--panel); color: var(--ink); box-shadow: 0 0 0 1px var(--metal-edge), 0 30px 70px -20px rgb(0 0 0 / .85), inset 0 0 70px rgb(0 0 0 / .45); }
+.k-folded { background: radial-gradient(120% 80% at 50% 0, var(--panel-high), transparent 70%), var(--panel); color: var(--ink); }
+.k-card .k-title + p { margin-top: .7em; }
+
+/* Enamel set in metal. */
+.k-button, .k-home { --cut: 17px; min-height: 58px; padding: .3em 2.1em .42em; background: none; box-shadow: none; color: var(--btn-text); font-size: 1.12em; font-weight: 600; filter: drop-shadow(0 4px 7px rgb(0 0 0 / .6)); }
+:is(.k-button, .k-home)::before, :is(.k-button, .k-home)::after { content: ""; position: absolute; z-index: -2; inset: 0; clip-path: polygon(0 50%, 9px calc(50% - 7px), 9px calc(50% - 12px), var(--cut) 0, calc(100% - var(--cut)) 0, calc(100% - 9px) calc(50% - 12px), calc(100% - 9px) calc(50% - 7px), 100% 50%, calc(100% - 9px) calc(50% + 7px), calc(100% - 9px) calc(50% + 12px), calc(100% - var(--cut)) 100%, var(--cut) 100%, 9px calc(50% + 12px), 9px calc(50% + 7px)); background: linear-gradient(var(--metal-pale), var(--metal) 35%, var(--metal-dark) 75%, var(--metal-light)); }
+:is(.k-button, .k-home)::after { z-index: -1; inset: 3px 5px; background: linear-gradient(rgb(0 0 0 / .32), transparent 16%), radial-gradient(70% 90% at 50% 115%, var(--btn-light), transparent), var(--btn); }
+:is(.k-button.k-second, .k-home) { background: none; color: var(--ink); } :is(.k-button.k-second, .k-home)::after { background: linear-gradient(rgb(0 0 0 / .35), transparent 20%), radial-gradient(70% 90% at 50% 115%, var(--panel-high), transparent), var(--panel-solid); }
+.k-button:hover, .k-home:hover { filter: drop-shadow(0 4px 7px rgb(0 0 0 / .6)) brightness(1.16); }
+/* The way home is a small arched door. */
+.k-home::before { clip-path: none; border-radius: 26px 26px 4px 4px; } .k-home::after { clip-path: none; inset: 4px; border-radius: 22px 22px 2px 2px; }
+
+.k-field { color: var(--ink); } .k-field :is(input, textarea, select) { min-height: 60px; border: 2.5px solid var(--metal); border-image: linear-gradient(var(--metal-dark), var(--metal-pale)) 1; background: var(--panel-low); color: var(--ink); font-weight: 600; font-size: 1.05em; box-shadow: 0 0 0 1px var(--metal-edge), inset 0 6px 18px rgb(0 0 0 / .5); }
+.k-field select option { background: var(--panel-solid); color: var(--ink); }
+
+/* Choices are lancets. The chosen one has the light behind it. */
+.k-choice > div { gap: 12px; } .k-choice label { min-height: 92px; min-width: 104px; padding: 38px 1.1em 14px; align-items: end; border-radius: 50% 50% 0 0 / 62px 62px 0 0; background: linear-gradient(transparent 30%, var(--panel-low)), var(--glass-dark); color: var(--ink); box-shadow: inset 0 0 0 3px var(--metal), inset 0 0 0 5px var(--metal-edge), 0 0 0 1px var(--metal-edge), 0 6px 12px rgb(0 0 0 / .5); }
+.k-choice label:hover { background: linear-gradient(transparent 45%, var(--panel-low)), var(--glass); } .k-choice label:has(:checked) { background: radial-gradient(ellipse at 50% 24%, var(--rose-light), transparent 48%), linear-gradient(var(--rose), var(--btn) 62%); color: var(--btn-text); box-shadow: inset 0 0 0 3px var(--metal-pale), inset 0 0 0 5px var(--metal-edge), 0 0 0 1px var(--metal-edge), 0 0 26px var(--rose); }
+
+.k-check input { width: 38px; height: 38px; border: 3px solid var(--metal); border-radius: 0; background: var(--panel-low); box-shadow: 0 0 0 1px var(--metal-edge); } .k-check input:checked::after { inset: 1px; clip-path: polygon(50% 0, 62% 22%, 100% 50%, 62% 78%, 50% 100%, 38% 78%, 0 50%, 38% 22%); border-radius: 0; background: linear-gradient(135deg, var(--rose-light), var(--rose) 45%, var(--rose-dark)); }
+/* A switch is a candle. On, it burns. */
+.k-switch { min-height: 78px; } .k-switch input { width: 46px; height: 74px; border-radius: 0; box-shadow: none; background: linear-gradient(90deg, var(--metal-dark), var(--metal-pale) 40%, var(--metal-dark)) 50% 100% / 42px 9px no-repeat, linear-gradient(90deg, var(--paper-low), var(--paper) 40%, var(--paper-low)) 50% 65px / 20px 0 no-repeat; }
+.k-switch input::before { content: ""; position: absolute; left: 13px; bottom: 8px; width: 20px; height: 36px; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, var(--paper-low), var(--paper) 40%, var(--paper-low)); }
+.k-switch input::after { left: 21.5px; top: 21px; width: 3px; height: 9px; border-radius: 1px; background: #1b1210; box-shadow: none; translate: none; transition: none; }
+.k-switch input:checked { background: linear-gradient(90deg, var(--metal-dark), var(--metal-pale) 40%, var(--metal-dark)) 50% 100% / 42px 9px no-repeat; } .k-switch input:checked::after { left: 15px; top: 0; width: 16px; height: 30px; border-radius: 50% 50% 50% 50% / 72% 72% 28% 28%; background: radial-gradient(circle at 50% 78%, #fff 12%, #ffd98a 38%, #ff9a3c 72%, transparent); box-shadow: 0 0 20px 7px rgb(255 160 70 / .55); translate: none; transform-origin: 50% 100%; animation: flicker 1.7s infinite ease-in-out alternate; }
+.k-slider input::-webkit-slider-runnable-track { height: 20px; border: 3px solid var(--metal); border-image: linear-gradient(var(--metal-pale), var(--metal-dark)) 1; border-radius: 0; background: linear-gradient(rgb(255 255 255 / .22), transparent 45%), linear-gradient(90deg, var(--rose) var(--at), var(--panel-low) 0); box-shadow: 0 0 0 1px var(--metal-edge), 0 4px 9px rgb(0 0 0 / .5); }
+.k-slider input::-webkit-slider-thumb { width: 46px; height: 54px; border-radius: 0; margin-top: -20px; clip-path: polygon(50% 0, 62% 22%, 100% 50%, 62% 78%, 50% 100%, 38% 78%, 0 50%, 38% 22%); background: radial-gradient(circle at 42% 42%, var(--rose-light), var(--rose) 22%, var(--rose-dark) 24%, transparent 25%), linear-gradient(120deg, var(--metal-pale), var(--metal) 45%, var(--metal-dark) 60%, var(--metal-light)); box-shadow: none; }
+.k-slider input::-moz-range-track { height: 20px; border: 3px solid var(--metal); border-image: linear-gradient(var(--metal-pale), var(--metal-dark)) 1; border-radius: 0; background: linear-gradient(rgb(255 255 255 / .22), transparent 45%), linear-gradient(90deg, var(--rose) var(--at), var(--panel-low) 0); box-shadow: 0 0 0 1px var(--metal-edge), 0 4px 9px rgb(0 0 0 / .5); }
+.k-slider input::-moz-range-thumb { width: 46px; height: 54px; border-radius: 0; clip-path: polygon(50% 0, 62% 22%, 100% 50%, 62% 78%, 50% 100%, 38% 78%, 0 50%, 38% 22%); background: radial-gradient(circle at 42% 42%, var(--rose-light), var(--rose) 22%, var(--rose-dark) 24%, transparent 25%), linear-gradient(120deg, var(--metal-pale), var(--metal) 45%, var(--metal-dark) 60%, var(--metal-light)); box-shadow: none; }
+
+.k-fold { padding: 14px clamp(24px, 3vw, 44px); } .k-fold summary { font-size: 1.2em; }
+.k-fold summary::after, .k-fold[open] summary::after { content: ""; width: 26px; height: 30px; clip-path: polygon(50% 0, 62% 22%, 100% 50%, 62% 78%, 50% 100%, 38% 78%, 0 50%, 38% 22%); background: linear-gradient(120deg, var(--metal-pale), var(--metal) 45%, var(--metal-dark) 60%, var(--metal-light)); } .k-fold[open] summary::after { background: radial-gradient(circle at 42% 42%, var(--rose-light), var(--rose) 22%, var(--rose-dark) 24%, transparent 25%), linear-gradient(120deg, var(--metal-pale), var(--metal) 45%, var(--metal-dark) 60%, var(--metal-light)); }
+.k-badge { background: linear-gradient(var(--btn-light), var(--btn) 40%); color: var(--btn-text); box-shadow: inset 0 0 0 2px var(--metal), 0 0 0 1px var(--metal-edge); }
+
+/* The menu is a chandelier: a candle over every place, the open one alight. Add k-hang to fix it to the top of the window. */
+.k-menu { position: relative; width: max-content; max-width: 100%; flex-wrap: nowrap; gap: 0; padding: 0 1.4rem; overflow-x: auto; scrollbar-width: none; }
+.k-menu.k-hang { position: fixed; z-index: 10; top: 0; left: 50%; translate: -50% 0; }
+.k-menu :is(a, button) { display: grid; flex: none; justify-items: center; min-height: 0; padding: 0 1.1rem .65rem; color: var(--ink); font-size: 18px; line-height: 1.3; }
+.k-menu :is(a, button)::before { content: ""; position: absolute; z-index: -1; left: -1px; right: -1px; top: 56px; bottom: 0; background: linear-gradient(var(--metal-pale), var(--metal-dark)) top / 100% 4px no-repeat, linear-gradient(var(--metal), var(--metal-edge)) bottom / 100% 4px no-repeat, linear-gradient(var(--panel-solid), var(--panel-low)); }
+.k-menu > :first-child::before { left: -1.1rem; border-radius: 0 0 0 20px; } .k-menu > :last-child::before { right: -1.1rem; border-radius: 0 0 20px 0; }
+.k-menu [aria-current] { background: none; color: var(--head); }
+.k-menu b { position: relative; display: block; width: 14px; height: 56px; margin-bottom: 9px; } .k-menu b::before { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: var(--h, 24px); border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--paper-low), var(--paper) 40%, var(--paper-low)); } .k-menu b::after { content: ""; position: absolute; left: -7px; right: -7px; bottom: 0; height: 7px; border-radius: 2px 2px 9px 9px; background: linear-gradient(90deg, var(--metal-dark), var(--metal-pale) 40%, var(--metal-dark)); }
+.k-menu .flame { left: 50%; bottom: calc(var(--h, 24px) + 5px); width: 12px; height: 22px; margin-left: -6px; opacity: 0; } .k-menu [aria-current] .flame { opacity: 1; }
+
+/* Organ pipes. Each is a button. */
+.k-pipes { display: flex; align-items: flex-end; gap: clamp(2px, .5vw, 8px); height: clamp(260px, 47svh, 460px); padding: 0 1.2% 14px; background: linear-gradient(var(--metal-pale), var(--metal) 25%, var(--metal-dark) 60%, var(--metal-edge)) bottom / 100% 14px no-repeat; }
+.k-pipes button { position: relative; flex: 1 1 0; min-width: 0; height: var(--h); padding: 0; border: 0; border-radius: 40% 40% 0 0 / 10px 10px 0 0; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 62px), 62% 100%, 38% 100%, 0 calc(100% - 62px)); background: linear-gradient(90deg, rgb(0 0 0 / .62), transparent 26%, transparent 60%, rgb(0 0 0 / .7)), linear-gradient(90deg, var(--metal-dark), var(--metal-pale) 33%, var(--metal) 52%, var(--metal-dark)); }
+.k-pipes button::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 70px; height: 36px; border-radius: 50% 50% 4px 4px / 80% 80% 4px 4px; background: linear-gradient(var(--metal-edge), #000 60%, var(--metal-light) 62%, var(--metal-dark)); }
+.k-pipes button:hover { filter: brightness(1.12); } .k-pipes button.on { filter: brightness(1.45); }
+
+.news:not(:empty), dialog.notice { border: 3px solid var(--metal); border-image: linear-gradient(var(--metal-pale), var(--metal-dark)) 1; border-radius: 0; background: radial-gradient(120% 90% at 50% 0, var(--panel-high), transparent), var(--panel-solid); color: var(--ink); box-shadow: 0 0 0 1px var(--metal-edge), 0 24px 60px #000; }
+@media (max-width: 599px) { .velvet > .corner { width: 62px; height: 62px; } .k-menu :is(a, button) { padding-inline: .8rem; } .k-choice label { min-width: 92px; } }

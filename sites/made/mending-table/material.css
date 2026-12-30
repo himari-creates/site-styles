@@ -1,0 +1,13 @@
+@font-face { font-family: "Londrina Solid"; font-weight: 900; font-display: block; src: url(fonts/londrina-solid-900.woff2) format("woff2"); }
+@font-face { font-family: "Reenie Beanie"; font-display: swap; src: url(fonts/reenie-beanie.woff2) format("woff2"); }
+@font-face { font-family: "Kalam"; font-display: swap; src: url(fonts/kalam-400.woff2) format("woff2"); }
+:root {
+  --paper: #eff1f0; --sheet: #f9faf9; --graphite: #2b2d33; --rubbed: #50535b; --crayon: #2f73a8;
+  --ground: var(--paper); --ink: var(--graphite); --soft: var(--rubbed); --focus: var(--crayon); --card: var(--sheet); --card-ink: #2b2d33;
+  --body: "Kalam", "Comic Sans MS", cursive; --display: "Reenie Beanie", "Kalam", cursive; --display-weight: 400; --round: 0px;
+}
+:root[data-paper="black"] { --paper: #22252a; --graphite: #eceee9; --rubbed: #b9bdbd; --crayon: #8cc4ea; color-scheme: dark; }
+/* A sheet laid on the table, not quite straight. */
+.sheet-paper { background: var(--sheet); color: #2b2d33; box-shadow: 0 1px 1px rgb(43 45 51 / .25), 0 14px 26px -14px rgb(43 45 51 / .4); }
+/* Pencilled words. The filter comes from style.js. */
+.hand { font-family: var(--display); font-size: 1.9em; line-height: .9; filter: url(#graphite); }

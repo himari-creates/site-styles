@@ -1,0 +1,166 @@
+@font-face {
+  font-family: EB;
+  src: url(fonts/roman.ttf);
+}
+@font-face {
+  font-family: EB;
+  src: url(fonts/italic.ttf);
+  font-style: italic;
+}
+@font-face {
+  font-family: Caveat;
+  src: url(fonts/Caveat.ttf);
+}
+
+:root {
+  /* Brown-black printing ink. */
+  --ink: #34291f;
+  /* Oxidised lake pigment. */
+  --wine: #812634;
+  /* Cotton stock in daylight. */
+  --stock: #f6ebd2;
+  /* Reader's blue pencil. */
+  --pencil: #244f63;
+  /* Timing of a heavy leaf settling. */
+  --settle: cubic-bezier(0.21, 0.72, 0.22, 1);
+}
+/* Cloudy rag with fine fibres and scattered inclusions. */
+.rag {
+  background-color: var(--stock);
+  background-image:
+    repeating-linear-gradient(111deg,#23351206 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse at 40% 32%, #fff9e996, transparent 75%),
+    linear-gradient(111deg, #d4b68145, transparent 30%, #d2ac682b);
+}
+/* Shallow bite of type into soft stock. */
+.press {
+  color: var(--wine);
+  text-shadow:
+    0 1px #fff9,
+    0 -0.6px #41131985;
+}
+/* Silk with a woven selvedge and forked end. */
+.silk {
+  background:
+    repeating-linear-gradient(5deg, #fff1 0 1px, #0001 1px 2px),
+    linear-gradient(
+      90deg,
+      #561222,
+      #9c3140 6%,
+      #641124 9%,
+      #a33344 15%,
+      #821329 70%,
+      #540d1b 89%,
+      #a83446 94%,
+      #5b0d19
+    );
+  clip-path: polygon(0 0, 100% 0, 99% 100%, 50% 82%, 1% 100%);
+}
+/* Raised loose sheet with a softened deckle. */
+.loose {
+  box-shadow:
+    0 1px 1px #4b2b1970,
+    1px 4px 5px #482d1840,
+    4px 12px 17px -8px #40220d73;
+  border-radius: 1% 0.5% 1% 0.4%/0.5% 1% 0.5% 1%;
+}
+/* Alternating exposed edges of cut leaves. */
+.leaves {
+  background: repeating-linear-gradient(
+    90deg,
+    #b19a74,
+    #f4e6c5 1px 3px,
+    #baa582 4px,
+    #f8edcf 6px 8px
+  );
+}
+/* A mountain fold and the soft reflected light alongside it. */
+.fold {
+  background: linear-gradient(
+    90deg,
+    transparent 29%, #65402108 32.4%, #65402116 33.16%,
+    #ad865b08 33.34%, #fffced38 33.56%, #fffced10 34.6%,
+    #fffced08 42%, #fffced08 58%, #fffced10 65.4%,
+    #fffced38 66.44%, #ad865b08 66.66%, #65402116 66.84%,
+    #65402108 67.6%, transparent 71%
+  );
+}
+/* Dry graphite on toothy paper. */
+.pencil {
+  font-family: Caveat, cursive;
+  color: var(--pencil);
+  mix-blend-mode: multiply;
+}
+/* Frayed fore-edge cut back from the surface of a sheet. */
+.deckle {
+  clip-path: polygon(
+    0 0.3%,
+    18% 0.1%,
+    35% 0.3%,
+    57% 0,
+    76% 0.2%,
+    100% 0,
+    99.85% 15%,
+    100% 26%,
+    99.8% 55%,
+    100% 72%,
+    99.9% 100%,
+    81% 99.7%,
+    66% 100%,
+    45% 99.8%,
+    23% 100%,
+    0 99.8%,
+    0.15% 74%,
+    0 50%,
+    0.1% 14%
+  );
+}
+/* Waxed thread running between pairs of pierced holes. */
+.stitch {
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 35px,
+    #37200d 36px,
+    #ceb88c 39px,
+    #8a6b42 72px,
+    #301805 74px,
+    transparent 77px 105px
+  );
+}
+/* A narrow trough pressed into the gathering. */
+.gutter {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #603a1115 25%,
+    #401c0061 46%,
+    #291500bc 49.7%,
+    #321700a6 50%,
+    #63381066 54%,
+    #855b2420 70%,
+    transparent
+  );
+}
+/* Thick cream mount lifts the engraving from the sheet. */
+.tipped {
+  padding: 5px;
+  background-color: #f7e9ca;
+  box-shadow: 1px 3px 7px #55331542;
+}
+/* A thin translucent interleaf of tracing vellum. */
+.vellum {
+  background: linear-gradient(103deg, #fffae799, #fdf9e5c7), repeating-linear-gradient(111deg,#23351206 0 1px,transparent 1px 4px);
+  box-shadow: 1px 3px 6px #482d183d;
+  backdrop-filter: blur(1.2px);
+}
+/* Shadow at the root rolls into a highlight on the verso. */
+.curl-light {
+  background: linear-gradient(
+    var(--normal),
+    #45270785 var(--crease),
+    #95633d33 calc(var(--crease) + 14px),
+    #fffce7a8 calc(var(--crease) + 38px),
+    #fff7df21 calc(var(--crease) + 80px),
+    transparent calc(var(--crease) + 140px)
+  );
+}
