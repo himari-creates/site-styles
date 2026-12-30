@@ -2,25 +2,6 @@
 
 Build websites in 29 visual styles with Codex.
 
-## 1. Install the skill
-
-Paste this into Codex.
-
-```text
-$skill-installer install https://github.com/himari-creates/site-styles/tree/main/site-styles
-```
-
-Or [download the ZIP](https://github.com/himari-creates/site-styles/releases/latest/download/site-styles.zip) and extract the `site-styles` folder into `~/.agents/skills/`.
-
-## 2. Build a site
-
-Pick a number from the grid below and describe your site. This example uses **06 Blueprint**.
-
-```text
-$site-styles Use style 06 to build a treehouse designer.
-Let me change the roof and see the drawing update.
-```
-
 ## Styles
 
 <table>
@@ -71,3 +52,22 @@ Let me change the roof and see the drawing update.
     <td colspan="3" align="center"><a href="https://himari-creates.github.io/site-styles/preview/"><strong>Browse all 42 examples →</strong></a></td>
   </tr>
 </table>
+
+## 1. Install the skill
+
+Paste this into Codex.
+
+```text
+$skill-installer install https://github.com/himari-creates/site-styles/tree/main/site-styles
+```
+
+Or [download the ZIP](https://github.com/himari-creates/site-styles/releases/latest/download/site-styles.zip) and extract the `site-styles` folder into `~/.agents/skills/`.
+
+## 2. Create a site
+
+Pick a number from the grid above and describe your site. This example uses **06 Blueprint**.
+
+```text
+$site-styles Use style 06 to build a treehouse designer.
+Let me change the roof and see the drawing update.
+```
