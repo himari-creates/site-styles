@@ -17,8 +17,8 @@ async function verifyLinks(page) {
 
 async function verifyReadme(page, count) {
   const readme = readFileSync(join(root, 'README.md'), 'utf8');
-  const gallery = readme.match(/\[Browse all \d+ examples\]\((https:\/\/[^)]+)\)/)?.[1];
-  assert.match(gallery, /^https:\/\/(himari-creates\.github\.io\/site-styles|rawcdn\.githack\.com\/himari-creates\/site-styles\/[a-f0-9]{40})\/preview\/(index\.html)?$/);
+  const gallery = 'https://himari-creates.github.io/site-styles/preview/';
+  assert(readme.includes(`href="${gallery}"`), 'README links to the Pages gallery');
   const examples = await page.locator('article').evaluateAll((cards, gallery) =>
     cards.map(card => ({
       label: card.querySelector('.style').textContent,
