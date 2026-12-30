@@ -10,7 +10,7 @@ Site Styles gives Codex **29 visual kits** for building websites. Pick a style, 
 
 After [cloning the repo](#install), open **[preview/index.html](preview/index.html)** in a browser. The top-level `index.html` opens the same gallery. All 42 sites load from disk. You can browse before installing the skill.
 
-The first 29 sites show one build from every kit. Pick a picture to visit the site or **`>_`** to read and copy its prompt. The CRT effect applies only to the gallery.
+The first 29 sites show one build from every kit. Pick a picture to visit the site or select **View prompt** to read and copy its prompt. The CRT effect applies only to the gallery.
 
 Try turning the globe in [Apogee](preview/sites/apogee/index.html) or making a two-ink poster in [Overprint](preview/sites/overprint/index.html).
 

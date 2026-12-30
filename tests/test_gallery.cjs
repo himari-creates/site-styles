@@ -84,6 +84,7 @@ async function testNewSites(page) {
     await page.waitForSelector('article');
     await page.evaluate(() => document.fonts.ready);
     await verifyLinks(page);
+    assert.equal(await page.locator('footer, #archive').count(), 0);
     const prints = page.locator('article');
     const links = await prints.locator('.visit').evaluateAll(els => els.map(link => link.href));
     assert.deepEqual(links.map(url => basename(dirname(fileURLToPath(url)))).sort(), expected);
@@ -96,6 +97,7 @@ async function testNewSites(page) {
       await print.scrollIntoViewIfNeeded();
       await print.locator('img').evaluate(image => image.decode());
       const trigger = print.locator('button');
+      assert.equal(await trigger.innerText(), 'View prompt');
       await trigger.click();
       const prompt = await page.locator('dialog p').innerText();
       assert(prompt.startsWith('$site-styles use style ' + style.number + ' for '), prompt);
@@ -132,9 +134,17 @@ async function testNewSites(page) {
       }
     }
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value:null }));
-    for (const width of [320,390,768,920,1440]) {
+    for (const width of [320,390,601,768,901,1141,1201,1440]) {
       await page.setViewportSize({width,height:800});
       assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), width);
+      const fits = await prints.evaluateAll(cards => cards.every(card => {
+        const button = card.querySelector('.prompt').getBoundingClientRect();
+        const style = card.querySelector('.style');
+        const label = style.getBoundingClientRect();
+        return label.right <= button.left && button.right <= card.getBoundingClientRect().right + 1 &&
+          label.height <= parseFloat(getComputedStyle(style).lineHeight) + 1;
+      }));
+      assert(fits, 'Prompt buttons and style labels fit at ' + width);
       await prints.first().locator('button').click();
       await page.locator('#copy').click();
       assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator('dialog p').innerText());

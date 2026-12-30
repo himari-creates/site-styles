@@ -9,7 +9,7 @@
   <script defer src="catalog.js"></script>
   <script defer src="gallery.js"></script>
 </head>
-<body id="top">
+<body>
   <header>
     <h1><img src="openai.svg" alt="OpenAI">Made by Codex</h1>
   </header>
@@ -23,51 +23,11 @@
     <section id="grid" aria-label="Gallery"></section>
     <noscript>Enable JavaScript to browse the gallery, or <a href="sites/osier/index.html">visit Osier Lane</a>.</noscript>
   </main>
-  <footer id="archive">
-    <div>
-      <h2>Explore</h2>
-      <a href="../site-styles/board/index.html">Style board</a>
-      <a href="../site-styles/board/ui.html">All layouts</a>
-      <a href="#top">Back to top</a>
-    </div>
-    <div>
-      <h3>One brief, several styles</h3>
-      <a href="../sites/more/moth/index.html">Moth Hour</a>
-      <a href="../sites/more/moth-night/index.html">Three more night cafés</a>
-      <a href="../sites/more/tide-v2/index.html">Poetry in five styles</a>
-    </div>
-    <div>
-      <h3>Shops</h3>
-      <a href="../sites/more/showcase/ramen/index.html">Maru Ramen</a>
-      <a href="../sites/more/showcase/candles/index.html">Vesper &amp; Thorn</a>
-    </div>
-    <div>
-      <h3>Games</h3>
-      <a href="../sites/more/games/rooftop/index.html">Rooftop Run</a>
-      <a href="../sites/more/games/press/index.html">The Daily Press</a>
-      <details>
-        <summary>Missing Ink</summary>
-        <a href="../sites/more/games/01-swatchbook/index.html">Swatchbook</a>
-        <a href="../sites/more/games/05-faceplate/index.html">Faceplate</a>
-        <a href="../sites/more/games/06-blueprint/index.html">Blueprint</a>
-        <a href="../sites/more/games/13-console/index.html">Console</a>
-        <a href="../sites/more/games/16-frutiger-aero/index.html">Frutiger Aero</a>
-      </details>
-      <details>
-        <summary>Tic Tac Toe</summary>
-        <a href="../sites/more/games/Tic-Tac-Toe.html">Pocket Play</a>
-        <a href="../sites/more/games/Tic-Tac-Toe-Aero.html">Frutiger Aero</a>
-        <a href="../sites/more/games/Tic-Tac-Toe-Ledger.html">Ledger</a>
-      </details>
-    </div>
-  </footer>
   <template>
     <article>
       <a class="visit"><img width="960" height="600" alt=""><h2></h2></a>
       <a class="style"></a>
-      <button type="button" class="prompt" title="View prompt">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m8 0h8"/></svg>
-      </button>
+      <button type="button" class="prompt" aria-haspopup="dialog">View prompt</button>
     </article>
   </template>
   <dialog aria-labelledby="title">
