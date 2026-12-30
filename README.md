@@ -2,7 +2,7 @@
 
 Build a website in Codex by picking one of **29 visual styles**.
 
-[Browse all 42 examples](https://himari-creates.github.io/site-styles/preview/) · [Download the skill](https://github.com/himari-creates/site-styles/releases/latest/download/site-styles.zip)
+[Open the gallery on GitHack](https://rawcdn.githack.com/himari-creates/site-styles/e1e3b6c6173cd89bd9aa49758a70a8aeaf6f733c/preview/index.html) · [GitHub Pages](https://himari-creates.github.io/site-styles/preview/) · [Download the gallery](https://github.com/himari-creates/site-styles/releases/latest/download/site-styles-gallery.zip)
 
 ## 1. Install
 
@@ -24,7 +24,7 @@ $site-styles use style 06 to build a treehouse designer. Let me change the roof 
 
 ## Styles
 
-Select a thumbnail to open the example.
+Select a thumbnail to open the example on GitHub Pages. If it’s unavailable, open the [mirror](https://rawcdn.githack.com/himari-creates/site-styles/e1e3b6c6173cd89bd9aa49758a70a8aeaf6f733c/preview/index.html) and choose **Open the page**.
 
 <table>
   <tr>

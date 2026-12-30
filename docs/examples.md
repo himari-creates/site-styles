@@ -1,8 +1,8 @@
 # Examples by style number
 
-[Open the gallery](https://himari-creates.github.io/site-styles/preview/) to see screenshots and copy site prompts, or [jump to the format prompts](#format-prompts).
+[Open the gallery on GitHack](https://rawcdn.githack.com/himari-creates/site-styles/e1e3b6c6173cd89bd9aa49758a70a8aeaf6f733c/preview/index.html) · [GitHub Pages](https://himari-creates.github.io/site-styles/preview/) · [Format prompts](#format-prompts)
 
-| Kit | Sites |
+| Style | Sites |
 | --- | --- |
 | 01 Impressionism | [Osier Lane](https://himari-creates.github.io/site-styles/preview/sites/osier/index.html) · orchard visits<br>[Tansy Field](https://himari-creates.github.io/site-styles/sites/made/tansy-field/index.html) · flower picking |
 | 02 Phosphor | [Night Line](https://himari-creates.github.io/site-styles/preview/sites/nightline/index.html) · late-night radio<br>[Apogee](https://himari-creates.github.io/site-styles/preview/sites/apogee/index.html) · satellite simulator |
