@@ -68,7 +68,7 @@ Let me change the roof and see the drawing update.
   </tr>
   <tr>
     <td width="25%" align="center" valign="top"><a href="https://himari-creates.github.io/site-styles/preview/sites/cranes/index.html"><img src="preview/pics/run-cranes.jpg" width="200" alt="Little Docks"><br><strong>29 Blocks</strong></a></td>
-    <td colspan="3" align="center"><a href="https://himari-creates.github.io/site-styles/preview/"><strong>Browse all 42 examples →</strong></a><br>Choose <strong>View prompt</strong> to copy a site’s brief.</td>
+    <td colspan="3" align="center"><a href="https://himari-creates.github.io/site-styles/preview/"><strong>Browse all 42 examples →</strong></a></td>
   </tr>
 </table>
 
