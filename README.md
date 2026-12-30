@@ -61,7 +61,15 @@ Paste this into Codex.
 $skill-installer install https://github.com/himari-creates/site-styles/tree/main/site-styles
 ```
 
-Or [download the ZIP](https://github.com/himari-creates/site-styles/releases/latest/download/site-styles.zip) and extract the `site-styles` folder into `~/.agents/skills/`.
+Or clone the repo and link the skill on macOS or Linux.
+
+```sh
+git clone https://github.com/himari-creates/site-styles.git &&
+mkdir -p "$HOME/.agents/skills" &&
+ln -s "$PWD/site-styles/site-styles" "$HOME/.agents/skills/site-styles"
+```
+
+Keep the cloned folder in place. Run `git -C site-styles pull` from the same directory to update.
 
 ## 2. Create a site
 
