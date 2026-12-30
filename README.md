@@ -1,8 +1,8 @@
 # Site Styles
 
-Build a website in Codex by picking one of **29 visual styles**.
+Build websites in [29 visual styles](#styles) with Codex.
 
-## 1. Install
+## 1. Install the skill
 
 Paste this into Codex.
 
@@ -10,19 +10,18 @@ Paste this into Codex.
 $skill-installer install https://github.com/himari-creates/site-styles/tree/main/site-styles
 ```
 
-Or [download the ZIP](https://github.com/himari-creates/site-styles/releases/latest/download/site-styles.zip), unzip it and put the `site-styles` folder in `~/.agents/skills/`. [Restart Codex](https://developers.openai.com/codex/skills/) if the skill doesn’t appear.
+Or [download the ZIP](https://github.com/himari-creates/site-styles/releases/latest/download/site-styles.zip) and extract the `site-styles` folder into `~/.agents/skills/`.
 
-## 2. Pick a style and ask Codex
+## 2. Build a site
 
-Choose a number below and describe your site. For **06 Blueprint**, try this.
+Pick a number from the grid below and describe your site. This example uses **06 Blueprint**.
 
 ```text
-$site-styles use style 06 to build a treehouse designer. Let me change the roof and see the drawing update.
+$site-styles Use style 06 to build a treehouse designer.
+Let me change the roof and see the drawing update.
 ```
 
 ## Styles
-
-Select a thumbnail to try the example.
 
 <table>
   <tr>
@@ -69,10 +68,17 @@ Select a thumbnail to try the example.
   </tr>
   <tr>
     <td width="25%" align="center" valign="top"><a href="https://himari-creates.github.io/site-styles/preview/sites/cranes/index.html"><img src="preview/pics/run-cranes.jpg" width="200" alt="Little Docks"><br><strong>29 Blocks</strong></a></td>
-    <td colspan="3" align="center"><a href="https://himari-creates.github.io/site-styles/preview/"><strong>Browse all 42 examples →</strong></a><br>Choose <strong>View prompt</strong> to copy a brief into Codex.</td>
+    <td colspan="3" align="center"><a href="https://himari-creates.github.io/site-styles/preview/"><strong>Browse all 42 examples →</strong></a><br>Choose <strong>View prompt</strong> to copy a site’s brief.</td>
   </tr>
 </table>
 
-[Examples by number and more prompts](docs/examples.md) · [Credits](docs/credits.md)
+[More prompts](docs/examples.md) · [Credits](docs/credits.md)
 
-Building uses Node.js 22 or later. Visual checks use Chrome, Chromium or Edge.
+<details>
+<summary>Setup help</summary>
+
+- Restart Codex if the skill doesn’t appear after installation.
+- Building a site requires Node.js 22 or later. For visual checks, use Chrome, Chromium or Edge.
+- To browse offline, ask Codex to open the Site Styles board.
+
+</details>
