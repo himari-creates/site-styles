@@ -51,8 +51,9 @@ return groups.map(([heading,indexes])=>`<section class="family ${year&&heading==
 }
 async function booking(){
 const root=document.querySelector('#booking')
+const demo=location.protocol==='file:' || location.pathname.includes('/sites/made/')
 let config
-try{if(location.protocol!=='file:')config=await (await fetch('/api/slots')).json()}catch{}
+try{if(!demo)config=await (await fetch('/api/slots')).json()}catch{}
 const {dates,times,capacity,used={}}=config||season()
 const format=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})
 const choice=(label,key,values,display=x=>x)=>`<fieldset class="k-choice"><legend>${label}</legend><div data-sg="lancets">${values.map((x,i)=>`${i&&i%3===0?'</div><div data-sg="lancets">':''}<label><input required type="radio" name="${key}" value="${x}" ${i?'':'checked'}>${display(x)}</label>`).join('')}</div></fieldset>`
@@ -65,6 +66,12 @@ ${choice('Arrival time','time',times)}
 <label class="k-field">Email address<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
 <button data-sg class="k-button">Book picking slot</button></form>`
 const f=root.querySelector('form'),el=f.elements
+if(demo){
+ f.querySelector('p').textContent='Try a picking slot. This demo won’t make a reservation.'
+ el.visitor.closest('label').remove()
+ el.email.closest('label').remove()
+ f.querySelector('button').textContent='Preview booking'
+}
 function update(){
 const free=t=>capacity-(used[el.date.value+t]||0)
 for(const r of f.querySelectorAll('[name=time]'))r.disabled=free(r.value)<Number(el.size.value)
@@ -80,6 +87,10 @@ f.oninput=update;update()
 f.onsubmit=async e=>{
 e.preventDefault()
 const data=Object.fromEntries(new FormData(f))
+if(demo){
+ notice('Saturday '+format(data.date)+' at '+data.time+' for '+data.size+(data.size==='1'?' person.':' people.')+' This is a preview. No places were reserved.')
+ return
+}
 f.querySelector('button').disabled=true
 try{
 if(!config)throw Error()

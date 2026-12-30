@@ -8,7 +8,6 @@ body { margin:0; background:var(--surface); color:var(--light); font:500 17px/1.
 a { color:inherit; text-decoration:none }
 button { cursor:pointer; font:inherit; color:inherit; padding:0; background:transparent; border:0 }
 :focus-visible { outline:3px solid var(--glow); outline-offset:4px }
-[hidden] { display:none !important }
 header { display:flex; align-items:center; height:clamp(158px,14.75vw,310px); background:#0c0d20 url(sky.png) center center/cover no-repeat; image-rendering:pixelated }
 h1,main { margin:0 auto; width:min(1680px,100% - 2 * var(--space)) }
 h1 { display:flex; align-items:center; gap:.18em; font:400 clamp(72px,7.4vw,141px)/1 Pixel,monospace; color:#fffced; letter-spacing:-.035em; white-space:nowrap; text-shadow:2px 0 #ff6283,-2px 0 #46c9ed,0 0 24px #d5c7ff3d }
@@ -17,24 +16,17 @@ body::after { content:""; pointer-events:none; position:fixed; z-index:10; inset
   background:repeating-linear-gradient(0deg,#0202142b 0 1px,transparent 1px 3px),
     repeating-linear-gradient(90deg,#fa306409 0 1px,#6cfdd308 1px 2px,#434cff0b 2px 3px);
   box-shadow:inset 0 0 8vw #03020e77 }
-main { padding-bottom:clamp(40px,5vw,80px) }
-nav { display:flex; align-items:center; gap:clamp(24px,2.25vw,42px); margin:14px 0 28px }
-nav a { display:flex; align-items:center; gap:8px; font-size:19px; font-weight:700; color:var(--quiet); min-height:44px; position:relative }
-nav a[aria-current],.style:hover { color:var(--glow) }
-nav [aria-current]::after { content:""; position:absolute; bottom:-3px; left:0; right:0; height:3px; background:var(--glow) }
-#total { color:inherit; font:600 14px Mono,monospace; background:#83f5d219; padding:1px 5px; border-radius:4px }
+main { padding:clamp(20px,2.5vw,48px) 0 clamp(40px,5vw,80px) }
 .prompt,dialog button { border-radius:8px; border:1px solid #38394e; background:#151623; color:var(--quiet) }
 #grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:38px clamp(18px,1.7vw,32px) }
 article { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:8px; align-content:start; align-items:center; min-width:0 }
 .visit { grid-column:1/-1; display:block; border-radius:9px }
 .visit img { filter:saturate(1.12) brightness(1.06); width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; object-position:top; display:block; border-radius:9px; box-shadow:0 0 0 1px #ffffff18; transition:box-shadow .18s }
-[data-view=kits] .visit img { aspect-ratio:3/4 }
-#layout-note { margin:0 0 24px; color:var(--quiet); font-size:19px }
 .visit:hover img { box-shadow:0 0 0 3px var(--glow),0 0 16px #63dfc144 }
 h2 { margin:14px 0 3px; font-size:clamp(19px,1.42vw,25px); font-weight:700; letter-spacing:-.025em; line-height:1.24; overflow-wrap:anywhere }
 .style { justify-self:start; font:600 14px/1.55 Mono,monospace; color:var(--quiet); overflow-wrap:anywhere }
 .prompt { padding:0 10px; min-height:36px; font-size:14px; font-weight:700; color:var(--light); white-space:nowrap }
-button:hover,nav a:hover { color:white; border-color:#8387a8 }
+button:hover { color:white; border-color:#8387a8 }
 button.prompt:hover { color:var(--glow); border-color:var(--glow) }
 dialog { padding:32px; width:min(92vw,580px); border:1px solid #434659; border-radius:14px; background:#141625; color:var(--light) }
 dialog::backdrop { background:#04040dc7 }
@@ -46,10 +38,8 @@ dialog form button { width:40px; height:40px; font-size:25px }
 output { margin-left:12px }
 @media(max-width:1200px) {
   #grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  nav a { font-size:17px }
 }
 @media(max-width:900px) {
-  nav { margin:10px 0 24px }
   header { background-size:auto 100%; background-position:67% center }
   h1 { font-size:8.4vw }
   #grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
@@ -57,9 +47,6 @@ output { margin-left:12px }
 @media(max-width:600px) {
   header { height:142px; background-position:70% center }
   h1 { font-size:clamp(36px,10vw,59px); text-shadow:1px 0 #ff6283,-1px 0 #46c9ed,0 3px 7px #06011e }
-  nav { gap:clamp(20px,7vw,32px) }
-  nav a { gap:6px }
-  #total { font-size:12px; padding:0 2px }
   #grid { grid-template-columns:minmax(0,1fr); gap:30px }
   .prompt { min-height:42px; padding-inline:12px }
   h2 { font-size:21px }

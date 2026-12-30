@@ -89,11 +89,11 @@ async function testNewSites(page) {
     const links = await prints.locator('.visit').evaluateAll(els => els.map(link => link.href));
     assert.deepEqual(links.map(url => basename(dirname(fileURLToPath(url)))).sort(), expected);
     for (const [i,print] of (await prints.all()).entries()) {
-      const hash = await print.locator('.style').evaluate(link => link.hash.slice(1));
-      const style = pins.find(p => p.id === hash);
-      assert(style, hash);
+      const text = await print.locator('.style').innerText();
+      const style = pins.find(pin => pin.number === Number(text.slice(0, 2)));
+      assert(style, text);
       if (i < pins.length) assert.equal(style.id, pins[i].id);
-      assert.equal(await print.locator('.style').innerText(), hash.slice(0,2) + ' ' + style.name);
+      assert.equal(text, String(style.number).padStart(2, '0') + ' ' + style.name);
       await print.scrollIntoViewIfNeeded();
       await print.locator('img').evaluate(image => image.decode());
       const trigger = print.locator('button');
@@ -106,32 +106,11 @@ async function testNewSites(page) {
       await page.keyboard.press('Escape');
       assert(await trigger.evaluate(el => el === document.activeElement));
     }
-    assert.deepEqual(await page.locator('nav a').evaluateAll(links => links.map(a => a.hash)),
-      ['#sites', '#kits', '#layouts']);
-    assert.equal(await page.locator('input[type=search], #crt, a[href$="#formats"]').count(), 0);
-    for (const [view,count] of [['kits',pins.length],['layouts',4],['sites',expected.length]]) {
-      await page.locator('nav a[href="#' + view + '"]').click();
-      await page.waitForSelector('nav a[aria-current][href="#' + view + '"]');
-      assert.equal(await prints.count(), count);
-      await verifyLinks(page);
-      if (view === 'kits') {
-        const images = prints.locator('img');
-        await images.evaluateAll(nodes => Promise.all(nodes.map(image => {
-          image.loading = 'eager';
-          return image.decode();
-        })));
-        for (const width of [320,390,768,920,1440]) {
-          await page.setViewportSize({width,height:800});
-          const sizes = await images.evaluateAll(nodes => nodes.map(image => {
-            const {width,height} = image.getBoundingClientRect();
-            return {width,height};
-          }));
-          for (const size of sizes) {
-            assert(size.width > 0 && Math.abs(size.height - size.width * 4/3) < 1, JSON.stringify(size));
-            assert(Math.abs(size.height - sizes[0].height) < 1, 'Uneven kit thumbnails at ' + width);
-          }
-        }
-      }
+    assert.equal(await page.locator('nav, input[type=search], #crt, #layout-note, a[href*="#formats"]').count(), 0);
+    for (const hash of ['#kits', '#layouts', '#sites']) {
+      await page.goto(file('preview/index.html') + hash);
+      assert.equal(await prints.count(), expected.length);
+      assert.equal(await prints.locator('.prompt').count(), expected.length);
     }
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value:null }));
     for (const width of [320,390,601,768,901,1141,1201,1440]) {
@@ -152,7 +131,7 @@ async function testNewSites(page) {
     }
     await testNewSites(page);
     assert.deepEqual(errors, []);
-    console.log('PASS offline gallery,',expected.length,'sites, styles, prompts, keyboard, uniform kit thumbnails, simulator and PNG export');
+    console.log('PASS offline gallery,',expected.length,'sites, styles, prompts, keyboard, sites-only navigation, simulator and PNG export');
   } finally {
     await browser.close();
   }

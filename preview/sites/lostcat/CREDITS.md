@@ -1,6 +1,6 @@
 # Photographs
 
-The trifle is cropped and toned from [Christmas Trifle by Nagi Maehashi, RecipeTin Eats](https://www.recipetineats.com/christmas-trifle/). Permission for republication has not been verified.
+[Trifle 4layer](https://commons.wikimedia.org/wiki/File:Trifle_4layer.jpg) by Dlublink, used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Cropped, resized and toned for the case file.
 
 The character portraits are historical photographs from Wikimedia Commons, cropped, converted to monochrome and toned. The roles and events are fictional.
 

@@ -21,7 +21,7 @@ const day=n=>{let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),
 const pretty=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})
 const walks=[['Tryon Creek','Nature Center entrance','1.5 miles on rolling dirt paths. Look for brackets on the fallen trees.'],['Hoyt Arboretum','Visitor Center porch','2 miles with hills and stairs. We’ll compare fungi on fir and maple logs.'],['Laurelhurst Park','Pond viewing platform','1 mile on paved paths. We’ll take a slow loop around the pond.']]
 let shared=false,entries=JSON.parse(localStorage.sporeEntries||'[]')
-const ready=location.protocol==='file:'?Promise.resolve():fetch('/api/finds').then(res=>res.json()).then(data=>{if(Array.isArray(data)){entries=data;shared=true;if(location.hash==='#finds')list()}}).catch(()=>{})
+const ready=(location.protocol==='file:' || location.pathname.includes('/sites/made/'))?Promise.resolve():fetch('/api/finds').then(res=>res.json()).then(data=>{if(Array.isArray(data)){entries=data;shared=true;if(location.hash==='#finds')list()}}).catch(()=>{})
 function list(){
 document.querySelector('#records').innerHTML=[...entries,...samples.map(([what,where,who,note],i)=>({what,where,who,note,date:day(-i*2-1),sample:true}))].map(f=>`<article class="k-card"><h2 class="k-title">${esc(f.what)}</h2><p>${esc(f.where)}<br>${pretty(f.date)} by ${esc(f.who)}</p><p>${esc(f.note)}</p>${f.sample?'<small>Sample entry</small>':''}</article>`).join('')
 }

@@ -134,11 +134,16 @@ function sunday(){
  first();if(now.getDate()>d.getDate()){d.setMonth(d.getMonth()+1,1);first()}
  return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
 }
+const demo=location.protocol==='file:' || location.pathname.includes('/sites/made/');
 function intake(id){
  return '<form class="k-stack" novalidate><p>For '+sunday()+' at the library. This helps us prepare tools and parts.</p><fieldset class="k-choice"><legend>What are you bringing?</legend><div>'+[...keys,'other'].map((key,i)=>'<label><input type="radio" name="item" value="'+key+'" '+(key===id?'checked':'')+'>'+['Lamp','Toaster','Zip','Radio','Chair','Other'][i]+'</label>').join('')+'</div></fieldset><label class="k-field">Your first name<input name="name" autocomplete="given-name" maxlength="60" required></label><label class="k-field">What’s gone wrong?<textarea name="fault" rows="3" maxlength="1200" required placeholder="Tell us about the item and what happens when you use it."></textarea></label><button class="k-button">Send to the café</button></form>'
 }
 async function send(e){
  e.preventDefault();let form=e.target,button=form.querySelector('button'),data=Object.fromEntries(new FormData(form));
+ if(demo){
+   if(!data.item || !data.fault.trim())return notice('Choose an item and describe the problem.');
+   return notice('Repair note for '+sunday()+' — '+data.item+'. '+data.fault.trim()+' This is a preview. Nothing was sent.');
+ }
  if(!data.item||!data.name.trim()||!data.fault.trim())return notice('Choose an item and fill in your first name and the problem.');
  button.disabled=true;
  try{
@@ -163,6 +168,12 @@ document.fonts.load('900 100px "Londrina Solid"').then(()=>routes(hash=>{
  heading.style.minHeight=(Number(heading.dataset.size)*.98)+"px";
  if(page==="past") main.insertAdjacentHTML("beforeend",home);
  main.querySelectorAll('[data-art]').forEach(c=>illustrate(c,c.dataset.art));
- main.querySelector('form')?.addEventListener('submit',send);
+ const form=main.querySelector('form');
+ if(form && demo){
+   form.querySelector('p').textContent='Try writing a repair note. This demo keeps it on this page.';
+   form.elements.name.closest('label').remove();
+   form.querySelector('button').textContent='Preview note';
+ }
+ form?.addEventListener('submit',send);
  return {title:content?title+' | The Mending Table':title,focus:main.querySelector('h1')}
 }));
