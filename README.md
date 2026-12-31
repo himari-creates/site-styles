@@ -59,9 +59,6 @@ Ask Codex to download this skill from [himari-creates/site-styles](https://githu
 
 ## 2. Create a site
 
-Pick a number from the grid above and describe your site. This example uses **06 Blueprint**.
-
 ```text
-$site-styles Use style 06 to build a treehouse designer.
-Let me change the roof and see the drawing update.
+$site-styles Build a website for my bakery using style 03.
 ```

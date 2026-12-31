@@ -43,4 +43,5 @@ function card(item, index) {
   return node;
 }
 
-grid.replaceChildren(...examples.map(card));
+const byStyle = [...examples].sort((a, b) => a.style - b.style);
+grid.replaceChildren(...byStyle.map(card));

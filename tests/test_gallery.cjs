@@ -25,7 +25,8 @@ async function verifyReadme(page, count) {
       image: 'preview/' + card.querySelector('img').getAttribute('src'),
       url: new URL(card.querySelector('.visit').getAttribute('href'), gallery).href,
     })), gallery);
-  const expected = examples.slice(0, count);
+  const expected = examples.filter((example, i) => !i || example.label !== examples[i - 1].label);
+  assert.equal(expected.length, count);
   const table = readme.match(/<table>[\s\S]*?<\/table>/)?.[0];
   assert(table, 'README style grid');
   const rows = await page.evaluate(html => {
@@ -113,11 +114,13 @@ async function testNewSites(page) {
     const prints = page.locator('article');
     const links = await prints.locator('.visit').evaluateAll(els => els.map(link => link.href));
     assert.deepEqual(links.map(url => basename(dirname(fileURLToPath(url)))).sort(), expected);
-    for (const [i,print] of (await prints.all()).entries()) {
+    let previousStyle = 0;
+    for (const print of await prints.all()) {
       const text = await print.locator('.style').innerText();
       const style = pins.find(pin => pin.number === Number(text.slice(0, 2)));
       assert(style, text);
-      if (i < pins.length) assert.equal(style.id, pins[i].id);
+      assert(style.number >= previousStyle, 'Gallery should be ordered by style number');
+      previousStyle = style.number;
       assert.equal(text, String(style.number).padStart(2, '0') + ' ' + style.name);
       await print.scrollIntoViewIfNeeded();
       await print.locator('img').evaluate(image => image.decode());
