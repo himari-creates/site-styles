@@ -57,12 +57,16 @@ Build websites in 29 visual styles with Codex.
 
 ## 1. Install the skill
 
-Ask Codex to download this skill from [himari-creates/site-styles](https://github.com/himari-creates/site-styles).
+Ask Codex to download this skill from the GitHub repository below.
+
+```text
+https://github.com/himari-creates/site-styles
+```
 
 ## 2. Create a site
 
 ```text
-$site-styles Build a website for my bakery.
+$site-styles Build a website for my bakery. Use style 03.
 ```
 
 To choose a style, add `Use style (style number)` to your prompt. For example, `Use style 03` selects **Mochi**.
