@@ -60,5 +60,10 @@ Ask Codex to download this skill from [himari-creates/site-styles](https://githu
 ## 2. Create a site
 
 ```text
-$site-styles Build a website for my bakery using style 03.
+$site-styles Build a website for my bakery.
+Use style 03.
 ```
+
+---
+
+Made for OpenAI’s **BUILD FOR SOMEONE** Challenge.
