@@ -2,6 +2,8 @@
 
 Build websites in 29 visual styles with Codex.
 
+> Made for OpenAI’s **BUILD FOR SOMEONE** Challenge.
+
 ## Styles
 
 <table>
@@ -61,9 +63,6 @@ Ask Codex to download this skill from [himari-creates/site-styles](https://githu
 
 ```text
 $site-styles Build a website for my bakery.
-Use style 03.
 ```
 
----
-
-Made for OpenAI’s **BUILD FOR SOMEONE** Challenge.
+To choose a style, add `Use style (style number)` to your prompt. For example, `Use style 03` selects **Mochi**.
